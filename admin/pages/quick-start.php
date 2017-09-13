@@ -1,0 +1,216 @@
+<?php
+
+	/**
+	 * The page Settings.
+	 *
+	 * @since 1.0.0
+	 */
+	class WbcrClr_QuickStartPage extends WbcrClr_Page {
+
+		/**
+		 * The id of the page in the admin menu.
+		 *
+		 * Mainly used to navigate between pages.
+		 * @see FactoryPages321_AdminPage
+		 *
+		 * @since 1.0.0
+		 * @var string
+		 */
+		public $id = "quick_start";
+
+		public $internal = false;
+
+		public function __construct(Factory325_Plugin $plugin)
+		{
+			parent::__construct($plugin);
+
+			$this->menuTitle = __('Clearfy - disable unused features', 'clearfy');
+		}
+
+		/**
+		 * Requests assets (js and css) for the page.
+		 *
+		 * @see FactoryPages321_AdminPage
+		 *
+		 * @since 1.0.0
+		 * @return void
+		 */
+		public function assets($scripts, $styles)
+		{
+			parent::assets($scripts, $styles);
+
+			$this->scripts->add(WBCR_CLR_PLUGIN_URL . '/admin/assets/js/general.010000.js');
+
+			$params = array(
+				'ajaxurl' => admin_url('admin-ajax.php'),
+				'ajax_nonce' => wp_create_nonce('wbcr_clearfy_ajax_configurate_nonce'),
+			);
+			wp_localize_script('jquery', 'wbcr_clearfy_ajax', $params);
+		}
+
+		/**
+		 * Shows the description above the options.
+		 *
+		 * @since 1.0.0
+		 * @return void
+		 */
+		public function _showHeader()
+		{
+			?>
+			<div class="wbcr-clearfy-header">
+				<?php _e('On this page you can quickly configure the plug-in without going into details.', 'clearfy') ?>
+			</div>
+		<?php
+		}
+
+		/**
+		 * Collects error and system error data
+		 * @return string
+		 */
+		public function getDebugReport()
+		{
+			$run_time = number_format(microtime(true) - HMW_REQUEST_TIME, 3);
+			$pps = number_format(1 / $run_time, 0);
+			$memory_avail = ini_get('memory_limit');
+			$memory_used = number_format(memory_get_usage(true) / (1024 * 1024), 2);
+			$memory_peak = number_format(memory_get_peak_usage(true) / (1024 * 1024), 2);
+
+			$debug = '';
+			if( PHP_SAPI == 'cli' ) {
+				// if run for command line, display some info
+				$debug = PHP_EOL . "======================================================================================" . PHP_EOL . " Config: php " . phpversion() . " " . php_sapi_name() . " / zend engine " . zend_version() . PHP_EOL . " Load: {$memory_avail} (avail) / {$memory_used}M (used) / {$memory_peak}M (peak)" . "  | Time: {$run_time}s | {$pps} req/sec" . PHP_EOL . "  | Server Timezone: " . date_default_timezone_get() . "  | Agent: CLI" . PHP_EOL . "======================================================================================" . PHP_EOL;
+			} else {
+				// if not run from command line, only display if debug is enabled
+				$debug = "" //<hr />"
+					. "<div style=\"text-align: left;\">" . "<hr />" . " Config: " . "<br />" . " &nbsp;&nbsp; | php " . phpversion() . " " . php_sapi_name() . " / zend engine " . zend_version() . "<br />" . " &nbsp;&nbsp; | Server Timezone: " . date_default_timezone_get() . "<br />" . " Load: " . "<br />" . " &nbsp;&nbsp; | Memory: {$memory_avail} (avail) / {$memory_used}M (used) / {$memory_peak}M (peak)" . "<br />" . " &nbsp;&nbsp; | Time: {$run_time}s &nbsp;&nbsp; | {$pps} req/sec" . "<br />" . "Url: " . "<br />" . " &nbsp;&nbsp; |" . "<br />" . " &nbsp;&nbsp; | Agent: " . (@$_SERVER["HTTP_USER_AGENT"]) . "<br />" . "Version Control: " . "<br />" . " &nbsp;&nbsp; | " . str_replace("\n", '<br />&nbsp;&nbsp; | ', shell_exec('svn info')) . "</div>" . "<br />";
+			}
+
+			$debug .= "Plugins<br>";
+			$debug .= "=====================<br>";
+
+			$plugins = get_plugins();
+
+			foreach($plugins as $path => $plugin) {
+				if( is_plugin_active($path) ) {
+					$debug .= $plugin['Name'] . '<br>';
+				}
+			}
+
+			return $debug;
+		}
+
+		/**
+		 * Generates a report about the system and plug-in error
+		 * @return string
+		 */
+		public function gererate_reportAction()
+		{
+			require_once(WBCR_CLR_PLUGIN_DIR . '/includes/class.zip-archive.php');
+
+			$reposts_dir = WBCR_CLR_PLUGIN_DIR . '/reports';
+			$reports_temp = $reposts_dir . '/temp';
+
+			if( !file_exists($reposts_dir) ) {
+				mkdir($reposts_dir, 0777, true);
+			}
+
+			if( !file_exists($reports_temp) ) {
+				mkdir($reports_temp, 0777, true);
+			}
+
+			$file = fopen($reports_temp . '/site-info.html', 'w+');
+			fputs($file, $this->getDebugReport());
+			fclose($file);
+
+			$download_file_name = 'webcraftic-clearfy-report-' . date('Y.m.d-H.i.s') . '.zip';
+			$download_file_path = WBCR_CLR_PLUGIN_DIR . '/reports/' . $download_file_name;
+
+			Wbcr_ExtendedZip::zipTree(WBCR_CLR_PLUGIN_DIR . '/reports/temp', $download_file_path, ZipArchive::CREATE);
+
+			array_map('unlink', glob(WBCR_CLR_PLUGIN_DIR . "/reports/temp/*"));
+
+			wp_redirect(WBCR_CLR_PLUGIN_URL . '/reports/' . $download_file_name);
+			exit;
+		}
+
+		public function selected($mode_name)
+		{
+			$get_mode = get_option('wbcr-clearfy_quick_mode');
+
+			if( $get_mode == 'reset' || $mode_name == 'reset' ) {
+				return ' wbcr-clearfy-mode-reset';
+			}
+
+			return $get_mode == $mode_name
+				? ' wbcr-clearfy-active'
+				: '';
+		}
+
+
+		public function showPageContent()
+		{
+			global $wbcr_clearfy_plugin;
+
+			$allow_mods = array(
+				'recommended' => __('Recommended Mode', 'clearfy'),
+				'clear_code' => __('Code Clearing', 'clearfy'),
+				'defence' => __('Security', 'clearfy'),
+				'seo_optimize' => __('Seo optimization', 'clearfy'),
+				'reset' => __('Reset all settings', 'clearfy')
+			);
+			?>
+			<div class="wbcr-clr-options factory-bootstrap-329 factory-fontawesome-320">
+				<div class="row">
+					<div class="col-sm-6">
+						<div class="wbcr-clearfy-switch-success-message">
+							<?php _e('Settings successfully updated!', 'clearfy') ?>
+						</div>
+						<div class="wbcr-clearfy-switch-error-message">
+							<?php _e('During the setup, an unknown error occurred, please try again or contact the plug-in support.', 'clearfy') ?>
+						</div>
+						<div id="wbcr-clearfy-quick-mode-board" class="wbcr-clearfy-board">
+							<p><?php _e('This is the quick plug-in setup mode. Use it if you do not want to understand the settings or do not understand what settings you need to use.', 'clearfy') ?></p>
+							<h4><?php _e('Select mode', 'clearfy') ?></h4>
+
+							<p><?php _e('After selecting the mode, the plug-in automatically activates the necessary settings for the mode.', 'clearfy') ?></p>
+
+							<div class="row">
+								<?php foreach($allow_mods as $mode_name => $mode_title): ?>
+									<div class="col-sm-4">
+										<div class="wbcr-clearfy-switch<?= $this->selected($mode_name) ?>" data-mode="<?= $mode_name ?>">
+											<?= $mode_title ?>
+											<div class="wbcr-clearfy-switch-confirmation">
+												<button class="wbcr-clearfy-confirm-button-accept"><?php _e('Ok', 'clearfy'); ?></button>
+												<button class="wbcr-clearfy-confirm-button-cancel"><?php _e('Cancel', 'clearfy'); ?></button>
+											</div>
+										</div>
+									</div>
+								<?php endforeach; ?>
+							</div>
+						</div>
+					</div>
+					<div class="col-sm-4">
+						<div class="wbcr-clearfy-troubleshooting-board wbcr-clearfy-board">
+							<p><?php _e('If you faced with any issues, please follow the steps below to get quickly quality support:', 'clearfy') ?></p>
+							<ol>
+								<li>
+									<p><?php _e('Generate a debug report which will contains inforamtion about your configuratin and installed plugins', 'clearfy') ?></p>
+
+									<p>
+										<a href="<?= admin_url('options-general.php?page=quick_start-' . $wbcr_clearfy_plugin->pluginName . '&action=gererate_report'); ?>" class="button"><?php _e('Generate Debug Report', 'clearfy') ?></a>
+									</p>
+								</li>
+								<li>
+									<p><?php _e('Send a message to <b>wordpress.webraftic@gmail.com</b> include the debug report into the message body.', 'clearfy'); ?></p>
+								</li>
+							</ol>
+							<p style="margin-bottom: 0px;"><?php _e('We guarantee to respond you within 7 business day.', 'clearfy') ?></p>
+						</div>
+					</div>
+				</div>
+			</div>
+		<?php
+		}
+	}
+
+	FactoryPages321::register($wbcr_clearfy_plugin, 'WbcrClr_QuickStartPage');

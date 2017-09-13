@@ -1,0 +1,147 @@
+/**
+ * General styles
+ * @author Alex Kovalev <alex.kovalevv@gmail.com> 
+ * @copyright Alex Kovalev 23.08.2017 
+ */
+#WBCR {
+  /*.factory-form-group {
+    max-width: 1400px;
+  }*/
+  /*.wbcr-clr-options-general {
+
+  }*/
+  /* #wbcr-clearfy_quick_start_select {
+     max-width: 300px;
+   }*/
+}
+#WBCR .alert.alert-success {
+  margin: 0px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  font-weight: bold;
+  padding: 10px;
+}
+#WBCR .wbcr-clearfy-header {
+  padding: 20px 20px 40px;
+}
+#WBCR .factory-bootstrap-329 label {
+  font-weight: normal;
+}
+#WBCR .factory-bootstrap-329 .form-horizontal .control-label {
+  max-width: 300px;
+}
+#WBCR .factory-control-buttons {
+  text-align: right;
+  padding-right: 20px;
+}
+#WBCR .wbcr-clearfy-recomended-text {
+  display: block;
+  font-size: 11px;
+  font-weight: lighter;
+  color: #179347;
+}
+#WBCR .wbcr-clearfy-group-header {
+  background: #f9f9f9;
+  padding: 30px 0 10px 40px;
+  margin-bottom: 20px;
+}
+#WBCR .wbcr-clearfy-group-header strong {
+  font-size: 15px;
+}
+#WBCR .wbcr-clearfy-group-header p {
+  color: #8c8888;
+  font-size: 12px;
+}
+#WBCR #wbcr-clearfy_robots_txt_text {
+  min-height: 200px;
+}
+#WBCR .wbcr-clearfy-board {
+  background: #fff;
+  padding: 20px;
+  margin-top: 20px;
+}
+#WBCR .wbcr-clearfy-switch-success-message,
+#WBCR .wbcr-clearfy-switch-error-message {
+  display: none;
+  padding: 15px 20px;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 15px 0;
+  border-radius: 4px;
+}
+#WBCR .wbcr-clearfy-switch-success-message {
+  background: #e5f9ce;
+  border-bottom: 3px solid #d3eab9;
+  color: #56614a;
+}
+#WBCR .wbcr-clearfy-switch-error-message {
+  background: #fdc6c2;
+  border-bottom: 3px solid #e2a19c;
+  color: #bd6963;
+}
+#WBCR #wbcr-clearfy-quick-mode-board .wbcr-clearfy-switch {
+  position: relative;
+  padding: 20px;
+  font-size: 13px;
+  text-transform: uppercase;
+  background: #f1f1f1;
+  margin-top: 10px;
+  border: 2px solid #e0dfdf;
+  text-align: center;
+  -webkit-transition: all 0.2s ease-out;
+  -moz-transition: all 0.2s ease-out;
+  -o-transition: all 0.2s ease-out;
+  transition: all 0.2s ease-out;
+}
+#WBCR #wbcr-clearfy-quick-mode-board .wbcr-clearfy-switch:hover {
+  cursor: pointer;
+  background: #e9e9e9;
+  border: 2px solid #d8d7d7;
+}
+#WBCR #wbcr-clearfy-quick-mode-board .wbcr-clearfy-switch.wbcr-clearfy-loading .wbcr-clearfy-switch-confirmation button {
+  display: none !important;
+}
+#WBCR #wbcr-clearfy-quick-mode-board .wbcr-clearfy-switch.wbcr-clearfy-edit {
+  border: 2px solid #e0dfdf;
+}
+#WBCR #wbcr-clearfy-quick-mode-board .wbcr-clearfy-switch.wbcr-clearfy-edit .wbcr-clearfy-switch-confirmation {
+  display: block !important;
+}
+#WBCR #wbcr-clearfy-quick-mode-board .wbcr-clearfy-switch.wbcr-clearfy-active {
+  background: #e5f9ce;
+  border: 2px solid #c9deb2;
+  color: #677d4d;
+}
+#WBCR #wbcr-clearfy-quick-mode-board .wbcr-clearfy-switch.wbcr-clearfy-mode-reset:hover {
+  background: #f7ccc9;
+  color: #c55b5b;
+  border: 2px solid #d8adad;
+}
+#WBCR #wbcr-clearfy-quick-mode-board .wbcr-clearfy-switch .wbcr-clearfy-switch-confirmation {
+  position: absolute;
+  display: none;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.85);
+}
+#WBCR #wbcr-clearfy-quick-mode-board .wbcr-clearfy-switch .wbcr-clearfy-switch-confirmation button {
+  margin-top: 15px;
+  border: 0;
+  box-shadow: none;
+  padding: 5px 10px;
+  font-weight: bold;
+  font-size: 13px;
+  border-radius: 3px;
+  outline: none;
+}
+#WBCR #wbcr-clearfy-quick-mode-board .wbcr-clearfy-switch .wbcr-clearfy-switch-confirmation button.wbcr-clearfy-confirm-button-accept {
+  background-color: #c9deb2;
+  color: #586549;
+}
+#WBCR #wbcr-clearfy-quick-mode-board .wbcr-clearfy-switch .wbcr-clearfy-switch-confirmation button.wbcr-clearfy-confirm-button-cancel {
+  background-color: #fdd599;
+  color: #a57b3c;
+  margin-left: 10px;
+}
