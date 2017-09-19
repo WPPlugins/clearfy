@@ -9,7 +9,8 @@
 	require(WBCR_CLR_PLUGIN_DIR . '/admin/activation.php');
 	require(WBCR_CLR_PLUGIN_DIR . '/admin/includes/class.pages.php');
 	require(WBCR_CLR_PLUGIN_DIR . '/admin/pages/quick-start.php');
-	require(WBCR_CLR_PLUGIN_DIR . '/admin/pages/general.php');
+	require(WBCR_CLR_PLUGIN_DIR . '/admin/pages/header.php');
+	require(WBCR_CLR_PLUGIN_DIR . '/admin/pages/privacy.php');
 	require(WBCR_CLR_PLUGIN_DIR . '/admin/pages/seo.php');
 	require(WBCR_CLR_PLUGIN_DIR . '/admin/pages/double-pages.php');
 	require(WBCR_CLR_PLUGIN_DIR . '/admin/pages/defence.php');

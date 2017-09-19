@@ -4,7 +4,7 @@
 	 * Plugin URI: https://wordpress.org/plugins/clearfy/
 	 * Description: Disable the rest api, emojis, rss, xml-rpc, revision. Remove Yoast SEO Comments, reduce HTTP requests, heartbeat and revision control.
 	 * Author: Webcraftic <wordpress.webraftic@gmail.com>
-	 * Version: 1.0.9
+	 * Version: 1.1.1
 	 * Text Domain: сlearfy
 	 * Domain Path: /languages/
 	 */
@@ -17,7 +17,6 @@
 	define('WBCR_CLR_PLUGIN_DIR', dirname(__FILE__));
 	define('WBCR_CLR_PLUGIN_BASE', plugin_basename(__FILE__));
 	define('WBCR_CLR_PLUGIN_URL', plugins_url(null, __FILE__));
-
 
 	
 
@@ -36,7 +35,7 @@
 		$wbcr_clearfy_plugin = new Factory325_Plugin(__FILE__, array(
 			'name' => 'wbcr_clearfy',
 			'title' => __('Clearfy - disable unused features', 'clearfy'),
-			'version' => '1.0.9',
+			'version' => '1.1.1',
 			'host' => 'wordpress.org'
 		));
 

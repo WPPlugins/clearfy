@@ -66,7 +66,7 @@
 			<?php if( $units ) { ?><div class="input-group"><?php } ?>
 			<input <?php $this->attrs() ?>/>
 			<?php if( $units ) { ?>
-			<span class="input-group-addon"><?php echo esc_html($units) ?></span>
+			<span class="input-group-addon"><?php echo $units; ?></span>
 		<?php } ?>
 			<?php if( $units ) { ?></div><?php } ?>
 		<?php

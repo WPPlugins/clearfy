@@ -38,7 +38,12 @@
 				'general' => array(
 					'type' => 'options', // page, options
 					'url' => admin_url('options-general.php?page=general-' . $plugin->pluginName),
-					'title' => __('General', 'clearfy')
+					'title' => __('Header cleaning', 'clearfy')
+				),
+				'privacy' => array(
+					'type' => 'options', // page, options
+					'url' => admin_url('options-general.php?page=privacy-' . $plugin->pluginName),
+					'title' => __('Privacy Settings', 'clearfy')
 				),
 				'seo' => array(
 					'type' => 'options',
@@ -88,6 +93,7 @@
 			$this->scripts->request(array(
 				'control.checkbox',
 				'control.dropdown',
+				'bootstrap.tooltip',
 				'holder.more-link',
 				'bootstrap.tab',
 			), 'bootstrap');
@@ -102,7 +108,7 @@
 				'control.checkbox'
 			), 'bootstrap');
 
-			$this->styles->add(WBCR_CLR_PLUGIN_URL . '/admin/assets/css/general.00002.css');
+			$this->styles->add(WBCR_CLR_PLUGIN_URL . '/admin/assets/css/general.css');
 		}
 
 		/**
@@ -152,6 +158,16 @@
 			)));
 
 			$options = $this->getOptions();
+
+			if( isset($options[0]) && isset($options[0]['items']) && is_array($options[0]['items']) ) {
+				foreach($options[0]['items'] as $key => $value) {
+					if( in_array($value['type'], array('checkbox', 'textarea', 'integer', 'textbox')) ) {
+						$options[0]['items'][$key]['layout']['column-left'] = '6';
+						$options[0]['items'][$key]['layout']['column-right'] = '6';
+					}
+				}
+			}
+
 			$form->add($options);
 
 			if( isset($_POST['save-action']) && wp_verify_nonce($_POST['wbcr_clearfy_save'], 'wbcr_clearfy_save_action') ) {
@@ -185,10 +201,51 @@
 
 					<?php $this->showNav($screen) ?>
 
-					<div class="wbcr-clr-options wbcr-clr-options-<?php echo $screen ?> ">
-						<form method="post" class="form-horizontal">
-							<?php $form->html(); ?>
-						</form>
+					<div class="row">
+						<div class="col-sm-8">
+							<div class="wbcr-clr-options wbcr-clr-options-<?php echo $screen ?> ">
+								<form method="post" class="form-horizontal">
+									<?php $form->html(); ?>
+								</form>
+							</div>
+						</div>
+						<div class="col-sm-4">
+							<div class="wbcr-clearfy-sidebar-widget alignright">
+								<ul>
+									<li>
+										<span class="wbcr-clearfy-hint-icon-simple wbcr-clearfy-simple-red"><i class="fa fa-question" aria-hidden="true"></i></span>
+										- <?php _e('A neutral setting that can not harm your site, but you must be sure that you need to use it.', 'clearfy'); ?>
+									</li>
+									<li>
+										<span class="wbcr-clearfy-hint-icon-simple wbcr-clearfy-simple-grey"><i class="fa fa-question" aria-hidden="true"></i></span>
+										- <?php _e('When set this option, you must be careful. Plugins and themes may depend on this function. You must be sure that you can disable this feature for the site.', 'clearfy'); ?>
+									</li>
+									<li>
+										<span class="wbcr-clearfy-hint-icon-simple wbcr-clearfy-simple-green"><i class="fa fa-question" aria-hidden="true"></i></span>
+										- <?php _e('Absolutely safe setting, We recommend to use.', 'clearfy'); ?>
+									</li>
+								</ul>
+								----------<br>
+
+								<p><?php _e('Hover to the icon to get help for the feature you selected.', 'clearfy'); ?></p>
+							</div>
+							<div class="wbcr-clearfy-sidebar-widget alignright">
+								<p>
+									<strong><?php _e('Do you want the plugin to improved and update?', 'clearfy'); ?></strong>
+								</p>
+
+								<p><?php _e('Help the author, leave a review on wordpress.org. Thanks to feedback, I will know that the plugin is really useful to you and is needed.', 'clearfy'); ?></p>
+
+								<p><?php _e('And also write your ideas on how to extend or improve the plugin.', 'clearfy'); ?></p>
+
+								<p>
+									<i class="wbcr-clearfy-icon-5stars"></i>
+									<a href="https://goo.gl/tETE2X" title="Go rate us" target="_blank">
+										<strong><?php _e('Go rate us and push ideas', 'clearfy'); ?></strong>
+									</a>
+								</p>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>

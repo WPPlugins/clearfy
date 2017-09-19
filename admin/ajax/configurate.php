@@ -49,7 +49,9 @@
 			'remove_meta_generator',
 			'protect_author_get',
 			'change_login_errors',
-			'remove_x_pingback'
+			'remove_x_pingback',
+			'remove_style_version',
+			'remove_js_version'
 		);
 
 		$allow_mods['clear_code'] = array(
@@ -64,13 +66,17 @@
 			'yoast_remove_image_from_xml_sitemap',
 			'yoast_remove_head_comment',
 			'remove_meta_generator',
+			'remove_style_version',
+			'remove_js_version'
 		);
 
 		$allow_mods['defence'] = array(
 			'remove_meta_generator',
 			'protect_author_get',
 			'change_login_errors',
-			'remove_x_pingback'
+			'remove_x_pingback',
+			'remove_style_version',
+			'remove_js_version'
 		);
 		$allow_mods['seo_optimize'] = array(
 			'content_image_auto_alt',
@@ -101,7 +107,10 @@
 			'robots_txt_text',
 			'quick_mode',
 			'html_minify',
-			'redirect_from_http_to_https'
+			'redirect_from_http_to_https',
+			'remove_style_version',
+			'remove_js_version',
+			'remove_version_exclude'
 		);
 
 		$all_options = array_unique(array_merge($all_options, $allow_mods['recommended'], $allow_mods['clear_code'], $allow_mods['defence'], $allow_mods['seo_optimize']), SORT_REGULAR);

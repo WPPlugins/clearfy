@@ -60,7 +60,8 @@
 				'way' => 'buttons',
 				'name' => 'content_image_auto_alt',
 				'title' => __('Automatically set the alt attribute', 'clearfy') . ' <span class="wbcr-clearfy-recomended-text">(' . __('Recommended', 'clearfy') . ')</span>',
-				'hint' => __('The alt attribute is mandatory, so most SEO experts say. If you missed or did not fill it at all, it will be automatically assigned and will be equal to the title of the article.', 'clearfy') . '<br><b>Clearfy: </b>' . sprintf(__('Replaces the %s, on attribute with an article name %s', 'clearfy'), '<code>&lt;img scr="" alt=""&gt;</code>', '<code>&lt;img scr="" alt="Hello world"&gt;</code>'),
+				'layout' => array('hint-type' => 'icon'),
+				'hint' => __('The alt attribute is mandatory, so most SEO experts say. If you missed or did not fill it at all, it will be automatically assigned and will be equal to the title of the article.', 'clearfy') . '<br><br><b>Clearfy: </b>' . sprintf(__('Replaces the %s, on attribute with an article name %s', 'clearfy'), '<code>img scr="" alt=""</code>', '<code>img scr="" alt="Hello world"</code>'),
 				'default' => false
 			);
 
@@ -69,7 +70,8 @@
 				'way' => 'buttons',
 				'name' => 'comment_text_convert_links_pseudo',
 				'title' => __('Replace external links in comments on the JavaScript code', 'clearfy') . ' <span class="wbcr-clearfy-recomended-text">(' . __('Recommended', 'clearfy') . ')</span>',
-				'hint' => __('Superfluous external links from comments, which can be typed from a dozen and more for one article, do not bring anything good for promotion.', 'clearfy') . '<br><b>Clearfy: </b>' . sprintf(__('Replaces the links of this kind of %s, on links of this kind %s', 'clearfy'), '<code>&lt;a href="http://yourdomain.com" rel="nofollow"&gt;example&lt;/a&gt;</code>', '<code>&lt;span class="wbcr-clearfy-pseoudo-link" data-uri="http://yourdomain.com"&gt;example&lt;/span&gt;</code>'),
+				'layout' => array('hint-type' => 'icon'),
+				'hint' => __('Superfluous external links from comments, which can be typed from a dozen and more for one article, do not bring anything good for promotion.', 'clearfy') . '<br><br><b>Clearfy: </b>' . sprintf(__('Replaces the links of this kind of %s, on links of this kind %s', 'clearfy'), '<code>a href="http://yourdomain.com" rel="nofollow"</code>', '<code>span data-uri="http://yourdomain.com"</code>'),
 				'default' => false
 			);
 
@@ -78,7 +80,8 @@
 				'way' => 'buttons',
 				'name' => 'pseudo_comment_author_link',
 				'title' => __('Replace external links from comment authors on the JavaScript code', 'clearfy') . ' <span class="wbcr-clearfy-recomended-text">(' . __('Recommended', 'clearfy') . ')</span>',
-				'hint' => __('Up to 90 percent of comments in the blog can be left for the sake of an external link. Even nofollow from page weight loss here does not help.', 'clearfy') . '<br><b>Clearfy: </b>' . __('Replaces the links of the authors of comments on the JavaScript code, it is impossible to distinguish it from usual links.', 'clearfy') . '<br>--<br><i>' . __('In some Wordpress topics this may not work.', 'clearfy') . '</i>',
+				'layout' => array('hint-type' => 'icon'),
+				'hint' => __('Up to 90 percent of comments in the blog can be left for the sake of an external link. Even nofollow from page weight loss here does not help.', 'clearfy') . '<br><br><b>Clearfy: </b>' . __('Replaces the links of the authors of comments on the JavaScript code, it is impossible to distinguish it from usual links.', 'clearfy') . '<br>--<br><i>' . __('In some Wordpress topics this may not work.', 'clearfy') . '</i>',
 				'default' => false
 			);
 
@@ -87,28 +90,24 @@
 				'way' => 'buttons',
 				'name' => 'right_robots_txt',
 				'title' => __('Create right robots.txt', 'clearfy'),
-				'hint' => __('After installation, WP does not contain a robots.txt file and create it manually. We re-read about 30 different articles, instructions from Yandex and Google to create the perfect robots.txt', 'clearfy') . '<br><b>Clearfy: </b>' . __('Automatically creates the perfect robots.txt file', 'clearfy'),
+				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'grey'),
+				'hint' => __('After installation, WP does not contain a robots.txt file and create it manually. We re-read about 30 different articles, instructions from Yandex and Google to create the perfect robots.txt', 'clearfy') . '<br><br><b>Clearfy: </b>' . __('Automatically creates the perfect robots.txt file', 'clearfy'),
 				'default' => false,
 				'eventsOn' => array(
-					'show' => '#wbcr-clearfy-seo-robot-txt-group'
+					'show' => '.factory-control-robots_txt_text'
 				),
 				'eventsOff' => array(
-					'hide' => '#wbcr-clearfy-seo-robot-txt-group'
-				),
+					'hide' => '.factory-control-robots_txt_text'
+				)
 			);
 
 			$options[] = array(
-				'type' => 'div',
-				'id' => 'wbcr-clearfy-seo-robot-txt-group',
-				'items' => array(
-					array(
-						'type' => 'textarea',
-						'name' => 'robots_txt_text',
-						'title' => __('You can edit the robots.txt file in the box below:', 'clearfy'),
-						'default' => wbcr_clearfy_get_right_robot_txt(),
-						'height' => '300'
-					)
-				)
+				'type' => 'textarea',
+				'name' => 'robots_txt_text',
+				'title' => __('You can edit the robots.txt file in the box below:', 'clearfy'),
+				'default' => wbcr_clearfy_get_right_robot_txt(),
+				'height' => '300'
+
 			);
 
 			$options[] = array(
@@ -116,7 +115,8 @@
 				'way' => 'buttons',
 				'name' => 'redirect_from_http_to_https',
 				'title' => __('Redirect Http to Https', 'clearfy'),
-				'hint' => __('If your site uses an SSL certificate, check this box to enable redirection from http to https.', 'clearfy') . '<br><b>Clearfy: </b>' . __('Puts the redirect from http to https.', 'clearfy') . '<br>--<br><span style="color:#dd2b19">' . __('* Warning! Before activation, make sure your site is open https.', 'clearfy') . '</span>',
+				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'red'),
+				'hint' => __('If your site uses an SSL certificate, check this box to enable redirection from http to https.', 'clearfy') . '<br><br><b>Clearfy: </b>' . __('Puts the redirect from http to https.', 'clearfy') . '<br>--<br><span class="hint-warnign-color">' . __('Warning! Before activation, make sure your site is open https.', 'clearfy') . '</span>',
 				'default' => false
 			);
 
@@ -149,6 +149,7 @@
 				'name' => 'last_modified_exclude',
 				'height' => '120',
 				'title' => __('Exclude pages:', 'clearfy'),
+				'layout' => array('hint-type' => 'icon'),
 				'hint' => sprintf(__('You can specify a page mask, for example: %s or %s. All pages that contain the string will be excluded. Each exclude must begin with a new line.', 'clearfy'), '/s=', '/manager/'),
 			);
 
@@ -180,7 +181,8 @@
 				'way' => 'buttons',
 				'name' => 'remove_last_item_breadcrumb_yoast',
 				'title' => __('Remove duplicate names in breadcrumbs WP SEO by Yoast', 'clearfy') . ' <span class="wbcr-clearfy-recomended-text">(' . __('Recommended', 'clearfy') . ')</span>',
-				'hint' => __('The last element in the breadcrumbs in the Yoast SEO plugin duplicates the title of the article. Some SEO-specialists consider this duplication to be superfluous.', 'clearfy') . '<br><b>Clearfy: </b>' . __('Removes duplication of the name in the breadcrumbs of the WP SEO plugin from Yoast.', 'clearfy'),
+				'layout' => array('hint-type' => 'icon'),
+				'hint' => __('The last element in the breadcrumbs in the Yoast SEO plugin duplicates the title of the article. Some SEO-specialists consider this duplication to be superfluous.', 'clearfy') . '<br><br><b>Clearfy: </b>' . __('Removes duplication of the name in the breadcrumbs of the WP SEO plugin from Yoast.', 'clearfy'),
 				'default' => false
 			);
 
@@ -188,8 +190,9 @@
 				'type' => 'checkbox',
 				'way' => 'buttons',
 				'name' => 'yoast_remove_image_from_xml_sitemap',
-				'title' => sprintf(__('Remove the tag %s from XML site map', 'clearfy'), '&lt;image:image&gt;') . ' <span class="wbcr-clearfy-recomended-text">(' . __('Recommended', 'clearfy') . ')</span>',
-				'hint' => __('Yandex.Webmaster swears on a standard XML card from the plugin Yoast, tk. it has a specific tag', 'clearfy') . '&lt;image:image&gt;<br><b>Clearfy: </b>' . sprintf(__('Remove the tag %s from XML site map of the plugin Yoast SEO.', 'clearfy'), '&lt;image:image&gt;') . '<br>--<br><span style="color:#dd2b19">' . __('Attention! After activation, turn off the site map and enable it back to regenerate it.', 'clearfy') . '</span>' . '<br><span style="color:#dd2b19">* ' . __('In older versions of Yoast SEO may not work - update the plugin Yoast', 'clearfy') . '</span>',
+				'title' => sprintf(__('Remove the tag %s from XML site map', 'clearfy'), 'image:image') . ' <span class="wbcr-clearfy-recomended-text">(' . __('Recommended', 'clearfy') . ')</span>',
+				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'red'),
+				'hint' => __('Yandex.Webmaster swears on a standard XML card from the plugin Yoast, tk. it has a specific tag', 'clearfy') . 'image:image<br><br><b>Clearfy: </b>' . sprintf(__('Remove the tag %s from XML site map of the plugin Yoast SEO.', 'clearfy'), 'image:image') . '<br>--<br><span class="hint-warnign-color">' . __('Attention! After activation, turn off the site map and enable it back to regenerate it.', 'clearfy') . '</span>' . '<br><span class="hint-warnign-color">' . __('In older versions of Yoast SEO may not work - update the plugin Yoast', 'clearfy') . '</span>',
 				'default' => false
 			);
 
@@ -197,8 +200,9 @@
 				'type' => 'checkbox',
 				'way' => 'buttons',
 				'name' => 'yoast_remove_head_comment',
-				'title' => sprintf(__('Remove comment from %s section', 'clearfy'), '&lt;head&gt;') . ' <span class="wbcr-clearfy-recomended-text">(' . __('Recommended', 'clearfy') . ')</span>',
-				'hint' => sprintf(__('The Yoast SEO plugin displays a comment of the form %s in %s section', 'clearfy'), '&lt;!-- This site is optimized with the Yoast SEO plugin v3.1.1 - https://yoast.com/wordpress/plugins/seo/ --&gt;', '&lt;head&gt;') . '<br><b>Clearfy: </b>' . sprintf(__('Removes the Yoast SEO plugin comment of their section %s', 'clearfy'), '&lt;head&gt;'),
+				'title' => sprintf(__('Remove comment from %s section', 'clearfy'), 'head') . ' <span class="wbcr-clearfy-recomended-text">(' . __('Recommended', 'clearfy') . ')</span>',
+				'layout' => array('hint-type' => 'icon'),
+				'hint' => sprintf(__('The Yoast SEO plugin displays a comment of the form %s in %s section', 'clearfy'), '!-- This site is optimized with the Yoast SEO plugin v3.1.1 - https://yoast.com/wordpress/plugins/seo/ --', 'head') . '<br><br><b>Clearfy: </b>' . sprintf(__('Removes the Yoast SEO plugin comment of their section %s', 'clearfy'), 'head'),
 				'default' => false
 			);
 
