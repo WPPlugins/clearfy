@@ -31,14 +31,14 @@
 		 * @since 1.0.0
 		 * @return void
 		 */
-		public function _showHeader()
+		/*public function _showHeader()
 		{
 			?>
 			<div class="wbcr-clearfy-header">
 				<?php _e('This page contains the security configuration settings for your site.', 'clearfy') ?>
 			</div>
 		<?php
-		}
+		}*/
 
 		/**
 		 * Permalinks options.
@@ -50,10 +50,10 @@
 		{
 			$options = array();
 
-			$options[] = array(
+			/*$options[] = array(
 				'type' => 'html',
 				'html' => array($this, '_showHeader')
-			);
+			);*/
 
 			$options[] = array(
 				'type' => 'checkbox',
@@ -79,21 +79,21 @@
 				'type' => 'checkbox',
 				'way' => 'buttons',
 				'name' => 'remove_x_pingback',
-				'title' => __('Disable X-Pingback', 'clearfy') . ' <span class="wbcr-clearfy-recomended-text">(' . __('Recommended', 'clearfy') . ')</span>',
+				'title' => __('Disable XML-RPC', 'clearfy') . ' <span class="wbcr-clearfy-recomended-text">(' . __('Recommended', 'clearfy') . ')</span>',
 				'layout' => array('hint-type' => 'icon'),
 				'hint' => __('A pingback is basically an automated comment that gets created when another blog links to you. A self-pingback is created when you link to an article within your own blog. Pingbacks are essentially nothing more than spam and simply waste resources.', 'clearfy') . '<br><b>Clearfy: </b>' . __('Removes the server responses a reference to the xmlrpc file.', 'clearfy'),
 				'default' => false
 			);
 
-			$options[] = array(
+			/*$options[] = array(
 				'type' => 'separator',
 				'cssClass' => 'factory-separator-dashed'
-			);
+			);*/
 
-			$options[] = array(
+			/*$options[] = array(
 				'type' => 'html',
 				'html' => array($this, '_showFormButton')
-			);
+			);*/
 
 			$formOptions = array();
 
@@ -103,7 +103,7 @@
 				//'cssClass' => 'postbox'
 			);
 
-			return apply_filters('wbcr_clr_general_form_options', $formOptions);
+			return apply_filters('wbcr_clr_defence_form_options', $formOptions);
 		}
 	}
 

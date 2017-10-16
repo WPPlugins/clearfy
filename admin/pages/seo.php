@@ -31,14 +31,14 @@
 		 * @since 1.0.0
 		 * @return void
 		 */
-		public function _showHeader()
+		/*public function _showHeader()
 		{
 			?>
 			<div class="wbcr-clearfy-header">
 				<?php _e('This page contains important settings for SEO optimization.', 'clearfy') ?>
 			</div>
 		<?php
-		}
+		}*/
 
 		/**
 		 * Permalinks options.
@@ -50,10 +50,10 @@
 		{
 			$options = array();
 
-			$options[] = array(
+			/*$options[] = array(
 				'type' => 'html',
 				'html' => array($this, '_showHeader')
-			);
+			);*/
 
 			$options[] = array(
 				'type' => 'checkbox',
@@ -206,7 +206,7 @@
 				'default' => false
 			);
 
-			$options[] = array(
+			/*$options[] = array(
 				'type' => 'separator',
 				'cssClass' => 'factory-separator-dashed'
 			);
@@ -214,7 +214,7 @@
 			$options[] = array(
 				'type' => 'html',
 				'html' => array($this, '_showFormButton')
-			);
+			);*/
 
 			$formOptions = array();
 
@@ -224,7 +224,7 @@
 				//'cssClass' => 'postbox'
 			);
 
-			return apply_filters('wbcr_clr_general_form_options', $formOptions);
+			return apply_filters('wbcr_clr_seo_form_options', $formOptions);
 		}
 	}
 

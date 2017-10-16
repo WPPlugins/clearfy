@@ -31,14 +31,14 @@
 		 * @since 1.0.0
 		 * @return void
 		 */
-		public function _showHeader()
+		/*public function _showHeader()
 		{
 			?>
 			<div class="wbcr-clearfy-header">
 				<?php _e('This page contains additional settings, usually not listed in the recommended list.', 'clearfy') ?>
 			</div>
 		<?php
-		}
+		}*/
 
 		/**
 		 * Permalinks options.
@@ -50,10 +50,10 @@
 		{
 			$options = array();
 
-			$options[] = array(
+			/*$options[] = array(
 				'type' => 'html',
 				'html' => array($this, '_showHeader')
-			);
+			);*/
 
 			$options[] = array(
 				'type' => 'checkbox',
@@ -70,7 +70,7 @@
 				'way' => 'buttons',
 				'name' => 'remove_unnecessary_link_admin_bar',
 				'title' => __('Removes links to wordpress.org site from the admin bar', 'clearfy'),
-				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'grey'),
+				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'green'),
 				'hint' => __('The first item in the toolbar goes wordpress logo and external links to wordpress.org, WP forums and documentation.', 'clearfy') . '<br><b>Clearfy</b>: ' . __('Removes all links to wordpress.org from the toolbar.', 'clearfy'),
 				'default' => false
 			);
@@ -104,16 +104,6 @@ So we recommend either disabling or limiting your revisions. ', 'clearfy') . ($i
 						? '<br>--<br><span class="hint-warnign-color">' . __('Warning! In the wp-config.php file, a constant WP_POST_REVISIONS is found, it determines the number of revisions. Delete it so you can change this value through the admin panel.', 'clearfy') . ' </span>'
 						: ''),
 				'default' => ''
-			);
-
-			$options[] = array(
-				'type' => 'separator',
-				'cssClass' => 'factory-separator-dashed'
-			);
-
-			$options[] = array(
-				'type' => 'html',
-				'html' => array($this, '_showFormButton')
 			);
 
 			$formOptions = array();

@@ -39,11 +39,11 @@
 		{
 			parent::assets($scripts, $styles);
 
-			$this->scripts->add(WBCR_CLR_PLUGIN_URL . '/admin/assets/js/general.010000.js');
+			$this->scripts->add(WBCR_CLR_PLUGIN_URL . '/admin/assets/js/general.js');
 
 			$params = array(
 				'ajaxurl' => admin_url('admin-ajax.php'),
-				'ajax_nonce' => wp_create_nonce('wbcr_clearfy_ajax_configurate_nonce'),
+				'ajax_nonce' => wp_create_nonce('wbcr_clearfy_ajax_quick_start_nonce'),
 			);
 			wp_localize_script('jquery', 'wbcr_clearfy_ajax', $params);
 		}
@@ -105,7 +105,7 @@
 		 */
 		public function gererate_reportAction()
 		{
-			require_once(WBCR_CLR_PLUGIN_DIR . '/includes/class.zip-archive.php');
+			require_once(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.zip-archive.php');
 
 			$reposts_dir = WBCR_CLR_PLUGIN_DIR . '/reports';
 			$reports_temp = $reposts_dir . '/temp';
@@ -135,13 +135,13 @@
 
 		public function selected($mode_name)
 		{
-			$get_mode = get_option('wbcr-clearfy_quick_mode');
+			$get_modes = get_option('wbcr-clearfy_quick_modes');
 
-			if( $get_mode == 'reset' || $mode_name == 'reset' ) {
+			if( $mode_name == 'reset' ) {
 				return ' wbcr-clearfy-mode-reset';
 			}
 
-			return $get_mode == $mode_name
+			return is_array($get_modes) && in_array($mode_name, $get_modes)
 				? ' wbcr-clearfy-active'
 				: '';
 		}
@@ -156,59 +156,99 @@
 				'clear_code' => __('Code Clearing', 'clearfy'),
 				'defence' => __('Security', 'clearfy'),
 				'seo_optimize' => __('Seo optimization', 'clearfy'),
+				'disable_all_updates' => __('Disable all updates', 'clearfy'),
+				'remove_default_widgets' => __('Remove default Widgets', 'clearfy'),
 				'reset' => __('Reset all settings', 'clearfy')
+
 			);
 			?>
-			<div class="wbcr-clr-options factory-bootstrap-329 factory-fontawesome-320">
-				<div class="row">
-					<div class="col-sm-6">
-						<div class="wbcr-clearfy-switch-success-message">
-							<?php _e('Settings successfully updated!', 'clearfy') ?>
-						</div>
-						<div class="wbcr-clearfy-switch-error-message">
-							<?php _e('During the setup, an unknown error occurred, please try again or contact the plug-in support.', 'clearfy') ?>
-						</div>
-						<div id="wbcr-clearfy-quick-mode-board" class="wbcr-clearfy-board">
-							<p><?php _e('This is the quick plug-in setup mode. Use it if you do not want to understand the settings or do not understand what settings you need to use.', 'clearfy') ?></p>
-							<h4><?php _e('Select mode', 'clearfy') ?></h4>
+			<div class="wbcr-clearfy-layer"></div>
+			<div class="wbcr-clearfy-confirm-popup">
+				<h3><?php _e('Are you sure you want to enable the this options?', 'clearfy') ?></h3>
 
-							<p><?php _e('After selecting the mode, the plug-in automatically activates the necessary settings for the mode.', 'clearfy') ?></p>
+				<div class="wbcr-clearfy-reset-warning-message">
+					<?php _e('After confirmation, all the settings of the plug-in will return to the default state. Make backup settings by copying data from the export field.', 'clearfy') ?>
+				</div>
+				<ul class="wbcr-clearfy-list-options"></ul>
+				<div class="wbcr-clearfy-popup-buttons">
+					<button class="wbcr-clearfy-popup-button-ok"><?php _e('Confirm', 'clearfy') ?></button>
+					<button class="wbcr-clearfy-popup-button-cancel"><?php _e('Cancel', 'clearfy') ?></button>
+				</div>
+			</div>
 
-							<div class="row">
-								<?php foreach($allow_mods as $mode_name => $mode_title): ?>
-									<div class="col-sm-4">
-										<div class="wbcr-clearfy-switch<?= $this->selected($mode_name) ?>" data-mode="<?= $mode_name ?>">
-											<?= $mode_title ?>
-											<div class="wbcr-clearfy-switch-confirmation">
-												<button class="wbcr-clearfy-confirm-button-accept"><?php _e('Ok', 'clearfy'); ?></button>
-												<button class="wbcr-clearfy-confirm-button-cancel"><?php _e('Cancel', 'clearfy'); ?></button>
-											</div>
+			<div class="row">
+				<div class="col-sm-8">
+					<div id="wbcr-clearfy-quick-mode-board">
+						<p><?php _e('This is the quick plug-in setup mode. Use it if you do not want to understand the settings or do not understand what settings you need to use.', 'clearfy') ?></p>
+						<h4><?php _e('Select mode', 'clearfy') ?></h4>
+
+						<p><?php _e('After selecting the mode, the plug-in automatically activates the necessary settings for the mode.', 'clearfy') ?></p>
+
+						<div class="row">
+							<?php foreach($allow_mods as $mode_name => $mode_title): ?>
+								<div class="col-sm-4">
+									<?php
+										$group = WbcrClr_Group::getInstance($mode_name);
+
+										$filter_mode_options = array();
+										foreach($group->getOptions() as $option) {
+											$filter_mode_options[$option->getName()] = $option->getTitle();
+										}
+
+										$print_group_options = wbcr_get_escape_json($filter_mode_options);
+									?>
+									<div class="wbcr-clearfy-switch<?= $this->selected($mode_name) ?>" data-mode="<?= $mode_name ?>" data-mode-options="<?= $print_group_options ?>">
+										<?= $mode_title ?>
+										<div class="wbcr-clearfy-switch-confirmation">
+											<button class="wbcr-clearfy-cancel-mode"><?php _e('Cancel', 'clearfy'); ?></button>
 										</div>
 									</div>
-								<?php endforeach; ?>
-							</div>
-						</div>
-					</div>
-					<div class="col-sm-4">
-						<div class="wbcr-clearfy-troubleshooting-board wbcr-clearfy-board">
-							<p><?php _e('If you faced with any issues, please follow the steps below to get quickly quality support:', 'clearfy') ?></p>
-							<ol>
-								<li>
-									<p><?php _e('Generate a debug report which will contains inforamtion about your configuratin and installed plugins', 'clearfy') ?></p>
-
-									<p>
-										<a href="<?= admin_url('options-general.php?page=quick_start-' . $wbcr_clearfy_plugin->pluginName . '&action=gererate_report'); ?>" class="button"><?php _e('Generate Debug Report', 'clearfy') ?></a>
-									</p>
-								</li>
-								<li>
-									<p><?php _e('Send a message to <b>wordpress.webraftic@gmail.com</b> include the debug report into the message body.', 'clearfy'); ?></p>
-								</li>
-							</ol>
-							<p style="margin-bottom: 0px;"><?php _e('We guarantee to respond you within 7 business day.', 'clearfy') ?></p>
+								</div>
+							<?php endforeach; ?>
 						</div>
 					</div>
 				</div>
+				<div class="col-sm-4">
+					<div class="wbcr-clearfy-switch-success-message">
+						<?php _e('Settings successfully updated!', 'clearfy') ?>
+					</div>
+					<div class="wbcr-clearfy-switch-error-message">
+						<?php _e('During the setup, an unknown error occurred, please try again or contact the plug-in support.', 'clearfy') ?>
+					</div>
+				</div>
+				<div class="col-sm-4">
+					<div class="wbcr-clearfy-export-import-board wbcr-clearfy-board">
+						<p>
+							<label for="wbcr-clearfy-import-export">
+								<strong><?php _e('Import/Export settings', 'clearfy') ?></strong>
+							</label>
+							<textarea id="wbcr-clearfy-import-export"><?= wbcr_get_export_options(); ?></textarea>
+							<button class="button wbcr-clearfy-import-options-button"><?php _e('Import options', 'clearfy') ?></button>
+						</p>
+					</div>
+				</div>
+				<div class="col-sm-4">
+					<div class="wbcr-clearfy-troubleshooting-board wbcr-clearfy-board">
+						<h4><?php _e('Support', 'clearfy') ?></h4>
+
+						<p><?php _e('If you faced with any issues, please follow the steps below to get quickly quality support:', 'clearfy') ?></p>
+						<ol>
+							<li>
+								<p><?php _e('Generate a debug report which will contains inforamtion about your configuratin and installed plugins', 'clearfy') ?></p>
+
+								<p>
+									<a href="<?= admin_url('options-general.php?page=quick_start-' . $wbcr_clearfy_plugin->pluginName . '&action=gererate_report'); ?>" class="button"><?php _e('Generate Debug Report', 'clearfy') ?></a>
+								</p>
+							</li>
+							<li>
+								<p><?php _e('Send a message to <b>wordpress.webraftic@gmail.com</b> include the debug report into the message body.', 'clearfy'); ?></p>
+							</li>
+						</ol>
+						<p style="margin-bottom: 0px;"><?php _e('We guarantee to respond you within 7 business day.', 'clearfy') ?></p>
+					</div>
+				</div>
 			</div>
+
 		<?php
 		}
 	}

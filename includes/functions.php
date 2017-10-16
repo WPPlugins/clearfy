@@ -7,6 +7,91 @@
 	 */
 
 	/**
+	 * @param string $return
+	 * @return array|string
+	 */
+	function wbcr_get_export_options($return = 'json')
+	{
+		global $wpdb;
+
+		$export_options = array();
+		$request = $wpdb->get_results("SELECT option_name, option_value FROM {$wpdb->prefix}options WHERE option_name LIKE '%wbcr-clearfy_%'");
+
+		if( !empty($request) ) {
+			foreach($request as $option) {
+				$export_options[$option->option_name] = $option->option_value;
+			}
+		}
+
+		if( $return == 'array' ) {
+			return $export_options;
+		}
+
+		return wbcr_get_escape_json($export_options);
+	}
+
+	/**
+	 * Merge arrays, inserting $arr2 into $arr1 before/after certain key
+	 *
+	 * @param array $arr Modifyed array
+	 * @param array $inserted Inserted array
+	 * @param string $position 'before' / 'after' / 'top' / 'bottom'
+	 * @param string $key Associative key of $arr1 for before/after insertion
+	 *
+	 * @return array
+	 */
+	function wbcr_array_merge_insert(array $arr, array $inserted, $position = 'bottom', $key = null)
+	{
+		if( $position == 'top' ) {
+			return array_merge($inserted, $arr);
+		}
+		$key_position = ($key === null)
+			? false
+			: array_search($key, array_keys($arr));
+		if( $key_position === false OR ($position != 'before' AND $position != 'after') ) {
+			return array_merge($arr, $inserted);
+		}
+		if( $position == 'after' ) {
+			$key_position++;
+		}
+
+		return array_merge(array_slice($arr, 0, $key_position, true), $inserted, array_slice($arr, $key_position, null, true));
+	}
+
+	/**
+	 * Try to get variable from JSON-encoded post variable
+	 *
+	 * Note: we pass some params via json-encoded variables, as via pure post some data (ex empty array) will be absent
+	 *
+	 * @param string $name $_POST's variable name
+	 *
+	 * @return array
+	 */
+	function wbcr_maybe_get_post_json($name)
+	{
+		if( isset($_POST[$name]) AND is_string($_POST[$name]) ) {
+			$result = json_decode(stripslashes($_POST[$name]), true);
+			if( !is_array($result) ) {
+				$result = array();
+			}
+
+			return $result;
+		} else {
+			return array();
+		}
+	}
+
+	/**
+	 * Escape json data
+	 * @param  array $data
+	 * @return string escaped json string
+	 */
+	function wbcr_get_escape_json(array $data)
+	{
+		return htmlspecialchars(json_encode($data), ENT_QUOTES, 'UTF-8');
+	}
+
+	/**
 	 * Html minify function by Tim Eckel<tim@leethost.com>
 	 * @param $buffer
 	 * @return mixed

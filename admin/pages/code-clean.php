@@ -5,7 +5,7 @@
 	 *
 	 * @since 1.0.0
 	 */
-	class WbcrClr_GeneralPage extends WbcrClr_Page {
+	class WbcrClr_CodeCleanPage extends WbcrClr_Page {
 
 		/**
 		 * The id of the page in the admin menu.
@@ -16,7 +16,7 @@
 		 * @since 1.0.0
 		 * @var string
 		 */
-		public $id = "general";
+		public $id = "code_clean";
 
 		//public $internal = false;
 
@@ -24,7 +24,7 @@
 		{
 			parent::__construct($plugin);
 
-			$this->menuTitle = __('Header cleaning', 'clearfy');
+			$this->menuTitle = __('Code cleaning', 'clearfy');
 		}
 
 		/**
@@ -33,14 +33,14 @@
 		 * @since 1.0.0
 		 * @return void
 		 */
-		public function _showHeader()
+		/*public function _showHeader()
 		{
 			?>
 			<div class="wbcr-clearfy-header">
 				<?php _e('On this settings page, you can optimize the source code of the page.', 'clearfy') ?>
 			</div>
 		<?php
-		}
+		}*/
 
 		/**
 		 * Permalinks options.
@@ -52,10 +52,10 @@
 		{
 			$options = array();
 
-			$options[] = array(
+			/*$options[] = array(
 				'type' => 'html',
 				'html' => array($this, '_showHeader')
-			);
+			);*/
 
 			$options[] = array(
 				'type' => 'checkbox',
@@ -176,7 +176,7 @@
 				'default' => false
 			);
 
-			$options[] = array(
+			/*$options[] = array(
 				'type' => 'separator',
 				'cssClass' => 'factory-separator-dashed'
 			);
@@ -184,7 +184,7 @@
 			$options[] = array(
 				'type' => 'html',
 				'html' => array($this, '_showFormButton')
-			);
+			);*/
 
 			$formOptions = array();
 
@@ -194,8 +194,8 @@
 				//'cssClass' => 'postbox'
 			);
 
-			return apply_filters('wbcr_clr_general_form_options', $formOptions);
+			return apply_filters('wbcr_clr_code_clean_form_options', $formOptions);
 		}
 	}
 
-	FactoryPages321::register($wbcr_clearfy_plugin, 'WbcrClr_GeneralPage');
+	FactoryPages321::register($wbcr_clearfy_plugin, 'WbcrClr_CodeCleanPage');

@@ -2,10 +2,10 @@
 	/**
 	 * Plugin Name: Clearfy - disable unused features
 	 * Plugin URI: https://wordpress.org/plugins/clearfy/
-	 * Description: Disable the rest api, emojis, rss, xml-rpc, revision. Remove Yoast SEO Comments, reduce HTTP requests, heartbeat and revision control.
+	 * Description: Disables unused Wordpress features, improves performance and increases SEO rankings, using Clearfy, which makes WordPress very easy.
 	 * Author: Webcraftic <wordpress.webraftic@gmail.com>
-	 * Version: 1.1.1
-	 * Text Domain: сlearfy
+	 * Version: 1.1.2
+	 * Text Domain: clearfy
 	 * Domain Path: /languages/
 	 */
 
@@ -35,7 +35,7 @@
 		$wbcr_clearfy_plugin = new Factory325_Plugin(__FILE__, array(
 			'name' => 'wbcr_clearfy',
 			'title' => __('Clearfy - disable unused features', 'clearfy'),
-			'version' => '1.1.1',
+			'version' => '1.1.2',
 			'host' => 'wordpress.org'
 		));
 
@@ -49,14 +49,27 @@
 		));
 
 		require(WBCR_CLR_PLUGIN_DIR . '/includes/functions.php');
+		require(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.configurate.php');
 
 		// loading other files
 		if( is_admin() ) {
 			require(WBCR_CLR_PLUGIN_DIR . '/admin/boot.php');
+			require(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.configurate-updates.php');
+
+			new WbcrClearfy_ConfigUpdates();
 		}
 
-		require(WBCR_CLR_PLUGIN_DIR . '/includes/class.core.php');
-		new WbcrClearfy_Plugin();
+		require(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.configurate-code-clean.php');
+		require(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.configurate-privacy.php');
+		require(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.configurate-security.php');
+		require(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.configurate-seo.php');
+		require(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.configurate-advanced.php');
+
+		new WbcrClearfy_ConfigCodeClean();
+		new WbcrClearfy_ConfigPrivacy();
+		new WbcrClearfy_ConfigSecurity();
+		new WbcrClearfy_ConfigSeo();
+		new WbcrClearfy_ConfigAdvanced();
 	}
 
 	/**

@@ -31,14 +31,14 @@
 		 * @since 1.0.0
 		 * @return void
 		 */
-		public function _showHeader()
+		/*public function _showHeader()
 		{
 			?>
 			<div class="wbcr-clearfy-header">
 				<?php _e('On this page you can configure the privacy settings of your site.', 'clearfy') ?>
 			</div>
 		<?php
-		}
+		}*/
 
 		/**
 		 * Permalinks options.
@@ -50,10 +50,10 @@
 		{
 			$options = array();
 
-			$options[] = array(
+			/*$options[] = array(
 				'type' => 'html',
 				'html' => array($this, '_showHeader')
-			);
+			);*/
 
 			$options[] = array(
 				'type' => 'checkbox',
@@ -95,7 +95,7 @@
 				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'grey'),
 				'hint' => __('Enter Stylesheet/Script file names to exclude from version removal (each exclude file starts with a new line)', 'clearfy') . '<br><br><b>' . __('Example', 'clearfy') . ':</b>' . ' http://testwp.dev/wp-includes/js/jquery/jquery.js',
 			);
-			$options[] = array(
+			/*$options[] = array(
 				'type' => 'separator',
 				'cssClass' => 'factory-separator-dashed'
 			);
@@ -103,7 +103,7 @@
 			$options[] = array(
 				'type' => 'html',
 				'html' => array($this, '_showFormButton')
-			);
+			);*/
 
 			$formOptions = array();
 

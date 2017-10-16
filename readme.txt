@@ -1,21 +1,23 @@
 === Clearfy - disable unused features ===
-Tags: Disable Emoji, Disable Embeds, Remove Querystrings, Disable rest api, remove rss feeds, remove meta generator, Yoast SEO remove comments, Yoast SEO, Yoast SEO breadcrumbs, disable embeds,remove embeds, remove rsd link, dns-prefetch, remove dns-prefetch, meta generator, rsd, rsd link, wlw manifest link, remove wlw manifest link, next link, prev link, remove next link, remove prev link, canonical link, remove canonical link, shortlink link, remove shortlink link, emoji, attachment pages, remove attachment pages, rss feeds, disable rss feeds, rest api, disable rest api, remove rest api, clearfy, archives date, post pagination, archives author, hide login errors, recent comments, tag, rpc, xml, xml rpc, xmlrpc, admin bar, remove querystrings, reduce HTTP requests, disable heartbeat, disable revision, heartbeat, revision, clean, optimize, remove rest-api, remove rest-api, remove jquery migrate, html minify, robots.txt editor
+Tags: disable emoji, disable embeds, remove querystrings, disable rest api, remove rss feeds, remove meta generator, yoast seo remove comments, yoast seo, yoast seo breadcrumbs, disable embeds,remove embeds, remove rsd link, dns-prefetch, remove dns-prefetch, meta generator, rsd, rsd link, wlw manifest link, remove wlw manifest link, next link, prev link, remove next link, remove prev link, canonical link, remove canonical link, shortlink link, remove shortlink link, emoji, attachment pages, remove attachment pages, rss feeds, disable rss feeds, rest api, disable rest api, remove rest api, clearfy, archives date, post pagination, archives author, hide login errors, recent comments, tag, rpc, xml, xml rpc, xmlrpc, admin bar, remove querystrings, reduce HTTP requests, disable heartbeat, disable revision, heartbeat, revision, clean, optimize, remove rest-api, remove rest-api, remove jquery migrate, html minify, robots.txt editor, plugin updates, disable plugin updates, disable core updates, core updates, enable automatic updates, disable widgets, disable default widgets, bicycles by falbar
 Contributors: webcraftic
+Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=VDX7JNTQPNPFW
 Requires at least: 4.2
 Tested up to: 4.8
 Stable tag: trunk
 License: GPLv2
 
-Disable the rest api, emojis, rss, xml-rpc, revision. Remove Yoast SEO Comments, reduce HTTP requests, heartbeat and revision control.
+Disables unused Wordpress features, improves performance and increases SEO rankings, using Clearfy, which makes WordPress very easy.
 
 == Description ==
 
-We developed the "Clearfy - disable unused features"  plugin with simplicity in mind. We use all of these optimizations on our own sites and are excited to provide an easy way for you to now have them too! No messing around with code or your functions.php file. Performance optimizations shouldn’t have to be complicated and so everything can be enabled/disabled with a single click. This plugin will remove query strings from static resources like CSS & JS files inside the HTML <head> element to improve your speed scores in services like Pingdom, GTmetrix, PageSpeed and YSlow.
+Our company has been developing plugins and themes for Wordpress for many years and every time we develop a website for our clients, we face a number of problems. Our clients` websites are highly specialized and most of the functions that Wordpress provides are not required for the operation of their sites. These functions are simply not used by our clients, but still they consume hosting resources or create SEO optimization problems, sometimes they just disturb editors in their daily work. Fortunately for you, we made a decision to release a universal plugin to enable and disable unused Wordpress options.
 
-+28 points to improve your site, SEO optimization, reduce HTTP requests, delete duplicate pages, cleanup code from garbage, correct redirects, advanced protection and more ...
+Previously, ordinary webmasters had to hire a developer and pay a huge amount of money to solve typical tasks for disabling functions and optimizing Wordpress. Now most of your problems have been shifted to our shoulders and we are ready to solve them. All you need to do is to download the free plugin Cleary. We personally tested all functions of the plugin on our sites and achieved good results of WordPress performance. Testing was done on such popular resources as Pingdom, GTmetrix, PageSpeed and YSlow.
 
-Current features include:
+We also noticed a very important feature: improvement of pages indexing and increase of the website`s traffic, due to simple seo optimization.
 
+All features of the plugin:
 * <strong>Remove jQuery Migrate</strong>
 * <strong>Remove Querystrings</strong>
 * <strong>Disable Embeds</strong>
@@ -42,67 +44,28 @@ Current features include:
 * <strong>Remove meta generator</strong>
 * <strong>Hide author login</strong>
 * <strong>Hide errors when logging into the site</strong>
-* <strong>Disable X-Pingback</strong>
+* <strong>Disable XML-RPC</strong>
 * <strong>Disable RSS feeds</strong>
 * <strong>Remove field "site" in comment form</strong>
 * <strong>Removes links to wordpress.org site from the admin bar</strong>
 * <strong>Disable revision and limit Post Revisions</strong>
+* <strong>Disable plugin and theme updates</strong>
+* <strong>Enable plugin and theme automatic updates</strong>
+* <strong>Disable core updates or select the update mode</strong>
+* <strong>Disable automatic translation updates</strong>
+* <strong>Enable updates for VCS Installations</strong>
+* <strong>Remove the default widgets (Links, Arhives, Meta, Search..)</strong>
 
-== Russian translate ==
+As you can see, the plugin has a huge set of functions, and to disable any function you just need to click the mouse.
 
-Мы разработали плагин «Clearfy - скрыть бесполезные функции» очень простым и легким, но в тоже время очень полезным для вашего сайта.
+Forget about opening functions.php and entering code yourself! It is not only inconvenient but also can lead to critical errors and break your site. This code is not updated and as a result becomes obsolete. Use Clearfy to solve the needed tasks, because the plugin does not load your site and is constantly updated by professionals in the Wordpress field.
 
-Все оптимизации, которые предоставляет наш плагин, применены на наших собственных сайтах и мы готовы с вами поделиться нашими наработками!
-Вам не нужно лезть в код или файл functions.php. Оптимизация производительности не должна быть сложной, поэтому в нашем плагине, все можно включить и отключить одним щелчком мыши.
+Of course, there are many similar solutions to our plugin, but in order to replace the Clearfy plugin, you will need to install more than 30 plugins, where each plugin plays its small role.
+This amazing plugin will be an excellent helper in SEO optimization, performance optimization and security.
 
-Этот плагин удалит ненужные запросы статических ресурсов, таких как CSS и JS-файлы внутри элемента HTML <head>, чтобы улучшить показатели скорости в таких сервисах, как Pingdom, GTmetrix, PageSpeed и YSlow.
-Функции плагина не ограничиваются удалением статистических ресурсов, он способен решать проблемы безопасности и seo оптимизации, очищать код и многое другое.
+Important to know! This plugin does not replace the functions of other plugins in the area of SEO optimization or performance optimization, security, etc. Our plugin complements these functions, so feel free to download free Clearfy and disable unused Wordpress functions.
 
-Вы получите +30 полезных функций для улучшения вашего сайта, SEO оптимизации, сокращения HTTP-запросов, удаления дублей страниц, очистки кода от мусора, правильной переадресации, и т.д.
-
-Возможности, которые предоставляет плагин:
-
-* <strong>Remove jQuery Migrate</strong>
-* <strong>Удаляет Querystrings (строки запроса)</strong>
-* <strong>Отключает Embeds</strong>
-* <strong>Отключает Rest API</strong>
-* <strong>Отключает Emojis (эмоции)</strong>
-* <strong>Удаляет jQuery Migrate</strong>
-* <strong>Отключает Embeds</strong>
-* <strong>Удаляет dns-prefetch</strong>
-* <strong>Удаляет RSD ссылку</strong>
-* <strong>Удаляет wlwmanifest Link</strong>
-* <strong>Удаляет короткие ссылки</strong>
-* <strong>Удаляет ссылки следующая, предыдущая запись</strong>
-* <strong>Удаляет стили .recentcomments</strong>
-* <strong>Автоматически устанавливать атрибут alt</strong>
-* <strong>Заменяет внешние ссылки в комментариях на JavaScript код</strong>
-* <strong>Заменяет внешние ссылки от авторов комментариев на код JavaScript</strong>
-* <strong>Автоматически вставляет заголовок Last Modified и возвращать заголовок If-Modified-Since</strong>
-* <strong>Удаляет дубли имен в хлебных крошках WP SEO Yoast</strong>
-* <strong>Удаляет тег &lt;image:image&gt; из XML карты сайта плагин Yoast SEO.</strong>
-* <strong>Удаляет Yoast SEO комментарии из секции &lt;head&gt;</strong>
-* <strong>Удаляет архивы дат</strong>
-* <strong>Удаляет архивы автора</strong>
-* <strong>Удаляет метки архивов</strong>
-* <strong>Удаляет страницы вложений</strong>
-* <strong>Удаляет постраничную навигацию записей</strong>
-* <strong>Удаляет ?replytocom</strong>
-* <strong>Удаляет meta generator</strong>
-* <strong>Убирает возможность узнать логин автора</strong>
-* <strong>Спрятать ошибки при входе на сайт</strong>
-* <strong>Убирает ссылку на X-Pingback и возможность спамить pingback-ами</strong>
-* <strong>Отключить RSS каналы</strong>
-* <strong>Удаляет поле "Сайт" в форме комментариев</strong>
-* <strong>Удаляет ссылки на wordpress.org сайт из панели администратора</strong>
-* <strong>Отключить ревизии и установить лимит</strong>
-
-Все эти функции абсолютно бесплатны, качайте бесплатный «Clearfy - скрыть бесполезные функции» и наслаждайтесь результами оптимизации вашего сайта.
-
-<strong>Если вы думаете, что напрямую использовать код для решения этих задач лучше, то это не совсем так. Вы только уменьшите объем php кода, но на производительности это никак не отразится.
-А вот недостатки прямого включения кода в том, что это сложно обычному пользователю, большой риск критических ошибок и этот код попросту не обновляется.</strong>
-
-Поэтому не занимайтесь ерундой. Желаем вам успехов!
+Everyone must have this plugin. Tell your friends and colleagues about it, so you will help them to solve a lot of problems connected with Wordpress.
 
 == Translations ==
 
@@ -127,6 +90,17 @@ This section describes how to install the plugin and get it working.
 4. Features
 
 == Changelog ==
+= 1.1.2 =
+* Redesigned plugin interface design
+* Updated quick setup assistant, now it provides you with information about disabled functions.
+* Added plugin import and export settings
+* Added new features "Remove default widgets settings and quick mode"
+* Added new features "Disable and enable automatic updates of plugin or themes"
+* Added new features "Disable and enable auto core updates"
+* Added new features "Disable all updates qick mode"
+* Added donate button
+* Update readme.txt
+
 = 1.1.1 =
 * Fixed caching of styles and scripts
 
@@ -152,5 +126,5 @@ This section describes how to install the plugin and get it working.
 * Added uninstall.php
 
 = 1.0.2 =
-* Updated readmy.txt file
+* Updated readme.txt file
 * Translated the plugin into Russian
