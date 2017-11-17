@@ -14,7 +14,7 @@
  * 
  * @since 1.0.0
  */
-class FactoryForms328_MoreLinkHolder extends FactoryForms328_Holder {
+class FactoryForms329_MoreLinkHolder extends FactoryForms329_Holder {
     
     /**
      * A holder type.

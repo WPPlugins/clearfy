@@ -14,7 +14,7 @@
 	 *
 	 * @since 1.0.0
 	 */
-	class Factory325_ScriptList extends Factory325_AssetsList {
+	class Factory326_ScriptList extends Factory326_AssetsList {
 
 		public $localizeData = array();
 		public $useAjax = false;

@@ -12,7 +12,7 @@
 /**
  * The base class for all form layouts. 
  */
-abstract class FactoryForms328_FormLayout extends FactoryForms328_Holder {
+abstract class FactoryForms329_FormLayout extends FactoryForms329_Holder {
     
     /**
      * A form layout name.
@@ -35,7 +35,7 @@ abstract class FactoryForms328_FormLayout extends FactoryForms328_Holder {
      * 
      * @since 1.0.0
      * @param mixed[] $options A holder options.
-     * @param FactoryForms328_Form $form A parent form.
+     * @param FactoryForms329_Form $form A parent form.
      */
     public function __construct($options, $form) {
 
@@ -44,8 +44,8 @@ abstract class FactoryForms328_FormLayout extends FactoryForms328_Holder {
         
         parent::__construct($options, $form);
 
-        $this->addCssClass('factory-forms-328-' . $this->type);  
-        $this->addCssClass('factory-forms-328-' . $this->name);
+        $this->addCssClass('factory-forms-329-' . $this->type);  
+        $this->addCssClass('factory-forms-329-' . $this->name);
     }
     
     /**

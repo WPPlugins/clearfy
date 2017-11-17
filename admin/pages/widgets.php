@@ -11,34 +11,21 @@
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages321_AdminPage
+		 * @see FactoryPages322_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
 		 */
 		public $id = "widgets";
 
-		public function __construct(Factory325_Plugin $plugin)
-		{
-			parent::__construct($plugin);
+		public $page_menu_dashicon = 'dashicons-networking';
 
+		public function __construct(Factory326_Plugin $plugin)
+		{
 			$this->menuTitle = __('Widgets', 'clearfy');
-		}
 
-		/**
-		 * Shows the description above the options.
-		 *
-		 * @since 1.0.0
-		 * @return void
-		 */
-		/*public function _showHeader()
-		{
-			?>
-			<div class="wbcr-clearfy-header">
-				<?php _e('This page contains additional settings, usually not listed in the recommended list.', 'clearfy') ?>
-			</div>
-		<?php
-		}*/
+			parent::__construct($plugin);
+		}
 
 		/**
 		 * Permalinks options.
@@ -188,4 +175,4 @@
 		}
 	}
 
-	FactoryPages321::register($wbcr_clearfy_plugin, 'WbcrClr_WidgetsPage');
+	FactoryPages322::register($wbcr_clearfy_plugin, 'WbcrClr_WidgetsPage');

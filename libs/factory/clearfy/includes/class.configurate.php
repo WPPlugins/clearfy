@@ -6,10 +6,11 @@
 	 * @copyright (c) 2017 Webraftic Ltd
 	 * @version 1.0
 	 */
-	abstract class WbcrClearfy_Configurate {
+	abstract class WbcrFactoryClearfy_Configurate {
 		
-		public function __construct()
+		public function __construct(Factory326_Plugin $plugin)
 		{
+			$this->plugin = $plugin;
 			$this->registerActionsAndFilters();
 		}
 
@@ -27,6 +28,6 @@
 		 */
 		public function getOption($option_name, $default = false)
 		{
-			return get_option('wbcr-clearfy_' . $option_name, $default);
+			return get_option($this->plugin->pluginName . '_' . $option_name, $default);
 		}
 	}

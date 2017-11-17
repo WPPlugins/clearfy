@@ -8,7 +8,7 @@
 
 	function wbcr_clearfy_import_settings()
 	{
-		global $wpdb;
+		global $wpdb, $wbcr_clearfy_plugin;
 
 		check_ajax_referer('wbcr_clearfy_ajax_quick_start_nonce', 'security');
 
@@ -35,7 +35,7 @@
 
 		$query .= implode(', ', $place_holders);
 
-		$wpdb->query("DELETE FROM {$wpdb->prefix}options WHERE option_name LIKE '%wbcr-clearfy_%';");
+		$wpdb->query("DELETE FROM {$wpdb->prefix}options WHERE option_name LIKE '%" . $wbcr_clearfy_plugin->pluginName . "_%';");
 		$wpdb->query($wpdb->prepare("$query ", $values));
 
 		echo json_encode(array('status' => 'success'));

@@ -6,7 +6,7 @@
 	 * @copyright (c) 2017 Webraftic Ltd
 	 * @version 1.0
 	 */
-	class WbcrClearfy_ConfigSeo extends WbcrClearfy_Configurate {
+	class WbcrClearfy_ConfigSeo extends WbcrFactoryClearfy_Configurate {
 		
 		public function registerActionsAndFilters()
 		{
@@ -18,15 +18,7 @@
 			if( $this->getOption('content_image_auto_alt') ) {
 				add_filter('the_content', array($this, 'contentImageAutoAlt'));
 			}
-			
-			if( $this->getOption('comment_text_convert_links_pseudo') ) {
-				add_filter('comment_text', array($this, 'commentTextConvertLinksPseudo'));
-			}
-			
-			if( $this->getOption('pseudo_comment_author_link') ) {
-				add_filter('get_comment_author_link', array($this, 'pseudoCommentAuthorLink'), 100, 3);
-			}
-			
+
 			if( $this->getOption('right_robots_txt') ) {
 				add_filter('robots_txt', array($this, 'rightRobotsTxt'));
 			}
@@ -104,64 +96,6 @@
 			$content = str_replace($pattern, $replacement, $content);
 			
 			return $content;
-		}
-		
-		/**
-		 * Convert links in comment text into span pseudo links
-		 *
-		 * @param $comment_text
-		 * @return mixed
-		 */
-		
-		public function commentTextConvertLinksPseudo($comment_text)
-		{
-			
-			return $this->convertLinksPseudo($comment_text);
-		}
-		
-		/**
-		 * Convert links into span pseudo links
-		 *
-		 * @param $text
-		 * @return mixed
-		 */
-		
-		public function convertLinksPseudo($text)
-		{
-
-			return preg_replace_callback('/<a[^>]+href=[\'"](https?:\/\/[^"\']+)[\'"][^>]+>(.*?)<\/a>/i', array(
-				$this,
-				'replaceLinks'
-			), $text);
-		}
-
-		public function replaceLinks($matches)
-		{
-			if( $matches[1] == get_home_url() ) {
-				return $matches[0];
-			}
-
-			return '<span class="wbcr-clearfy-pseudo-link" data-uri="' . $matches[1] . '" > ' . $matches[2] . '</span>';
-		}
-
-		/**
-		 * Convert author link to pseudo link
-		 *
-		 * @return string
-		 */
-
-		public function pseudoCommentAuthorLink($return, $author, $comment_ID)
-		{
-			$url = get_comment_author_url($comment_ID);
-			$author = get_comment_author($comment_ID);
-
-			if( empty($url) || 'http://' == $url ) {
-				$return = $author;
-			} else {
-				$return = '<span class="wbcr-clearfy-pseudo-link" data-uri="' . $url . '">' . $author . '</span>';
-			}
-
-			return $return;
 		}
 
 		/**

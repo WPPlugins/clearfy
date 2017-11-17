@@ -14,7 +14,7 @@
  * 
  * @since 1.0.0
  */
-class FactoryForms328_TabHolder extends FactoryForms328_Holder {
+class FactoryForms329_TabHolder extends FactoryForms329_Holder {
     
     /**
      * A holder type.
@@ -37,7 +37,7 @@ class FactoryForms328_TabHolder extends FactoryForms328_Holder {
      * 
      * @since 1.0.0
      * @param mixed[] $options A holder options.
-     * @param FactoryForms328_Form $form A parent form.
+     * @param FactoryForms329_Form $form A parent form.
      */
     public function __construct($options, $form) {
         parent::__construct($options, $form);
@@ -69,7 +69,7 @@ class FactoryForms328_TabHolder extends FactoryForms328_Holder {
                 $hasIcon = isset( $element->options['icon'] );
                 if ( $hasIcon ) $tabIcon = $element->options['icon'];
                 
-                $builder = new FactoryForms328_HtmlAttributeBuilder();
+                $builder = new FactoryForms329_HtmlAttributeBuilder();
                 $builder->addCssClass('factory-tab-item-header');
                 $builder->addCssClass('factory-tab-item-header-'. $element->getName() );     
                 if ( $hasIcon ) $builder->addCssClass('factory-tab-item-header-with-icon');

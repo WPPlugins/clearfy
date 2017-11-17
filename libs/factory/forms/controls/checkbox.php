@@ -14,7 +14,7 @@
 	 * @package factory-forms
 	 * @since 1.0.0
 	 */
-	class FactoryForms328_CheckboxControl extends FactoryForms328_Control {
+	class FactoryForms329_CheckboxControl extends FactoryForms329_Control {
 
 		public $type = 'checkbox';
 
@@ -122,10 +122,10 @@
 			<div <?php $this->attrs() ?>>
 				<button type="button" class="btn btn-default btn-small btn-sm factory-on <?php if( $value ) {
 					echo 'active';
-				} ?>"><?php _e('On', 'factory_forms_328') ?></button>
+				} ?>"><?php _e('On', 'factory_forms_329') ?></button>
 				<button type="button" class="btn btn-default btn-small btn-sm factory-off <?php if( !$value ) {
 					echo 'active';
-				} ?>" data-value="0"><?php _e('Off', 'factory_forms_328') ?></button>
+				} ?>" data-value="0"><?php _e('Off', 'factory_forms_329') ?></button>
 				<input type="checkbox" style="display: none" id="<?php echo $nameOnForm ?>" class="factory-result" name="<?php echo $nameOnForm ?>" value="<?= $value ?>" <?php if( $value ) {
 					echo 'checked="checked"';
 				} ?>" />

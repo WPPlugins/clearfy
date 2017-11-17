@@ -30,7 +30,7 @@
     // GRADIENT CONTROL DEFINITION
     // ================================
     
-    $.fn.factoryBootstrap329_gradientControl = function (option) {
+    $.fn.factoryBootstrap330_gradientControl = function (option) {
         return this.each(function () {
             var $this = $(this);
             var data  = $this.data('factory.gradient-control');
@@ -39,13 +39,13 @@
         });
     };
 
-    $.fn.factoryBootstrap329_gradientControl.Constructor = GradientControl;
+    $.fn.factoryBootstrap330_gradientControl.Constructor = GradientControl;
     
     // GRADIENT CREATING
     // ================================
     
     $(function(){
-        $(".factory-bootstrap-329 .factory-gradient").factoryBootstrap329_gradientControl();
+        $(".factory-bootstrap-330 .factory-gradient").factoryBootstrap330_gradientControl();
     });
     
 }( jQuery ) );

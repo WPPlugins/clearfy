@@ -3,7 +3,7 @@
 	/**
 	 * Paddings Control
 	 */
-	class FactoryForms328_PaddingsEditorControl extends FactoryForms328_Control {
+	class FactoryForms329_PaddingsEditorControl extends FactoryForms329_Control {
 
 		public $type = 'paddings-editor';
 
@@ -50,7 +50,7 @@
 				</div>
 				<div class="factory-slider-container">
 					<label class="factory-title">
-						<?php _e('Select a side and move the slider to set up:', 'factory_forms_328') ?>
+						<?php _e('Select a side and move the slider to set up:', 'factory_forms_329') ?>
 					</label>
 
 					<div class="factory-slider">

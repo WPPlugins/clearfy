@@ -11,18 +11,22 @@
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages321_AdminPage
+		 * @see FactoryPages322_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
 		 */
 		public $id = "seo";
 
-		public function __construct(Factory325_Plugin $plugin)
-		{
-			parent::__construct($plugin);
+		public $page_menu_dashicon = 'dashicons-star-filled';
 
+		public $page_menu_position = 16;
+
+		public function __construct(Factory326_Plugin $plugin)
+		{
 			$this->menuTitle = __('SEO', 'clearfy');
+
+			parent::__construct($plugin);
 		}
 
 		/**
@@ -62,26 +66,6 @@
 				'title' => __('Automatically set the alt attribute', 'clearfy') . ' <span class="wbcr-clearfy-recomended-text">(' . __('Recommended', 'clearfy') . ')</span>',
 				'layout' => array('hint-type' => 'icon'),
 				'hint' => __('The alt attribute is mandatory, so most SEO experts say. If you missed or did not fill it at all, it will be automatically assigned and will be equal to the title of the article.', 'clearfy') . '<br><br><b>Clearfy: </b>' . sprintf(__('Replaces the %s, on attribute with an article name %s', 'clearfy'), '<code>img scr="" alt=""</code>', '<code>img scr="" alt="Hello world"</code>'),
-				'default' => false
-			);
-
-			$options[] = array(
-				'type' => 'checkbox',
-				'way' => 'buttons',
-				'name' => 'comment_text_convert_links_pseudo',
-				'title' => __('Replace external links in comments on the JavaScript code', 'clearfy') . ' <span class="wbcr-clearfy-recomended-text">(' . __('Recommended', 'clearfy') . ')</span>',
-				'layout' => array('hint-type' => 'icon'),
-				'hint' => __('Superfluous external links from comments, which can be typed from a dozen and more for one article, do not bring anything good for promotion.', 'clearfy') . '<br><br><b>Clearfy: </b>' . sprintf(__('Replaces the links of this kind of %s, on links of this kind %s', 'clearfy'), '<code>a href="http://yourdomain.com" rel="nofollow"</code>', '<code>span data-uri="http://yourdomain.com"</code>'),
-				'default' => false
-			);
-
-			$options[] = array(
-				'type' => 'checkbox',
-				'way' => 'buttons',
-				'name' => 'pseudo_comment_author_link',
-				'title' => __('Replace external links from comment authors on the JavaScript code', 'clearfy') . ' <span class="wbcr-clearfy-recomended-text">(' . __('Recommended', 'clearfy') . ')</span>',
-				'layout' => array('hint-type' => 'icon'),
-				'hint' => __('Up to 90 percent of comments in the blog can be left for the sake of an external link. Even nofollow from page weight loss here does not help.', 'clearfy') . '<br><br><b>Clearfy: </b>' . __('Replaces the links of the authors of comments on the JavaScript code, it is impossible to distinguish it from usual links.', 'clearfy') . '<br>--<br><i>' . __('In some Wordpress topics this may not work.', 'clearfy') . '</i>',
 				'default' => false
 			);
 
@@ -228,4 +212,4 @@
 		}
 	}
 
-	FactoryPages321::register($wbcr_clearfy_plugin, 'WbcrClr_SeoPage');
+	FactoryPages322::register($wbcr_clearfy_plugin, 'WbcrClr_SeoPage');

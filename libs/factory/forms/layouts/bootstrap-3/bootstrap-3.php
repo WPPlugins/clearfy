@@ -12,7 +12,7 @@
 	/**
 	 * A form layout based on Twitter Bootstrap 3
 	 */
-	class FactoryForms328_Bootstrap3FormLayout extends FactoryForms328_FormLayout {
+	class FactoryForms329_Bootstrap3FormLayout extends FactoryForms329_FormLayout {
 
 		public $name = 'default';
 
@@ -21,7 +21,7 @@
 		 *
 		 * @since 1.0.0
 		 * @param mixed[] $options A holder options.
-		 * @param FactoryForms328_Form $form A parent form.
+		 * @param FactoryForms329_Form $form A parent form.
 		 */
 		public function __construct($options, $form)
 		{

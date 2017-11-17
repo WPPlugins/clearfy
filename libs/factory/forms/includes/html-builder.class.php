@@ -14,7 +14,7 @@
  * 
  * @since 1.0.0
  */
-class FactoryForms328_HtmlAttributeBuilder {
+class FactoryForms329_HtmlAttributeBuilder {
     
     /**
      * An array to store css classes.

@@ -14,7 +14,7 @@
 	 *
 	 * @since 1.0.0
 	 */
-	abstract class FactoryForms328_Control extends FactoryForms328_FormElement {
+	abstract class FactoryForms329_Control extends FactoryForms329_FormElement {
 
 		/**
 		 * Is this element a control?
@@ -56,7 +56,7 @@
 		 * Sets a provider for the control.
 		 *
 		 * @since 1.0.0
-		 * @param IFactoryForms328_ValueProvider $provider
+		 * @param IFactoryForms329_ValueProvider $provider
 		 * @return void
 		 */
 		public function setProvider($provider)

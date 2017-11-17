@@ -4,7 +4,7 @@
 	 * Url Control
 	 *
 	 * Main options:
-	 * @see FactoryForms328_TextboxControl
+	 * @see FactoryForms329_TextboxControl
 	 *
 	 * @author Paul Kashtanoff <paul@byonepress.com>
 	 * @copyright (c) 2013, OnePress Ltd
@@ -12,7 +12,7 @@
 	 * @package factory-forms
 	 * @since 1.0.0
 	 */
-	class FactoryForms328_UrlControl extends FactoryForms328_TextboxControl {
+	class FactoryForms329_UrlControl extends FactoryForms329_TextboxControl {
 
 		public $type = 'url';
 

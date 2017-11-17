@@ -71,7 +71,7 @@
     // INTEGER CONTROL DEFINITION
     // ================================
     
-    $.fn.factoryBootstrap329_integerControl = function (option) {
+    $.fn.factoryBootstrap330_integerControl = function (option) {
         
         // call an method
         if ( typeof option === "string" ) {
@@ -90,13 +90,13 @@
         }
     };
 
-    $.fn.factoryBootstrap329_integerControl.Constructor = IntegerControl;
+    $.fn.factoryBootstrap330_integerControl.Constructor = IntegerControl;
     
     // AUTO CREATING
     // ================================
     
     $(function(){
-        $(".factory-bootstrap-329 .factory-integer").factoryBootstrap329_integerControl();
+        $(".factory-bootstrap-330 .factory-integer").factoryBootstrap330_integerControl();
     });
     
 }( jQuery ) );

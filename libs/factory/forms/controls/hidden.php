@@ -14,7 +14,7 @@
 	 * @package factory-forms
 	 * @since 1.0.0
 	 */
-	class FactoryForms328_HiddenControl extends FactoryForms328_Control {
+	class FactoryForms329_HiddenControl extends FactoryForms329_Control {
 
 		public $type = 'hidden';
 

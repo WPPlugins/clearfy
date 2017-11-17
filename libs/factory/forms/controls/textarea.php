@@ -14,7 +14,7 @@
 	 * @package factory-forms
 	 * @since 1.0.0
 	 */
-	class FactoryForms328_TextareaControl extends FactoryForms328_Control {
+	class FactoryForms329_TextareaControl extends FactoryForms329_Control {
 
 		public $type = 'textarea';
 

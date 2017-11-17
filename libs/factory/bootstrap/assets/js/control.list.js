@@ -113,7 +113,7 @@
         if ( ajax ) this.loadData();
     };
     
-    $.fn.factoryBootstrap329_listControl = function (option) {
+    $.fn.factoryBootstrap330_listControl = function (option) {
         
         // call an method
         if ( typeof option === "string" ) {
@@ -132,10 +132,10 @@
         }
     };
 
-    $.fn.factoryBootstrap329_listControl.Constructor = list;
+    $.fn.factoryBootstrap330_listControl.Constructor = list;
 
     $(function(){
-        $(".factory-bootstrap-329 .factory-list").factoryBootstrap329_listControl();
+        $(".factory-bootstrap-330 .factory-list").factoryBootstrap330_listControl();
     });
     
 }( jQuery ) );

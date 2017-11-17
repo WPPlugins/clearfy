@@ -320,7 +320,7 @@
 	// DROPDOWN CONTROL DEFINITION
 	// ================================
 
-	$.fn.factoryBootstrap329_dropdownControl = function(option) {
+	$.fn.factoryBootstrap330_dropdownControl = function(option) {
 
 		// call an method
 		if( typeof option === "string" ) {
@@ -343,13 +343,13 @@
 		}
 	};
 
-	$.fn.factoryBootstrap329_dropdownControl.Constructor = DropdownControl;
+	$.fn.factoryBootstrap330_dropdownControl.Constructor = DropdownControl;
 
 	// AUTO CREATING
 	// ================================
 
 	$(function() {
-		$(".factory-bootstrap-329 .factory-dropdown").factoryBootstrap329_dropdownControl();
+		$(".factory-bootstrap-330 .factory-dropdown").factoryBootstrap330_dropdownControl();
 	});
 
 }(jQuery) );

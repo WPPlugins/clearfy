@@ -53,7 +53,7 @@
 	 *
 	 * @since 1.0.0
 	 */
-	class Factory325_Plugin {
+	class Factory326_Plugin {
 
 		/**
 		 * Is a current page one of the admin pages?
@@ -393,7 +393,7 @@
 				}
 			}
 
-			do_action('factory_325_plugin_activation', $this);
+			do_action('factory_326_plugin_activation', $this);
 			do_action('factory_plugin_activation_' . $this->pluginName, $this);
 
 			// just time to know when the plugin was activated the first time
@@ -417,7 +417,7 @@
 				return;
 			}
 
-			do_action('factory_325_plugin_deactivation', $this);
+			do_action('factory_326_plugin_deactivation', $this);
 			do_action('factory_plugin_deactivation_' . $this->pluginName, $this);
 
 			if( !empty($this->activatorClass) ) {
@@ -720,11 +720,11 @@
 
 		public function newScriptList()
 		{
-			return new Factory325_ScriptList($this);
+			return new Factory326_ScriptList($this);
 		}
 
 		public function newStyleList()
 		{
-			return new Factory325_StyleList($this);
+			return new Factory326_StyleList($this);
 		}
 	}

@@ -15,7 +15,7 @@
  * @since 1.0.0
  */
 
-class FactoryForms328_GoogleFontControl extends FactoryForms328_FontControl 
+class FactoryForms329_GoogleFontControl extends FactoryForms329_FontControl 
 {
     public $type = 'google-font';
     const APIKEY = 'AIzaSyB-3vazYv7Q-5QZA04bmSKFrWcw_VhC40w';
@@ -29,7 +29,7 @@ class FactoryForms328_GoogleFontControl extends FactoryForms328_FontControl
             'cssClass' => 'factory-google-font-data'
         );       
                
-        $this->googleFontData = new FactoryForms328_HiddenControl( $optionGoogleFontData, $form, $provider );
+        $this->googleFontData = new FactoryForms329_HiddenControl( $optionGoogleFontData, $form, $provider );
         $this->innerControls[] = $this->googleFontData;
     }
     
@@ -38,10 +38,10 @@ class FactoryForms328_GoogleFontControl extends FactoryForms328_FontControl
         $googleFonts = $this->getGoogleFonts();
 
         $fonts = array(
-            array( 'inherit', __( '(use default website font)', 'factory_forms_328' ) )
+            array( 'inherit', __( '(use default website font)', 'factory_forms_329' ) )
         );
         
-        $fontsCommon = array( 'group', __('Standard:', 'factory_forms_328'), array(
+        $fontsCommon = array( 'group', __('Standard:', 'factory_forms_329'), array(
             
             array( 'Arial, "Helvetica Neue", Helvetica, sans-serif', 'Arial' ),
             array( '"Helvetica Neue", Helvetica, Arial, sans-serif', 'Helvetica' ),
@@ -50,7 +50,7 @@ class FactoryForms328_GoogleFontControl extends FactoryForms328_FontControl
             
         ));       
         
-        $fontsGoogleFonts = array( 'group', __('Google Fonts:', 'factory_forms_328'), array() );
+        $fontsGoogleFonts = array( 'group', __('Google Fonts:', 'factory_forms_329'), array() );
         
         foreach( $googleFonts->items as $item ) {
             
@@ -91,14 +91,14 @@ class FactoryForms328_GoogleFontControl extends FactoryForms328_FontControl
                     
         if ( is_wp_error( $response ) ) {
             
-            $this->error = __('Unable to retrieve the list of Google Fonts.', 'factory_forms_328');
+            $this->error = __('Unable to retrieve the list of Google Fonts.', 'factory_forms_329');
             $this->defailedError = $response->get_error_message();
             return $body;
         }
             
         if ( !isset( $response['body'] ) ) {
 
-            $this->error = __('Invalide response from the Google Fonts API.', 'factory_forms_328');
+            $this->error = __('Invalide response from the Google Fonts API.', 'factory_forms_329');
             $this->defailedError = $response['body'];
             return $body;
         }
@@ -107,7 +107,7 @@ class FactoryForms328_GoogleFontControl extends FactoryForms328_FontControl
 
         if ( empty( $body->items ) ) {
             
-            $this->error = __('Unexpected error. The list of Google Fonts are empty.', 'factory_forms_328');
+            $this->error = __('Unexpected error. The list of Google Fonts are empty.', 'factory_forms_329');
             return $body;
         }
         

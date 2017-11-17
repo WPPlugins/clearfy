@@ -10,10 +10,10 @@
 	 * @since 1.0.0
 	 */
 
-	add_action('factory_bootstrap_329_plugin_created', 'factory_bootstrap_329_plugin_created');
-	function factory_bootstrap_329_plugin_created($plugin)
+	add_action('factory_bootstrap_330_plugin_created', 'factory_bootstrap_330_plugin_created');
+	function factory_bootstrap_330_plugin_created($plugin)
 	{
-		$manager = new FactoryBootstrap329_Manager($plugin);
+		$manager = new FactoryBootstrap330_Manager($plugin);
 		$plugin->bootstrap = $manager;
 	}
 
@@ -22,13 +22,13 @@
 	 *
 	 * @since 3.2.0
 	 */
-	class FactoryBootstrap329_Manager {
+	class FactoryBootstrap330_Manager {
 
 		/**
 		 * A plugin for which the manager was created.
 		 *
 		 * @since 3.2.0
-		 * @var Factory325_Plugin
+		 * @var Factory326_Plugin
 		 */
 		public $plugin;
 
@@ -149,7 +149,7 @@
 				update_option('factory_wp_content_access_tested', true);
 
 				if( function_exists('wp_remote_get') ) {
-					$result = wp_remote_get(FACTORY_BOOTSTRAP_329_URL . '/includes/load-scripts.php?test=1');
+					$result = wp_remote_get(FACTORY_BOOTSTRAP_330_URL . '/includes/load-scripts.php?test=1');
 					if( !is_wp_error($result) && $result && isset($result['body']) && $result['body'] == 'success' ) {
 						update_option('factory_css_js_compression', true);
 					}
@@ -160,18 +160,18 @@
 
 			if( !$compression ) {
 
-				$id = md5(FACTORY_BOOTSTRAP_329_VERSION);
+				$id = md5(FACTORY_BOOTSTRAP_330_VERSION);
 
 				$isFirst = true;
 				foreach($this->scripts as $scriptToLoad) {
-					wp_enqueue_script($scriptToLoad . '-' . $id, FACTORY_BOOTSTRAP_329_URL . "/assets/js/$scriptToLoad.js", $isFirst
+					wp_enqueue_script($scriptToLoad . '-' . $id, FACTORY_BOOTSTRAP_330_URL . "/assets/js/$scriptToLoad.js", $isFirst
 						? $dependencies
 						: false, $this->plugin->version);
 					$isFirst = false;
 				}
 
 				foreach($this->styles as $styleToLoad) {
-					wp_enqueue_style($styleToLoad . '-' . $id, FACTORY_BOOTSTRAP_329_URL . "/assets/flat/css/$styleToLoad.css", array(), $this->plugin->version);
+					wp_enqueue_style($styleToLoad . '-' . $id, FACTORY_BOOTSTRAP_330_URL . "/assets/flat/css/$styleToLoad.css", array(), $this->plugin->version);
 				}
 				// - //
 
@@ -186,13 +186,13 @@
 				}
 
 				if( !empty($this->styles) ) {
-					$id = md5($loadStylesOut . FACTORY_BOOTSTRAP_329_VERSION);
-					wp_enqueue_style('factory-bootstrap-329-' . $id, FACTORY_BOOTSTRAP_329_URL . '/includes/load-styles.php?folder=flat&load=' . $loadStylesOut, array(), $this->plugin->version);
+					$id = md5($loadStylesOut . FACTORY_BOOTSTRAP_330_VERSION);
+					wp_enqueue_style('factory-bootstrap-330-' . $id, FACTORY_BOOTSTRAP_330_URL . '/includes/load-styles.php?folder=flat&load=' . $loadStylesOut, array(), $this->plugin->version);
 				}
 
 				if( !empty($this->scripts) ) {
-					$id = md5($loadScriptsOut . FACTORY_BOOTSTRAP_329_VERSION);
-					wp_enqueue_script('factory-bootstrap-329-' . $id, FACTORY_BOOTSTRAP_329_URL . '/includes/load-scripts.php?load=' . $loadScriptsOut, $dependencies, $this->plugin->version);
+					$id = md5($loadScriptsOut . FACTORY_BOOTSTRAP_330_VERSION);
+					wp_enqueue_script('factory-bootstrap-330-' . $id, FACTORY_BOOTSTRAP_330_URL . '/includes/load-scripts.php?load=' . $loadScriptsOut, $dependencies, $this->plugin->version);
 				}
 
 				// Issue #FB-4:
@@ -207,7 +207,7 @@
 			$colorName = get_user_meta($userId, 'admin_color', true);
 
 			if( $colorName !== 'fresh' ) {
-				wp_enqueue_style('factory-bootstrap-329-colors', FACTORY_BOOTSTRAP_329_URL . '/assets/flat/css/bootstrap.' . $colorName . '.css');
+				wp_enqueue_style('factory-bootstrap-330-colors', FACTORY_BOOTSTRAP_330_URL . '/assets/flat/css/bootstrap.' . $colorName . '.css');
 			}
 
 			if( $colorName == 'light' ) {
@@ -242,10 +242,10 @@
 				if( !window.factory ) {
 					window.factory = {};
 				}
-				if( !window.factory.factoryBootstrap329 ) {
-					window.factory.factoryBootstrap329 = {};
+				if( !window.factory.factoryBootstrap330 ) {
+					window.factory.factoryBootstrap330 = {};
 				}
-				window.factory.factoryBootstrap329.colors = {
+				window.factory.factoryBootstrap330.colors = {
 					primaryDark: '<?php echo $primaryDark ?>',
 					primaryLight: '<?php echo $primaryLight ?>'
 				};
@@ -264,7 +264,7 @@
 		 */
 		public function testKeepingArgsInPaths($src, $handle)
 		{
-			if( substr($handle, 0, 22) !== 'factory-bootstrap-329-' ) {
+			if( substr($handle, 0, 22) !== 'factory-bootstrap-330-' ) {
 				return $src;
 			}
 

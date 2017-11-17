@@ -15,7 +15,7 @@
 	 * @package factory-forms
 	 * @since 1.0.0
 	 */
-	class FactoryForms328_DropdownControl extends FactoryForms328_Control {
+	class FactoryForms329_DropdownControl extends FactoryForms329_Control {
 
 		public $type = 'dropdown';
 
@@ -123,7 +123,7 @@
 						'url': '<?php echo $data['url'] ?>',
 						'data': <?php echo json_encode( $data['data'] ) ?>,
 						'selected': '<?php echo $value ?>',
-						'emptyList': '<?php echo $this->getOption('empty', __('The list is empty.', 'factory_forms_328') ) ?>'
+						'emptyList': '<?php echo $this->getOption('empty', __('The list is empty.', 'factory_forms_329') ) ?>'
 					};
 				</script>
 				<?php
@@ -255,7 +255,7 @@
 			}
 
 			$isEmpty = $this->isAjax() || empty($items);
-			$emptyList = $this->getOption('empty', __('- empty -', 'factory_forms_328'));
+			$emptyList = $this->getOption('empty', __('- empty -', 'factory_forms_329'));
 
 			?>
 
@@ -327,7 +327,7 @@
 						: '';
 					$title = isset($item['title'])
 						? $item['title']
-						: __('- empty -', 'factory_forms_328');
+						: __('- empty -', 'factory_forms_329');
 
 					$data = isset($item['data'])
 						? $item['data']

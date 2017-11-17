@@ -11,18 +11,20 @@
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages321_AdminPage
+		 * @see FactoryPages322_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
 		 */
 		public $id = "defence";
 
-		public function __construct(Factory325_Plugin $plugin)
-		{
-			parent::__construct($plugin);
+		public $page_menu_dashicon = 'dashicons-shield-alt';
 
+		public function __construct(Factory326_Plugin $plugin)
+		{
 			$this->menuTitle = __('Defence', 'clearfy');
+
+			parent::__construct($plugin);
 		}
 
 		/**
@@ -107,4 +109,4 @@
 		}
 	}
 
-	FactoryPages321::register($wbcr_clearfy_plugin, 'WbcrClr_DefencePage');
+	FactoryPages322::register($wbcr_clearfy_plugin, 'WbcrClr_DefencePage');

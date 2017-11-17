@@ -14,7 +14,7 @@
 	 *
 	 * @since 1.0.0
 	 */
-	class Factory325_StyleList extends Factory325_AssetsList {
+	class Factory326_StyleList extends Factory326_AssetsList {
 
 		public function connect($source = 'wordpress')
 		{
@@ -25,17 +25,19 @@
 				foreach($this->required[$source] as $style) {
 					if( 'wordpress' === $source ) {
 						wp_enqueue_style($style);
-					} elseif( 'bootstrap' === $source )
+					} elseif( 'bootstrap' === $source ) {
 						$this->plugin->bootstrap->enqueueStyle($style);
+					}
 				}
 			}
 
-			if( $source == 'bootstrap' )
+			if( $source == 'bootstrap' ) {
 				return;
+			}
 
 			// register all other styles
 			foreach($this->all as $style) {
-				wp_enqueue_style($style, $style, array(), $this->plugin->version);
+				wp_enqueue_style(md5($style), $style, array(), $this->plugin->version);
 			}
 		}
 	}

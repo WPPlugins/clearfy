@@ -223,7 +223,7 @@
     // INTEGER CONTROL DEFINITION
     // ================================
     
-    $.fn.factoryBootstrap329_paddingsEditor = function (option) {
+    $.fn.factoryBootstrap330_paddingsEditor = function (option) {
         
         // call an method
         if ( typeof option === "string" ) {
@@ -242,13 +242,13 @@
         }
     };
 
-    $.fn.factoryBootstrap329_paddingsEditor.Constructor = PaddingsEditor;
+    $.fn.factoryBootstrap330_paddingsEditor.Constructor = PaddingsEditor;
     
     // AUTO CREATING
     // ================================
     
     $(function(){
-        $(".factory-bootstrap-329 .factory-paddings-editor").factoryBootstrap329_paddingsEditor();
+        $(".factory-bootstrap-330 .factory-paddings-editor").factoryBootstrap330_paddingsEditor();
     });
     
 }( jQuery ) );

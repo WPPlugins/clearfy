@@ -6,8 +6,8 @@
 	 * @copyright (c) 2017 Webraftic Ltd
 	 * @version 1.0
 	 */
-	class WbcrClearfy_ConfigUpdates extends WbcrClearfy_Configurate {
-		
+	class WbcrUpm_ConfigUpdates extends WbcrFactoryClearfy_Configurate {
+
 		public function registerActionsAndFilters()
 		{
 			/**

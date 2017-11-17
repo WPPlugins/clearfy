@@ -12,10 +12,10 @@
 	 */
 	function wbcr_get_export_options($return = 'json')
 	{
-		global $wpdb;
+		global $wpdb, $wbcr_clearfy_plugin;
 
 		$export_options = array();
-		$request = $wpdb->get_results("SELECT option_name, option_value FROM {$wpdb->prefix}options WHERE option_name LIKE '%wbcr-clearfy_%'");
+		$request = $wpdb->get_results("SELECT option_name, option_value FROM {$wpdb->prefix}options WHERE option_name LIKE '" . $wbcr_clearfy_plugin->pluginName . "_%'");
 
 		if( !empty($request) ) {
 			foreach($request as $option) {
@@ -243,7 +243,10 @@
 			$dir_host = 'https://' . $dir_host;
 		}
 
-		$robot_default_content = file_get_contents(WBCR_CLR_PLUGIN_DIR . '/templates/robots.txt');
+		$file_path = WBCR_CLR_PLUGIN_DIR . '/templates/robots.txt';
+		$file = fopen($file_path, 'r');
+		$robot_default_content = fread($file, filesize($file_path));
+		fclose($file);
 
 		$output = $robot_default_content;
 		$output .= 'Host: ' . $dir_host . PHP_EOL;
@@ -264,26 +267,18 @@
 	 */
 	function wbcr_clearfy_import_old_options()
 	{
-		$need_import_old_options = get_option('wbcr-clearfy_old_clearfy_import_options');
+		global $wpdb, $wbcr_clearfy_plugin;
 
-		// if need import options
+		$need_import_old_options = get_option($wbcr_clearfy_plugin->pluginName . '_import_options_from_102');
+
 		if( !$need_import_old_options && current_user_can('activate_plugins') ) {
-			$old_clearfy_options = get_option('clearfy_option');
-
-			if( !empty($old_clearfy_options) && is_array($old_clearfy_options) ) {
-				foreach($old_clearfy_options as $option_name => $option_value) {
-					if( $option_value == 'on' ) {
-						update_option('wbcr-clearfy_' . $option_name, "1");
-					} elseif( in_array($option_name, array(
-						'robots_txt_text',
-						'last_modified_exclude',
-						'revision_limit'
-					)) ) {
-						update_option('wbcr-clearfy_' . $option_name, $option_value);
-					}
-				}
-
-				update_option('wbcr-clearfy_old_clearfy_import_options', true);
+			$check_old_options = $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->prefix}options wo WHERE wo.option_name LIKE 'wbcr-clearfy%'");
+			if( !empty($check_old_options) ) {
+				require_once WBCR_CLR_PLUGIN_DIR . '/updates/010103.php';
+				$updates = new WbcrClearfyUpdate010103($wbcr_clearfy_plugin);
+				$updates->install();
 			}
+
+			update_option($wbcr_clearfy_plugin->pluginName . '_import_options_from_102', true);
 		}
 	}

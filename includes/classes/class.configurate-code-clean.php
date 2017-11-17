@@ -6,7 +6,7 @@
 	 * @copyright (c) 2017 Webraftic Ltd
 	 * @version 1.0
 	 */
-	class WbcrClearfy_ConfigCodeClean extends WbcrClearfy_Configurate {
+	class WbcrClearfy_ConfigCodeClean extends WbcrFactoryClearfy_Configurate {
 
 		public function registerActionsAndFilters()
 		{
@@ -18,7 +18,7 @@
 				add_filter('wp_default_scripts', array($this, 'removeJqueryMigrate'));
 			}
 			if( $this->getOption('disable_embeds') ) {
-				add_action('init', array($this, 'disableEmbeds'), 9999);
+				add_action('init', array($this, 'disableEmbeds'));
 			}
 
 			if( $this->getOption('disable_json_rest_api') ) {
@@ -29,12 +29,16 @@
 				$this->disableFeed();
 			}
 
-			if( $this->getOption('html_minify') ) {
+			if( $this->getOption('html_minify') && !is_admin() ) {
 				add_action('init', array($this, 'htmlCompressor'));
 			}
 
 			if( $this->getOption('remove_recent_comments_style') ) {
 				add_action('widgets_init', array($this, 'removeRecentCommentsStyle'));
+			}
+
+			if( !is_admin() && $this->getOption('remove_html_comments') ) {
+				add_action('init', array($this, 'removeHtmlComments'));
 			}
 
 			$this->remove_tags_from_head();
@@ -127,11 +131,17 @@
 		{
 			
 			global $wp_widget_factory;
-			
-			remove_action('wp_head', array(
-				$wp_widget_factory->widgets['WP_Widget_Recent_Comments'],
-				'recent_comments_style'
-			));
+
+			$widget_recent_comments = isset($wp_widget_factory->widgets['WP_Widget_Recent_Comments'])
+				? $wp_widget_factory->widgets['WP_Widget_Recent_Comments']
+				: null;
+
+			if( !empty($widget_recent_comments) ) {
+				remove_action('wp_head', array(
+					$wp_widget_factory->widgets['WP_Widget_Recent_Comments'],
+					'recent_comments_style'
+				));
+			}
 		}
 
 		/**
@@ -258,5 +268,15 @@
 		public function htmlCompressorMain($data)
 		{
 			return wbcr_clearfy_minify_html_output($data);
+		}
+
+		public function removeHtmlComments()
+		{
+			ob_start(array($this, 'removeHtmlCommentsMain'));
+		}
+
+		public function removeHtmlCommentsMain($data)
+		{
+			return preg_replace('#<!--(?!<!)[^\[>].*?-->#s', '', $data);
 		}
 	}

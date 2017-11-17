@@ -14,7 +14,7 @@
  * 
  * @since 1.0.0
  */
-class FactoryForms328_AccordionItemHolder extends FactoryForms328_Holder {
+class FactoryForms329_AccordionItemHolder extends FactoryForms329_Holder {
     
     /**
      * A holder type.

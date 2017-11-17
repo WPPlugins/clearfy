@@ -255,7 +255,7 @@
 	// CHECKBOX CONTROL DEFINITION
 	// ================================
 
-	$.fn.factoryBootstrap329_checkboxControl = function(option) {
+	$.fn.factoryBootstrap330_checkboxControl = function(option) {
 
 		// call an method
 		if( typeof option === "string" ) {
@@ -278,13 +278,13 @@
 		}
 	};
 
-	$.fn.factoryBootstrap329_checkboxControl.Constructor = CheckboxControl;
+	$.fn.factoryBootstrap330_checkboxControl.Constructor = CheckboxControl;
 
 	// AUTO CREATING
 	// ================================
 
 	$(function() {
-		$(".factory-bootstrap-329 .factory-checkbox.factory-buttons-way").factoryBootstrap329_checkboxControl();
+		$(".factory-bootstrap-330 .factory-checkbox.factory-buttons-way").factoryBootstrap330_checkboxControl();
 	});
 
 }(jQuery) );

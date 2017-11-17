@@ -14,7 +14,7 @@
  * 
  * @since 1.0.0
  */
-class FactoryForms328_ColumnsHolder extends FactoryForms328_Holder {
+class FactoryForms329_ColumnsHolder extends FactoryForms329_Holder {
     
     /**
      * A holder type.

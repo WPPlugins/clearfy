@@ -14,7 +14,7 @@
  * 
  * @since 1.0.0
  */
-class FactoryForms328_ControlGroupHolder extends FactoryForms328_ControlHolder {
+class FactoryForms329_ControlGroupHolder extends FactoryForms329_ControlHolder {
     
     /**
      * A holder type.
@@ -49,7 +49,7 @@ class FactoryForms328_ControlGroupHolder extends FactoryForms328_ControlHolder {
                <?php                  
                 foreach( $this->elements as $element ):
                      if ( $element->options['type'] !== 'control-group-item' ) continue;
-                     $builder = new FactoryForms328_HtmlAttributeBuilder();
+                     $builder = new FactoryForms329_HtmlAttributeBuilder();
                      $builder->addCssClass('factory-control-group-nav-label');
                      $builder->addCssClass('factory-control-group-nav-label-'. $element->getOption('name') );
                      $builder->addHtmlData('control-id', 'factory-control-group-item-' . $element->getOption('name') );

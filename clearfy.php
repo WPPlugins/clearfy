@@ -1,18 +1,18 @@
 <?php
 	/**
-	 * Plugin Name: Clearfy - disable unused features
+	 * Plugin Name: Webcraftic Clearfy - disable unused features
 	 * Plugin URI: https://wordpress.org/plugins/clearfy/
 	 * Description: Disables unused Wordpress features, improves performance and increases SEO rankings, using Clearfy, which makes WordPress very easy.
 	 * Author: Webcraftic <wordpress.webraftic@gmail.com>
-	 * Version: 1.1.2
+	 * Version: 1.1.4
 	 * Text Domain: clearfy
 	 * Domain Path: /languages/
 	 */
 
-	if( defined('WBCR_CLR_PLUGIN_ACTIVE') ) {
+	if( defined('WBCR_CLEARFY_PLUGIN_ACTIVE') ) {
 		return;
 	}
-	define('WBCR_CLR_PLUGIN_ACTIVE', true);
+	define('WBCR_CLEARFY_PLUGIN_ACTIVE', true);
 
 	define('WBCR_CLR_PLUGIN_DIR', dirname(__FILE__));
 	define('WBCR_CLR_PLUGIN_BASE', plugin_basename(__FILE__));
@@ -30,33 +30,33 @@
 		global $wbcr_clearfy_plugin;
 
 		// Localization plugin
-		load_plugin_textdomain('clearfy', false, basename(dirname(__FILE__)) . '/languages/');
+		load_plugin_textdomain('clearfy', false, dirname(WBCR_CLR_PLUGIN_BASE) . '/languages/');
 
-		$wbcr_clearfy_plugin = new Factory325_Plugin(__FILE__, array(
+		$wbcr_clearfy_plugin = new Factory326_Plugin(__FILE__, array(
 			'name' => 'wbcr_clearfy',
-			'title' => __('Clearfy - disable unused features', 'clearfy'),
-			'version' => '1.1.2',
-			'host' => 'wordpress.org'
+			'title' => __('Clearfy', 'clearfy'),
+			'version' => '1.1.4',
+			'host' => 'wordpress.org',
+			'url' => 'https://wordpress.org/plugins/clearfy/',
+			'assembly' => 'free',
+			'updates' => WBCR_CLR_PLUGIN_DIR . '/updates/'
 		));
 
 		// requires factory modules
 		$wbcr_clearfy_plugin->load(array(
-			array('libs/factory/bootstrap', 'factory_bootstrap_329', 'admin'),
-			array('libs/factory/font-awesome', 'factory_fontawesome_320', 'admin'),
-			array('libs/factory/forms', 'factory_forms_328', 'admin'),
+			array('libs/factory/bootstrap', 'factory_bootstrap_330', 'admin'),
+			array('libs/factory/font-awesome', 'factory_fontawesome_321', 'admin'),
+			array('libs/factory/forms', 'factory_forms_329', 'admin'),
 			array('libs/factory/notices', 'factory_notices_323', 'admin'),
-			array('libs/factory/pages', 'factory_pages_321', 'admin')
+			array('libs/factory/pages', 'factory_pages_322', 'admin'),
+			array('libs/factory/clearfy', 'factory_clearfy_101', 'all'),
 		));
 
 		require(WBCR_CLR_PLUGIN_DIR . '/includes/functions.php');
-		require(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.configurate.php');
 
 		// loading other files
 		if( is_admin() ) {
 			require(WBCR_CLR_PLUGIN_DIR . '/admin/boot.php');
-			require(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.configurate-updates.php');
-
-			new WbcrClearfy_ConfigUpdates();
 		}
 
 		require(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.configurate-code-clean.php');
@@ -65,11 +65,25 @@
 		require(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.configurate-seo.php');
 		require(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.configurate-advanced.php');
 
-		new WbcrClearfy_ConfigCodeClean();
-		new WbcrClearfy_ConfigPrivacy();
-		new WbcrClearfy_ConfigSecurity();
-		new WbcrClearfy_ConfigSeo();
-		new WbcrClearfy_ConfigAdvanced();
+		new WbcrClearfy_ConfigCodeClean($wbcr_clearfy_plugin);
+		new WbcrClearfy_ConfigPrivacy($wbcr_clearfy_plugin);
+		new WbcrClearfy_ConfigSecurity($wbcr_clearfy_plugin);
+		new WbcrClearfy_ConfigSeo($wbcr_clearfy_plugin);
+		new WbcrClearfy_ConfigAdvanced($wbcr_clearfy_plugin);
+
+		/**
+		 * Include plugin component, the component is update manager, themes, core
+		 */
+		$wbcr_clearfy_plugin->loadAddons(array(
+			'update_services' => WBCR_CLR_PLUGIN_DIR . '/components/updates-manager/update-services.php'
+		));
+
+		/**
+		 * Include plugin component, the component is disable comments
+		 */
+		$wbcr_clearfy_plugin->loadAddons(array(
+			'comments_plus' => WBCR_CLR_PLUGIN_DIR . '/components/comments-plus/comments-plus.php'
+		));
 	}
 
 	/**

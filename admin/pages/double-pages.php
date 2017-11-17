@@ -11,18 +11,22 @@
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages321_AdminPage
+		 * @see FactoryPages322_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
 		 */
 		public $id = "double_pages";
 
-		public function __construct(Factory325_Plugin $plugin)
-		{
-			parent::__construct($plugin);
+		public $page_menu_dashicon = 'dashicons-admin-page';
 
+		public $page_menu_position = 16;
+
+		public function __construct(Factory326_Plugin $plugin)
+		{
 			$this->menuTitle = __('Duplicate pages', 'clearfy');
+
+			parent::__construct($plugin);
 		}
 
 		/**
@@ -137,4 +141,4 @@
 		}
 	}
 
-	FactoryPages321::register($wbcr_clearfy_plugin, 'WbcrClr_DoublePagesPage');
+	FactoryPages322::register($wbcr_clearfy_plugin, 'WbcrClr_DoublePagesPage');

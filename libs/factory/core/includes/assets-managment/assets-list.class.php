@@ -14,7 +14,7 @@
 	 *
 	 * @since 1.0.0
 	 */
-	class Factory325_AssetsList {
+	class Factory326_AssetsList {
 
 		protected $all = array();
 		public $headerPlace = array();

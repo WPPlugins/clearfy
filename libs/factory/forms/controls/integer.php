@@ -26,7 +26,7 @@
 	 * @package factory-forms
 	 * @since 1.0.0
 	 */
-	class FactoryForms328_IntegerControl extends FactoryForms328_Control {
+	class FactoryForms329_IntegerControl extends FactoryForms329_Control {
 
 		public $type = 'integer';
 

@@ -31,7 +31,7 @@
 		});
 	};
 
-	$.fn.factoryBootstrap329_dropdownAndColors = function(option) {
+	$.fn.factoryBootstrap330_dropdownAndColors = function(option) {
 		// call an method
 		if( typeof option === "string" ) {
 			var data = $(this).data('factory.dropdownAndColors.control');
@@ -53,10 +53,10 @@
 		}
 	};
 
-	$.fn.factoryBootstrap329_dropdownAndColors.Constructor = dropdownAndColors;
+	$.fn.factoryBootstrap330_dropdownAndColors.Constructor = dropdownAndColors;
 
 	$(function() {
-		$(".factory-bootstrap-329 .factory-dropdown-and-colors").factoryBootstrap329_dropdownAndColors();
+		$(".factory-bootstrap-330 .factory-dropdown-and-colors").factoryBootstrap330_dropdownAndColors();
 	});
 
 }(jQuery) );

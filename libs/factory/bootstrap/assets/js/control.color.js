@@ -12,7 +12,7 @@
 
 ;( function( $ ){
     
-    $.widget( "factoryBootstrap329.colorControl", {
+    $.widget( "factoryBootstrap330.colorControl", {
 
         _create: function() {
             
@@ -42,16 +42,16 @@
             var picketTarget = this.$element.data('picker-target');
             if ( picketTarget ) irisOptions.target = $(picketTarget);
 
-            this.$picker.factoryBootstrap329_iris(irisOptions); 
+            this.$picker.factoryBootstrap330_iris(irisOptions); 
             this.$picker.off('focus');
 
             $(document).on("click.color.factory", function(){
-               self.$picker.factoryBootstrap329_iris("hide");  
+               self.$picker.factoryBootstrap330_iris("hide");  
             });
 
             this.$picker.add(this.$background).on("click.color.factory", function(e){
                e.stopPropagation();
-               self.$picker.factoryBootstrap329_iris("show");  
+               self.$picker.factoryBootstrap330_iris("show");  
             });  
         },
         
@@ -62,12 +62,12 @@
 
         hidePicker: function() {
             this.$element.removeClass('factory-picker-active');
-            this.$picker.factoryBootstrap329_iris( 'hide' );
+            this.$picker.factoryBootstrap330_iris( 'hide' );
         }, 
 
         showPicker: function() {
             this.$element.addClass('factory-picker-active');
-            this.$picker.factoryBootstrap329_iris( 'show' );
+            this.$picker.factoryBootstrap330_iris( 'show' );
         },
         
         getValue: function() {
@@ -81,8 +81,8 @@
     });
     
     $(function(){
-        $.widget.bridge( "factoryBootstrap329_colorControl", $.factoryBootstrap329.colorControl );
-        $(".factory-bootstrap-329 .factory-color").factoryBootstrap329_colorControl({});
+        $.widget.bridge( "factoryBootstrap330_colorControl", $.factoryBootstrap330.colorControl );
+        $(".factory-bootstrap-330 .factory-color").factoryBootstrap330_colorControl({});
     });
     
 }( jQuery ) );

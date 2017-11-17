@@ -9,7 +9,7 @@
  */
 ;( function( $ ){
     
-    $.widget( "factoryBootstrap329.fontControl", {
+    $.widget( "factoryBootstrap330.fontControl", {
 
         _create: function() {
             
@@ -189,8 +189,8 @@
     });
     
     $(function(){
-        $.widget.bridge( "factoryBootstrap329_fontControl", $.factoryBootstrap329.fontControl );
-        $(".factory-bootstrap-329 .factory-font").factoryBootstrap329_fontControl({});
+        $.widget.bridge( "factoryBootstrap330_fontControl", $.factoryBootstrap330.fontControl );
+        $(".factory-bootstrap-330 .factory-font").factoryBootstrap330_fontControl({});
     });
     
 }( jQuery ) );

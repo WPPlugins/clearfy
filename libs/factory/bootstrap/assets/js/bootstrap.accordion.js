@@ -5,7 +5,7 @@
 ;(function ( $, window, document, undefined ) {
     "use strict"; // jshint ;_;
     
-    $.fn.factoryBootstrap329_accordion = function(){         
+    $.fn.factoryBootstrap330_accordion = function(){         
         return this.each(function () {           
             var $self = $(this); 
             var startAnimation = false;
@@ -43,7 +43,7 @@
   }  
   
   $(function(){
-    $('.factory-bootstrap-329 .factory-accordion').factoryBootstrap329_accordion();
+    $('.factory-bootstrap-330 .factory-accordion').factoryBootstrap330_accordion();
   });
   
 })( jQuery, window, document );

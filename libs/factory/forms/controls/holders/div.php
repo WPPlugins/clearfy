@@ -14,7 +14,7 @@
  * 
  * @since 1.0.0
  */
-class FactoryForms328_DivHolder extends FactoryForms328_Holder {
+class FactoryForms329_DivHolder extends FactoryForms329_Holder {
     
     /**
      * A holder type.

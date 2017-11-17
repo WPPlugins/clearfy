@@ -19,7 +19,7 @@
 	 * @package core
 	 * @since 1.0.0
 	 */
-	class FactoryForms328_GradientControl extends FactoryForms328_Control {
+	class FactoryForms329_GradientControl extends FactoryForms329_Control {
 
 		public $type = 'gradient';
 
@@ -56,8 +56,8 @@
 				if( !window.factory.res ) {
 					window.factory.res = {};
 				}
-				factory.res.resVertical = '<?php _e( 'vertical', 'factory_forms_328' ) ?>';
-				factory.res.resHorizontal = '<?php _e( 'horizontal', 'factory_forms_328' ) ?>';
+				factory.res.resVertical = '<?php _e( 'vertical', 'factory_forms_329' ) ?>';
+				factory.res.resHorizontal = '<?php _e( 'horizontal', 'factory_forms_329' ) ?>';
 			</script>
 			<div <?php $this->attrs() ?>>
 				<div class="factory-gradient-picker">

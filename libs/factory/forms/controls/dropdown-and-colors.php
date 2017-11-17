@@ -5,14 +5,14 @@
 	 *
 	 * Main options:
 	 *  name            => a name of the control
-	 *  // see FactoryForms328_DropdownControl
+	 *  // see FactoryForms329_DropdownControl
 	 * 'dropdown' => array(
 	 *    // a callback to return items or an array of items to select
 	 *      'data' => OPanda_ThemeManager::getThemes(OPanda_Items::getCurrentItemName(), 'dropdown'),
 	 *      'default' => 'default',
 	 *      'value' => 'value' // a value to show in the control
 	 *    ),
-	 * // see FactoryForms328_RadioColorsControl
+	 * // see FactoryForms329_RadioColorsControl
 	 * 'colors' => array(
 	 *   // a callback to return items or an array of items to select
 	 *   'data' => array(
@@ -31,7 +31,7 @@
 	 * @package factory-forms
 	 * @since 1.0.0
 	 */
-	class FactoryForms328_DropdownAndColorsControl extends FactoryForms328_ComplexControl {
+	class FactoryForms329_DropdownAndColorsControl extends FactoryForms329_ComplexControl {
 
 		public $type = 'dropdown-and-colors';
 
@@ -61,8 +61,8 @@
 				'name' => $this->options['name'] . '__colors',
 			));
 
-			$this->dropdown = new FactoryForms328_DropdownControl($options['dropdown'], $form, $provider);
-			$this->colors = new FactoryForms328_RadioColorsControl($options['colors'], $form, $provider);
+			$this->dropdown = new FactoryForms329_DropdownControl($options['dropdown'], $form, $provider);
+			$this->colors = new FactoryForms329_RadioColorsControl($options['colors'], $form, $provider);
 			$this->innerControls = array($this->dropdown, $this->colors);
 
 			$colors = $this->colors->getOption('data');

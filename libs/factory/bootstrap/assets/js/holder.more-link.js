@@ -5,7 +5,7 @@
 ;(function ( $, window, document, undefined ) {
     "use strict"; // jshint ;_;
   
-    var pluginName = 'factoryBootstrap329_moreLink';
+    var pluginName = 'factoryBootstrap330_moreLink';
 
     $.fn[pluginName] = function ( param1, param2 ) {
         
@@ -31,7 +31,7 @@
     // auto init
  
     $(function(){
-        $('.factory-bootstrap-329 .factory-more-link').factoryBootstrap329_moreLink();  
+        $('.factory-bootstrap-330 .factory-more-link').factoryBootstrap330_moreLink();  
     });
     
 })( jQuery, window, document );

@@ -10,7 +10,7 @@
  */
 ;( function( $ ){
     
-    $.widget( "factoryBootstrap329.patternControl", {
+    $.widget( "factoryBootstrap330.patternControl", {
 
         _create: function() {
             
@@ -142,7 +142,7 @@
             
             this.$element.addClass('factory-color-panel-active');
             this.$btnChangeColor.addClass('button-active');
-            this.$colorResult.val( this.$colorContol.factoryBootstrap329_colorControl('getValue') );
+            this.$colorResult.val( this.$colorContol.factoryBootstrap330_colorControl('getValue') );
             this.$colorResult.trigger('change');
             this.$element.trigger('change');
         },
@@ -211,8 +211,8 @@
     });
     
     $(function(){
-        $.widget.bridge( "factoryBootstrap329_patternControl", $.factoryBootstrap329.patternControl );
-        $(".factory-bootstrap-329 .factory-pattern").factoryBootstrap329_patternControl({});
+        $.widget.bridge( "factoryBootstrap330_patternControl", $.factoryBootstrap330.patternControl );
+        $(".factory-bootstrap-330 .factory-pattern").factoryBootstrap330_patternControl({});
     });
     
 }( jQuery ) );

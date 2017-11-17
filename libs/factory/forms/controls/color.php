@@ -14,7 +14,7 @@
 	 * @package core
 	 * @since 1.0.0
 	 */
-	class FactoryForms328_ColorControl extends FactoryForms328_Control {
+	class FactoryForms329_ColorControl extends FactoryForms329_Control {
 
 		public $type = 'color';
 

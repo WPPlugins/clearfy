@@ -6,7 +6,7 @@
 	 * @copyright (c) 2017 Webraftic Ltd
 	 * @version 1.0
 	 */
-	class WbcrClearfy_ConfigPrivacy extends WbcrClearfy_Configurate {
+	class WbcrClearfy_ConfigPrivacy extends WbcrFactoryClearfy_Configurate {
 
 		public function registerActionsAndFilters()
 		{

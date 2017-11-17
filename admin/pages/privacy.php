@@ -11,18 +11,22 @@
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages321_AdminPage
+		 * @see FactoryPages322_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
 		 */
 		public $id = "privacy";
 
-		public function __construct(Factory325_Plugin $plugin)
-		{
-			parent::__construct($plugin);
+		public $page_menu_position = 15;
 
+		public $page_menu_dashicon = 'dashicons-hidden';
+
+		public function __construct(Factory326_Plugin $plugin)
+		{
 			$this->menuTitle = __('Privacy Settings', 'clearfy');
+
+			parent::__construct($plugin);
 		}
 
 		/**
@@ -95,6 +99,16 @@
 				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'grey'),
 				'hint' => __('Enter Stylesheet/Script file names to exclude from version removal (each exclude file starts with a new line)', 'clearfy') . '<br><br><b>' . __('Example', 'clearfy') . ':</b>' . ' http://testwp.dev/wp-includes/js/jquery/jquery.js',
 			);
+
+			$options[] = array(
+				'type' => 'checkbox',
+				'way' => 'buttons',
+				'name' => 'remove_html_comments',
+				'title' => __('Remove html comments', 'clearfy'),
+				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'grey'),
+				'hint' => __('This function will remove all html comments in the source code, except for special and hidden comments. This is necessary to hide the version of installed plugins.', 'clearfy') . '<br><br><b>Clearfy: </b>' . __('Remove html comments in source code.', 'clearfy'),
+				'default' => false
+			);
 			/*$options[] = array(
 				'type' => 'separator',
 				'cssClass' => 'factory-separator-dashed'
@@ -117,4 +131,4 @@
 		}
 	}
 
-	FactoryPages321::register($wbcr_clearfy_plugin, 'WbcrClr_PrivacyPage');
+	FactoryPages322::register($wbcr_clearfy_plugin, 'WbcrClr_PrivacyPage');

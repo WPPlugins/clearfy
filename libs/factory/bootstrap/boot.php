@@ -14,18 +14,18 @@
 		return;
 	}
 
-	if( defined('FACTORY_BOOTSTRAP_329_LOADED') ) {
+	if( defined('FACTORY_BOOTSTRAP_330_LOADED') ) {
 		return;
 	}
-	define('FACTORY_BOOTSTRAP_329_LOADED', true);
+	define('FACTORY_BOOTSTRAP_330_LOADED', true);
 
-	define('FACTORY_BOOTSTRAP_329_DIR', dirname(__FILE__));
-	define('FACTORY_BOOTSTRAP_329_URL', plugins_url(null, __FILE__));
+	define('FACTORY_BOOTSTRAP_330_DIR', dirname(__FILE__));
+	define('FACTORY_BOOTSTRAP_330_URL', plugins_url(null, __FILE__));
 
 	// sets version of admin interface
-	define('FACTORY_BOOTSTRAP_329_VERSION', 'FACTORY_BOOTSTRAP_329');
+	define('FACTORY_BOOTSTRAP_330_VERSION', 'FACTORY_BOOTSTRAP_330');
 	if( !defined('FACTORY_FLAT_ADMIN') ) {
 		define('FACTORY_FLAT_ADMIN', true);
 	}
 
-	include_once(FACTORY_BOOTSTRAP_329_DIR . '/includes/functions.php');
+	include_once(FACTORY_BOOTSTRAP_330_DIR . '/includes/functions.php');

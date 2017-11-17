@@ -15,7 +15,7 @@
 	 * @package factory-forms
 	 * @since 1.0.0
 	 */
-	class FactoryForms328_RadioControl extends FactoryForms328_Control {
+	class FactoryForms329_RadioControl extends FactoryForms329_Control {
 
 		public $type = 'radio';
 

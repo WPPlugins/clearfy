@@ -14,15 +14,15 @@
  * 
  * @since 1.0.0
  */
-abstract class Factory325_Update {
+abstract class Factory326_Update {
     
     /**
      * Current plugin
-     * @var Factory325_Plugin
+     * @var Factory326_Plugin
      */
     var $plugin;
     
-    public function __construct( Factory325_Plugin $plugin ){
+    public function __construct( Factory326_Plugin $plugin ){
         $this->plugin = $plugin;
     }
     

@@ -8,6 +8,8 @@
 
 	function wbcr_clearfy_configurate_plugin()
 	{
+		global $wbcr_clearfy_plugin;
+
 		check_ajax_referer('wbcr_clearfy_ajax_quick_start_nonce', 'security');
 
 		if( !current_user_can('manage_options') ) {
@@ -28,7 +30,7 @@
 			exit;
 		}
 
-		$opt_prefix = 'wbcr-clearfy_';
+		$opt_prefix = $wbcr_clearfy_plugin->pluginName . '_';
 
 		if( $mode_name != 'reset' ) {
 

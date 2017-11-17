@@ -23,7 +23,7 @@
 	 * @package factory-forms
 	 * @since 1.0.0
 	 */
-	class FactoryForms328_TextboxControl extends FactoryForms328_Control {
+	class FactoryForms329_TextboxControl extends FactoryForms329_Control {
 
 		public $type = 'textbox';
 

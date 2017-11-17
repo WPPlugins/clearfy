@@ -4,10 +4,10 @@
 	 * Activator for the clearfy
 	 * @author Webcraftic <wordpress.webraftic@gmail.com>
 	 * @copyright (c) 09.09.2017, Webcraftic
-	 * @see Factory325_Activator
+	 * @see Factory326_Activator
 	 * @version 1.0
 	 */
-	/*class WbcrClr_Activation extends Factory325_Activator {
+	/*class WbcrClr_Activation extends Factory326_Activator {
 
 		/**
 		 * Runs activation actions.

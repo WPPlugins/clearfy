@@ -21,7 +21,7 @@
 	 * @package factory-forms
 	 * @since 1.0.0
 	 */
-	class FactoryForms328_RadioColorsControl extends FactoryForms328_Control {
+	class FactoryForms329_RadioColorsControl extends FactoryForms329_Control {
 
 		public $type = 'radio-color';
 

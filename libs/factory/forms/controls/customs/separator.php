@@ -9,7 +9,7 @@
  * @since 1.0.0
  */
 
-class FactoryForms328_Separator extends FactoryForms328_CustomElement
+class FactoryForms329_Separator extends FactoryForms329_CustomElement
 {
     public $type = 'separator';
     

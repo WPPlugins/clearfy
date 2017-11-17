@@ -14,7 +14,7 @@
  * 
  * @since 1.0.0
  */
-abstract class FactoryForms328_ComplexControl extends FactoryForms328_Control {
+abstract class FactoryForms329_ComplexControl extends FactoryForms329_Control {
     
     /**
      * Is this element a complex control?
@@ -28,7 +28,7 @@ abstract class FactoryForms328_ComplexControl extends FactoryForms328_Control {
      * Contains a set of internal controls.
      * 
      * @since 1.0.0
-     * @var FactoryForms328_Control[]
+     * @var FactoryForms329_Control[]
      */
     public $innerControls = array();
     
@@ -36,7 +36,7 @@ abstract class FactoryForms328_ComplexControl extends FactoryForms328_Control {
      * Sets a provider for the control.
      * 
      * @since 1.0.0
-     * @param IFactoryForms328_ValueProvider $provider
+     * @param IFactoryForms329_ValueProvider $provider
      * @return void
      */
     public function setProvider( $provider ) {

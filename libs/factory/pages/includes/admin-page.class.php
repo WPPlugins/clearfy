@@ -1,6 +1,6 @@
 <?php
 
-	class FactoryPages321_AdminPage extends FactoryPages321_Page {
+	class FactoryPages322_AdminPage extends FactoryPages322_Page {
 
 		/**
 		 * Visible page title.
@@ -79,6 +79,20 @@
 		 */
 		public $hidden = false;
 
+		/**
+		 * Link title for plugin action menu
+		 *
+		 * @var string/null
+		 */
+		public $titlePluginActionLink = null;
+
+		/**
+		 * If true, add settings link in plugins list
+		 * https://codex.wordpress.org/Plugin_API/Filter_Reference/plugin_action_links_(plugin_file_name)
+		 * @var bool
+		 */
+		public $addLinkToPluginActions = false;
+
 		public function __construct($plugin = null)
 		{
 			parent::__construct($plugin);
@@ -87,6 +101,11 @@
 			$this->id = empty($this->id)
 				? str_replace('adminpage', '', strtolower(get_class($this)))
 				: $this->id;
+
+			if( $this->addLinkToPluginActions ) {
+				// plugin settings link
+				add_filter("plugin_action_links_" . $plugin->relativePath, array($this, 'addLinkToPluginActions'));
+			}
 		}
 
 		/**
@@ -371,5 +390,24 @@
 				</style>
 			<?php
 			}
+		}
+
+
+		/**
+		 * Add settings link in plugins list
+		 *
+		 * @param $links
+		 * @return mixed
+		 */
+		function addLinkToPluginActions($links)
+		{
+			$linkTitle = !empty($this->titlePluginActionLink)
+				? $this->titlePluginActionLink
+				: $this->menuTitle;
+
+			$settings_link = '<a href="' . $this->getBaseUrl() . '">' . $linkTitle . '</a>';
+			array_unshift($links, $settings_link);
+
+			return $links;
 		}
 	}

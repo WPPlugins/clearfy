@@ -6,7 +6,7 @@
 	 * @version 1.0
 	 */
 
-	return array(
+	return apply_filters('wbcr_clearfy_group_options', array(
 		array(
 			'name' => 'disable_json_rest_api',
 			'title' => __('Remove REST API Links', 'clearfy'),
@@ -50,16 +50,6 @@
 		array(
 			'name' => 'content_image_auto_alt',
 			'title' => __('Automatically set the alt attribute', 'clearfy'),
-			'tags' => array('recommended', 'seo_optimize')
-		),
-		array(
-			'name' => 'comment_text_convert_links_pseudo',
-			'title' => __('Replace external links in comments on the JavaScript code', 'clearfy'),
-			'tags' => array('recommended', 'seo_optimize')
-		),
-		array(
-			'name' => 'pseudo_comment_author_link',
-			'title' => __('Replace external links from comment authors on the JavaScript code', 'clearfy'),
 			'tags' => array('recommended', 'seo_optimize')
 		),
 		array(
@@ -130,11 +120,6 @@
 		array(
 			'name' => 'change_login_errors',
 			'title' => __('Hide errors when logging into the site', 'clearfy'),
-			'tags' => array('recommended', 'defence')
-		),
-		array(
-			'name' => 'remove_x_pingback',
-			'title' => __('Disable X-Pingback', 'clearfy'),
 			'tags' => array('recommended', 'defence')
 		),
 		array(
@@ -222,34 +207,6 @@
 			'title' => __('Remove the "Twenty Eleven Ephemera" widget', 'clearfy'),
 			'tags' => array('remove_default_widgets')
 		),
-		array(
-			'name' => 'plugin_updates',
-			'title' => __('Disable plugin updates', 'clearfy'),
-			'tags' => array('disable_all_updates'),
-			'values' => array('disable_all_updates' => 'disable_plugin_updates')
-		),
-		array(
-			'name' => 'theme_updates',
-			'title' => __('Disable theme updates', 'clearfy'),
-			'tags' => array('disable_all_updates'),
-			'values' => array('disable_all_updates' => 'disable_theme_updates')
-		),
-		array(
-			'name' => 'auto_tran_update',
-			'title' => __('Disable Automatic Translation Updates', 'clearfy'),
-			'tags' => array('disable_all_updates')
-		),
-		array(
-			'name' => 'wp_update_core',
-			'title' => __('Disable wordPress core updates', 'clearfy'),
-			'tags' => array('disable_all_updates'),
-			'values' => array('disable_all_updates' => 'disable_core_updates')
-		),
-		array(
-			'name' => 'enable_update_vcs',
-			'title' => __('Enable updates for VCS Installations', 'clearfy'),
-			'tags' => array()
-		),
 		array('name' => 'revisions_disable', 'title' => __('Disable revision', 'clearfy'), 'tags' => array()),
 		array('name' => 'revision_limit', 'title' => __('Limit Post Revisions', 'clearfy'), 'tags' => array()),
 		array('name' => 'last_modified_exclude', 'title' => __('Exclude pages:', 'clearfy'), 'tags' => array()),
@@ -271,11 +228,6 @@
 		),
 		array('name' => 'disable_embeds', 'title' => __('Disable Embeds', 'clearfy'), 'tags' => array()),
 		array('name' => 'disable_feed', 'title' => __('Disable RSS feeds', 'clearfy'), 'tags' => array()),
-		array(
-			'name' => 'remove_url_from_comment_form',
-			'title' => __('Remove field "site" in comment form', 'clearfy'),
-			'tags' => array()
-		),
 		array(
 			'name' => 'remove_unnecessary_link_admin_bar',
 			'title' => __('Removes links to wordpress.org site from the admin bar', 'clearfy'),
@@ -302,4 +254,74 @@
 			'title' => __('Eclude stylesheet/script file names', 'clearfy'),
 			'tags' => array()
 		),
-	);
+		array(
+			'name' => 'enable_wordpres_sanitize',
+			'title' => __('Enable Sanitization of WordPress', 'clearfy'),
+			'tags' => array()
+		),
+		array(
+			'name' => 'disable_admin_notices',
+			'title' => __('Disable admin notice', 'clearfy'),
+			'tags' => array()
+		),
+		array(
+			'name' => 'disable_admin_bar',
+			'title' => __('Disable admin top bar', 'clearfy'),
+			'tags' => array()
+		),
+		array(
+			'name' => 'disable_admin_bar_logo',
+			'title' => __('Remove admin bar WP logo', 'clearfy'),
+			'tags' => array()
+		),
+		array(
+			'name' => 'replace_howdy_welcome',
+			'title' => __('Replace "Howdy" text with "Welcome"', 'clearfy'),
+			'tags' => array()
+		),
+		array(
+			'name' => 'revisions_disable',
+			'title' => __('Disable revision', 'clearfy'),
+			'tags' => array()
+		),
+		array(
+			'name' => 'revision_limit',
+			'title' => __('Limit Post Revisions', 'update-services'),
+			'tags' => array()
+		),
+		array(
+			'name' => 'disable_post_autosave',
+			'title' => __('Disable autosave', 'clearfy'),
+			'tags' => array()
+		),
+		array(
+			'name' => 'disable_texturization',
+			'title' => __('Disable Texturization - Smart Quotes', 'clearfy'),
+			'tags' => array()
+		),
+		array(
+			'name' => 'disable_auto_correct_dangit',
+			'title' => __('Disable capitalization in Wordpress branding', 'clearfy'),
+			'tags' => array()
+		),
+		array(
+			'name' => 'disable_auto_paragraph',
+			'title' => __('Disable auto inserted paragraphs (i.e. p tags)', 'clearfy'),
+			'tags' => array()
+		),
+		array(
+			'name' => 'disable_heartbeat',
+			'title' => __('Disable Heartbeat', 'update-services'),
+			'tags' => array()
+		),
+		array(
+			'name' => 'heartbeat_frequency',
+			'title' => __('Heartbeat frequency', 'update-services'),
+			'tags' => array()
+		),
+		array(
+			'name' => 'remove_html_comments',
+			'title' => __('Remove html comments', 'clearfy'),
+			'tags' => array()
+		),
+	));

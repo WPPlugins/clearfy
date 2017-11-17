@@ -16,7 +16,7 @@
 	 * @package factory-forms
 	 * @since 1.0.0
 	 */
-	class FactoryForms328_WpEditorControl extends FactoryForms328_Control {
+	class FactoryForms329_WpEditorControl extends FactoryForms329_Control {
 
 		public $type = 'wp-editor';
 
@@ -31,7 +31,7 @@
 			if( empty($this->options['tinymce']) )
 				$this->options['tinymce'] = array();
 			if( !isset($this->options['tinymce']['content_css']) ) {
-				$this->options['tinymce']['content_css'] = FACTORY_FORMS_328_URL . '/assets/css/editor.css';
+				$this->options['tinymce']['content_css'] = FACTORY_FORMS_329_URL . '/assets/css/editor.css';
 			}
 		}
 

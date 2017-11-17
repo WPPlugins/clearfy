@@ -11,20 +11,22 @@
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages321_AdminPage
+		 * @see FactoryPages322_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
 		 */
 		public $id = "code_clean";
 
-		//public $internal = false;
+		public $page_menu_dashicon = 'dashicons-yes';
 
-		public function __construct(Factory325_Plugin $plugin)
+		public $page_menu_position = 20;
+
+		public function __construct(Factory326_Plugin $plugin)
 		{
-			parent::__construct($plugin);
-
 			$this->menuTitle = __('Code cleaning', 'clearfy');
+
+			parent::__construct($plugin);
 		}
 
 		/**
@@ -176,6 +178,16 @@
 				'default' => false
 			);
 
+			$options[] = array(
+				'type' => 'checkbox',
+				'way' => 'buttons',
+				'name' => 'remove_html_comments',
+				'title' => __('Remove html comments', 'clearfy'),
+				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'grey'),
+				'hint' => __('This function will remove all html comments in the source code, except for special and hidden comments. This is necessary to hide the version of installed plugins.', 'clearfy') . '<br><br><b>Clearfy: </b>' . __('Remove html comments in source code.', 'clearfy'),
+				'default' => false
+			);
+
 			/*$options[] = array(
 				'type' => 'separator',
 				'cssClass' => 'factory-separator-dashed'
@@ -198,4 +210,4 @@
 		}
 	}
 
-	FactoryPages321::register($wbcr_clearfy_plugin, 'WbcrClr_CodeCleanPage');
+	FactoryPages322::register($wbcr_clearfy_plugin, 'WbcrClr_CodeCleanPage');

@@ -1,9 +1,10 @@
 === Clearfy - disable unused features ===
-Tags: disable emoji, disable embeds, remove querystrings, disable rest api, remove rss feeds, remove meta generator, yoast seo remove comments, yoast seo, yoast seo breadcrumbs, disable embeds,remove embeds, remove rsd link, dns-prefetch, remove dns-prefetch, meta generator, rsd, rsd link, wlw manifest link, remove wlw manifest link, next link, prev link, remove next link, remove prev link, canonical link, remove canonical link, shortlink link, remove shortlink link, emoji, attachment pages, remove attachment pages, rss feeds, disable rss feeds, rest api, disable rest api, remove rest api, clearfy, archives date, post pagination, archives author, hide login errors, recent comments, tag, rpc, xml, xml rpc, xmlrpc, admin bar, remove querystrings, reduce HTTP requests, disable heartbeat, disable revision, heartbeat, revision, clean, optimize, remove rest-api, remove rest-api, remove jquery migrate, html minify, robots.txt editor, plugin updates, disable plugin updates, disable core updates, core updates, enable automatic updates, disable widgets, disable default widgets, bicycles by falbar
+Tags: disable comments, disable updates, disable emoji, disable embeds, remove querystrings, disable rest api, bicycles by falbar, wp disable, remove rss feeds, remove meta generator, yoast seo remove comments, yoast seo, yoast seo breadcrumbs, disable embeds,remove embeds, remove rsd link, dns-prefetch, remove dns-prefetch, meta generator, rsd link, wlw manifest link, remove wlw manifest link, canonical link, remove canonical link, shortlink link, remove shortlink link, emoji, attachment pages, remove attachment pages, rss feeds, disable rss feeds, rest api, disable rest api, remove rest api, clearfy, archives date, post pagination, archives author, hide login errors, recent comments, tag, rpc, xml, xml rpc, xmlrpc, admin bar, remove querystrings, reduce HTTP requests, disable heartbeat, disable revision, heartbeat, revision, clean, optimize, remove rest-api, remove rest-api, remove jquery migrate, html minify, robots.txt editor, plugin updates, disable plugin updates, disable core updates, core updates, enable automatic updates, disable widgets, disable default widgets, remove html comments
 Contributors: webcraftic
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=VDX7JNTQPNPFW
 Requires at least: 4.2
-Tested up to: 4.8
+Tested up to: 4.9
+Requires PHP: 5.2
 Stable tag: trunk
 License: GPLv2
 
@@ -16,6 +17,8 @@ Our company has been developing plugins and themes for Wordpress for many years 
 Previously, ordinary webmasters had to hire a developer and pay a huge amount of money to solve typical tasks for disabling functions and optimizing Wordpress. Now most of your problems have been shifted to our shoulders and we are ready to solve them. All you need to do is to download the free plugin Cleary. We personally tested all functions of the plugin on our sites and achieved good results of WordPress performance. Testing was done on such popular resources as Pingdom, GTmetrix, PageSpeed and YSlow.
 
 We also noticed a very important feature: improvement of pages indexing and increase of the website`s traffic, due to simple seo optimization.
+
+We recently added very useful features <strong>Disable Comments and remove comments in database</strong>, <strong>Heartbeat Control</strong>, <strong>Disable updates and enable automatic plugins and themes updates</strong>
 
 All features of the plugin:
 * <strong>Remove jQuery Migrate</strong>
@@ -34,7 +37,7 @@ All features of the plugin:
 * <strong>Replace external links from comment authors on the JavaScript code</strong>
 * <strong>WordPress does not know how to give the Last Modified header in the server's responses. You can do this using the settings below.</strong>
 * <strong>Remove duplicate names in breadcrumbs WP SEO by Yoast</strong>
-* <strong>Remove the tag <image:image> from XML site map</strong>
+* <strong>Remove the tag image:image from XML site map</strong>
 * <strong>Remove Yoast SEO comment from <head> section</strong>
 * <strong>Remove archives date</strong>
 * <strong>Remove author archives</strong>
@@ -55,8 +58,23 @@ All features of the plugin:
 * <strong>Disable automatic translation updates</strong>
 * <strong>Enable updates for VCS Installations</strong>
 * <strong>Remove the default widgets (Links, Arhives, Meta, Search..)</strong>
+NEW FEAUTURES!
+* <strong>Remove html comments</strong>
+* <strong>Disable comments, remove comments and close comments</strong>
+* <strong>Enable Sanitization of WordPress</strong>
+* <strong>Disable admin notice</strong>
+* <strong>Disable adminbar</strong>
+* <strong>Remove admin bar WP logo</strong>
+* <strong>Replace "Howdy" text with "Welcome"</strong>
+* <strong>Disable autosave</strong>
+* <strong>Disable capitalization in Wordpress branding</strong>
+* <strong>Disable WPautop</strong>
+* <strong>Disable Heartbeat</strong>
+* <strong>Heartbeat frequency</strong>
+
 
 As you can see, the plugin has a huge set of functions, and to disable any function you just need to click the mouse.
+We used some useful functions from plugins <strong>bicycles by falbar</strong>, <strong>wp disable</strong>, <strong>easy updates manager</strong>, <strong>Disabler</strong>, <strong>Admin Bar Disabler</strong>, <strong>Cerber Security & Antispam</strong>, <strong>Admin Tweaks</strong>
 
 Forget about opening functions.php and entering code yourself! It is not only inconvenient but also can lead to critical errors and break your site. This code is not updated and as a result becomes obsolete. Use Clearfy to solve the needed tasks, because the plugin does not load your site and is constantly updated by professionals in the Wordpress field.
 
@@ -85,11 +103,32 @@ This section describes how to install the plugin and get it working.
 == Screenshots ==
 
 1. Control panel quick start
-2. Control panel general tab
+2. Control panel - confirmation of your list of functions
 3. Control panel seo tab
-4. Features
+4. Control panel comments tab
+5. Features
 
 == Changelog ==
+= 1.1.4 =
+* Fixed a bug where you selected the recommended mode, on some pages you see a white screen. Now you will not encounter this error.
+
+= 1.1.3 =
+* Fixed bug for tag image:image from XML site map in Yoast SEO
+* A platform for writing add-ons has been deployed.
+* Rename plugin options
+* Added new features <strong>Remove html comments</strong>
+* Added new features <strong>Disable comments, remove comments and close comments</strong>
+* Added new features <strong>Enable Sanitization of WordPress</strong>
+* Added new features <strong>Disable admin notice</strong>
+* Added new features <strong>Disable adminbar</strong>
+* Added new features <strong>Remove admin bar WP logo</strong>
+* Added new features <strong>Replace "Howdy" text with "Welcome"</strong>
+* Added new features <strong>Disable autosave</strong>
+* Added new features <strong>Disable capitalization in Wordpress branding</strong>
+* Added new features <strong>Disable WPautop</strong>
+* Added new features <strong>Disable Heartbeat</strong>
+* Added new features <strong>Heartbeat frequency</strong>
+
 = 1.1.2 =
 * Redesigned plugin interface design
 * Updated quick setup assistant, now it provides you with information about disabled functions.

@@ -1,10 +1,10 @@
 <?php
 
-	class FactoryPages321_Page {
+	class FactoryPages322_Page {
 
 		/**
 		 * Current Factory Plugin.
-		 * @var Factory325_Plugin
+		 * @var Factory326_Plugin
 		 */
 		public $plugin;
 
