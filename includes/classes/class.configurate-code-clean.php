@@ -208,10 +208,9 @@
 
 			if( $this->getOption('remove_adjacent_posts_link') ) {
 				remove_action('wp_head', 'adjacent_posts_rel_link', 10, 0);
-			}
-
-			if( $this->getOption('remove_adjacent_posts_link') ) {
 				remove_action('wp_head', 'adjacent_posts_rel_link_wp_head', 10, 0);
+				/*add_filter('previous_post_link', array($this, 'removeNextPrevioslinks'));
+				add_filter('next_post_link', array($this, 'removeNextPrevioslinks'));*/
 			}
 
 			if( $this->getOption('remove_shortlink_link') ) {
@@ -219,6 +218,11 @@
 				remove_action('template_redirect', 'wp_shortlink_header', 11, 0);
 			}
 		}
+
+		/*public function removeNextPrevioslinks($format, $link)
+		{
+			return false;
+		}*/
 
 		// Remove jQuery Migrate
 		public function removeJqueryMigrate(&$scripts)
@@ -232,32 +236,87 @@
 		// Disable Embeds
 		public function disableEmbeds()
 		{
-			global $wp;
-			$wp->public_query_vars = array_diff($wp->public_query_vars, array('embed',));
-			remove_action('rest_api_init', 'wp_oembed_register_route');
+			global $wp, $wp_embed;
+
+			$wp->public_query_vars = array_diff($wp->public_query_vars, array('embed'));
+			remove_filter('the_content', array($wp_embed, 'autoembed'), 8);
+
+			// Remove content feed filter
+			remove_filter('the_content_feed', '_oembed_filter_feed_content');
+
+			// Abort embed libraries loading
+			remove_action('plugins_loaded', 'wp_maybe_load_embeds', 0);
+
+			// No auto-embedding support
+			add_filter('pre_option_embed_autourls', '__return_false');
+
+			// Avoid oEmbed auto discovery
 			add_filter('embed_oembed_discover', '__return_false');
-			remove_filter('oembed_dataparse', 'wp_filter_oembed_result', 10);
+
+			// Remove REST API related hooks
+			remove_action('rest_api_init', 'wp_oembed_register_route');
+			remove_filter('rest_pre_serve_request', '_oembed_rest_pre_serve_request', 10);
+
+			// Remove header actions
 			remove_action('wp_head', 'wp_oembed_add_discovery_links');
 			remove_action('wp_head', 'wp_oembed_add_host_js');
+
+			remove_action('embed_head', 'enqueue_embed_scripts', 1);
+			remove_action('embed_head', 'print_emoji_detection_script');
+			remove_action('embed_head', 'print_embed_styles');
+			remove_action('embed_head', 'wp_print_head_scripts', 20);
+			remove_action('embed_head', 'wp_print_styles', 20);
+			remove_action('embed_head', 'wp_no_robots');
+			remove_action('embed_head', 'rel_canonical');
+			remove_action('embed_head', 'locale_stylesheet', 30);
+
+			remove_action('embed_content_meta', 'print_embed_comments_button');
+			remove_action('embed_content_meta', 'print_embed_sharing_button');
+
+			remove_action('embed_footer', 'print_embed_sharing_dialog');
+			remove_action('embed_footer', 'print_embed_scripts');
+			remove_action('embed_footer', 'wp_print_footer_scripts', 20);
+
+			remove_filter('excerpt_more', 'wp_embed_excerpt_more', 20);
+			remove_filter('the_excerpt_embed', 'wptexturize');
+			remove_filter('the_excerpt_embed', 'convert_chars');
+			remove_filter('the_excerpt_embed', 'wpautop');
+			remove_filter('the_excerpt_embed', 'shortcode_unautop');
+			remove_filter('the_excerpt_embed', 'wp_embed_excerpt_attachment');
+
+			// Remove data and results filters
+			remove_filter('oembed_dataparse', 'wp_filter_oembed_result', 10);
+			remove_filter('oembed_response_data', 'get_oembed_response_data_rich', 10);
+			remove_filter('pre_oembed_result', 'wp_filter_pre_oembed_result', 10);
+
+			// WooCommerce embeds in short description
+			remove_filter('woocommerce_short_description', 'wc_do_oembeds');
+
 			add_filter('tiny_mce_plugins', array($this, 'disableEmbedsTinyMcePlugin'));
 			add_filter('rewrite_rules_array', array($this, 'disableEmbedsRewrites'));
-			remove_filter('pre_oembed_result', 'wp_filter_pre_oembed_result', 10);
+
+			wp_deregister_script('wp-embed');
 		}
 
 		public function disableEmbedsTinyMcePlugin($plugins)
 		{
-			return array_diff($plugins, array('wpembed'));
+			return array_diff($plugins, array('wpembed', 'wpview'));
 		}
 
 		public function disableEmbedsRewrites($rules)
 		{
+			$new_rules = array();
 			foreach($rules as $rule => $rewrite) {
-				if( false !== strpos($rewrite, 'embed=true') ) {
-					unset($rules[$rule]);
+				if( false !== ($pos = strpos($rewrite, '?')) ) {
+					$params = explode('&', substr($rewrite, $pos + 1));
+					if( in_array('embed=true', $params) ) {
+						continue;
+					}
 				}
+				$new_rules[$rule] = $rewrite;
 			}
 
-			return $rules;
+			return $new_rules;
 		}
 
 		public function htmlCompressor()

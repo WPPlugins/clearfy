@@ -18,9 +18,10 @@ Previously, ordinary webmasters had to hire a developer and pay a huge amount of
 
 We also noticed a very important feature: improvement of pages indexing and increase of the website`s traffic, due to simple seo optimization.
 
-We recently added very useful features <strong>Disable Comments and remove comments in database</strong>, <strong>Heartbeat Control</strong>, <strong>Disable updates and enable automatic plugins and themes updates</strong>
+We recently added very useful features <strong>WP Asset CleanUp Manager (Gonzales)</strong>, <strong>Disable Comments and remove comments in database</strong>, <strong>Heartbeat Control</strong>, <strong>Disable updates and enable automatic plugins and themes updates</strong>
 
 All features of the plugin:
+
 * <strong>Remove jQuery Migrate</strong>
 * <strong>Remove Querystrings</strong>
 * <strong>Disable Embeds</strong>
@@ -58,7 +59,6 @@ All features of the plugin:
 * <strong>Disable automatic translation updates</strong>
 * <strong>Enable updates for VCS Installations</strong>
 * <strong>Remove the default widgets (Links, Arhives, Meta, Search..)</strong>
-NEW FEAUTURES!
 * <strong>Remove html comments</strong>
 * <strong>Disable comments, remove comments and close comments</strong>
 * <strong>Enable Sanitization of WordPress</strong>
@@ -72,9 +72,15 @@ NEW FEAUTURES!
 * <strong>Disable Heartbeat</strong>
 * <strong>Heartbeat frequency</strong>
 
+NEW FEAUTURES!
+
+* <strong>WP Asset CleanUp Manager (Gonzales)</strong>
+* <strong>Disable JSON-LD sitelinks searchbox for Yoast SEO</strong>
+* <strong>Disable Yoast Structured Data for Yoast SEO</strong>
 
 As you can see, the plugin has a huge set of functions, and to disable any function you just need to click the mouse.
-We used some useful functions from plugins <strong>bicycles by falbar</strong>, <strong>wp disable</strong>, <strong>easy updates manager</strong>, <strong>Disabler</strong>, <strong>Admin Bar Disabler</strong>, <strong>Cerber Security & Antispam</strong>, <strong>Admin Tweaks</strong>
+
+We used some useful functions from plugins <strong>WP Asset CleanUp (Gonzales)</strong>, <strong>bicycles by falbar</strong>, <strong>wp disable</strong>, <strong>easy updates manager</strong>, <strong>Disabler</strong>, <strong>Admin Bar Disabler</strong>, <strong>Cerber Security & Antispam</strong>, <strong>Admin Tweaks</strong>, <strong>Autoptimize</strong>, <strong>Fast Velocity Minify</strong>, <strong>Minify HTML</strong>, <strong>Hummingbird Page Speed Optimization</strong>, <strong>WP Super Minify</strong>
 
 Forget about opening functions.php and entering code yourself! It is not only inconvenient but also can lead to critical errors and break your site. This code is not updated and as a result becomes obsolete. Use Clearfy to solve the needed tasks, because the plugin does not load your site and is constantly updated by professionals in the Wordpress field.
 
@@ -85,10 +91,19 @@ Important to know! This plugin does not replace the functions of other plugins i
 
 Everyone must have this plugin. Tell your friends and colleagues about it, so you will help them to solve a lot of problems connected with Wordpress.
 
+#### Recommended separate modules ####
+
+We invite you to check out a few other related free plugins that our team has also produced that you may find especially useful:
+
+* [WP Asset CleanUp (Gonzales)](https://wordpress.org/plugins/gonzales/)
+* [Disable comments, Disable XML-RPC, Disable self pings](https://wordpress.org/plugins/comments-plus/)
+* [Disable updates, Updates manager, Disable automatic updates](https://wordpress.org/plugins/webcraftic-updates-manager/)
+
 == Translations ==
 
 * English - default, always included
 * Russian
+* French - Thank you very much to user (kingteamdunet)
 
 If you want to help with the translation, please contact me through this site or through the contacts inside the plugin.
 
@@ -103,15 +118,28 @@ This section describes how to install the plugin and get it working.
 == Screenshots ==
 
 1. Control panel quick start
+1. WP Asset CleanUp Manager (Gonzales)
 2. Control panel - confirmation of your list of functions
 3. Control panel seo tab
 4. Control panel comments tab
 5. Features
 
 == Changelog ==
+= 1.1.7 =
+* Fixed bug with disable embeds option
+* Fixed bug with core update
+* Fixed plugin translation
+* Removed CDN package
+= 1.1.6 =
+* Fixed bug reduced plugin weight.
+* Fixed JS error with external links option.
+* Fixed bug woocommerce with if-modified-since option.
+* Fixed bug with loading exists style files with factory bootsrap.
+* Upadated design, improved availability for mobile devices.
+* Add French translation
+* Added assets manager in beta mode. This is a very useful and convenient tool for enabling and disabling file scripts.
 = 1.1.4 =
 * Fixed a bug where you selected the recommended mode, on some pages you see a white screen. Now you will not encounter this error.
-
 = 1.1.3 =
 * Fixed bug for tag image:image from XML site map in Yoast SEO
 * A platform for writing add-ons has been deployed.
@@ -128,7 +156,6 @@ This section describes how to install the plugin and get it working.
 * Added new features <strong>Disable WPautop</strong>
 * Added new features <strong>Disable Heartbeat</strong>
 * Added new features <strong>Heartbeat frequency</strong>
-
 = 1.1.2 =
 * Redesigned plugin interface design
 * Updated quick setup assistant, now it provides you with information about disabled functions.
@@ -139,31 +166,26 @@ This section describes how to install the plugin and get it working.
 * Added new features "Disable all updates qick mode"
 * Added donate button
 * Update readme.txt
-
 = 1.1.1 =
 * Fixed caching of styles and scripts
-
 = 1.1.0 =
 * Hide description for checkbox control
 * Added new feature "Remove Version from Stylesheets"
 * Added new feature "Remove Version from Scripts"
 * Added new feature "Marking of safe and warning settings"
 * Added tooltips, instead of short descriptions.
-
 = 1.0.9 =
 * Added quick start assistant
 * Added new feature "Right robots.txt"
 * Added new feature "Html minify"
 * Update core functions
 * Added new feature "Redirect Http to Https"
-
 = 1.0.3 =
 * Updated readmy.txt file
 * Updated translation
 * Added new feature "Disable Embeds"
 * Added new feature "jQuery Migrate"
 * Added uninstall.php
-
 = 1.0.2 =
 * Updated readme.txt file
 * Translated the plugin into Russian

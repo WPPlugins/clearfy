@@ -49,8 +49,13 @@
 			 */
 
 			switch( $this->getOption('wp_update_core') ) {
-				case 'minor':
-					add_filter('allow_minor_auto_core_updates', '__return_true');
+				case 'disable_core_updates':
+					$this->disableAllCoreUpdates();
+					break;
+				case 'disable_core_auto_updates':
+					add_filter('allow_major_auto_core_updates', '__return_false');
+					add_filter('allow_dev_auto_core_updates', '__return_false');
+					add_filter('allow_minor_auto_core_updates', '__return_false');
 					break;
 				case 'major':
 					add_filter('allow_major_auto_core_updates', '__return_true');
@@ -59,7 +64,8 @@
 					add_filter('allow_dev_auto_core_updates', '__return_true');
 					break;
 				default:
-					$this->disableAllCoreUpdates();
+					add_filter('allow_minor_auto_core_updates', '__return_true');
+					break;
 			}
 
 			/**

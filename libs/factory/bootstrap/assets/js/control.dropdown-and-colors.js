@@ -1,5 +1,4 @@
-( function($) {
-
+(function($) {
 	var dropdownAndColors = function(element) {
 		var $this = $(element);
 		var radioControlsWrap = $this.find('.factory-colors-inner-wrap');
@@ -8,14 +7,14 @@
 			var selected = $this.find('select option:selected'),
 				colors = selected.data('colors');
 
-			radioControlsWrap.html('');
-
 			var radioName = radioControlsWrap.data('radio-name');
 
-			if( !radioName || !colors.length ) {
-				$this.fadeOut();
+			if( !radioName || !colors ) {
+				//$this.fadeOut();
 				return;
 			}
+
+			radioControlsWrap.html('');
 
 			for( var i = 0; i < colors.length; i++ ) {
 				var colorItem = colors[i];

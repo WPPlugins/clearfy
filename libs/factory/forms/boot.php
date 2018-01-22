@@ -13,6 +13,7 @@
 	 */
 
 	// the module provides function for the admin area only
+
 	if( !is_admin() ) {
 		return;
 	}
@@ -22,6 +23,7 @@
 	if( defined('FACTORY_FORMS_329_LOADED') ) {
 		return;
 	}
+
 	define('FACTORY_FORMS_329_LOADED', true);
 
 	// absolute path and URL to the files and resources of the module.

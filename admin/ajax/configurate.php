@@ -90,6 +90,17 @@
 			}
 		}
 
+		// todo: test cache control
+		if( function_exists('w3tc_pgcache_flush') ) {
+			w3tc_pgcache_flush();
+		} elseif( function_exists('wp_cache_clear_cache') ) {
+			wp_cache_clear_cache();
+		} elseif( function_exists('rocket_clean_files') ) {
+			rocket_clean_files(esc_url($_SERVER['HTTP_REFERER']));
+		} else if( isset($GLOBALS['wp_fastest_cache']) && method_exists($GLOBALS['wp_fastest_cache'], 'deleteCache') ) {
+			$GLOBALS['wp_fastest_cache']->deleteCache();
+		}
+
 		echo json_encode(array('status' => 'success', 'export_options' => wbcr_get_export_options()));
 		exit;
 	}

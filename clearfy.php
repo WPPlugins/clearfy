@@ -4,7 +4,7 @@
 	 * Plugin URI: https://wordpress.org/plugins/clearfy/
 	 * Description: Disables unused Wordpress features, improves performance and increases SEO rankings, using Clearfy, which makes WordPress very easy.
 	 * Author: Webcraftic <wordpress.webraftic@gmail.com>
-	 * Version: 1.1.4
+	 * Version: 1.1.7
 	 * Text Domain: clearfy
 	 * Domain Path: /languages/
 	 */
@@ -35,7 +35,7 @@
 		$wbcr_clearfy_plugin = new Factory326_Plugin(__FILE__, array(
 			'name' => 'wbcr_clearfy',
 			'title' => __('Clearfy', 'clearfy'),
-			'version' => '1.1.4',
+			'version' => '1.1.7',
 			'host' => 'wordpress.org',
 			'url' => 'https://wordpress.org/plugins/clearfy/',
 			'assembly' => 'free',
@@ -45,7 +45,6 @@
 		// requires factory modules
 		$wbcr_clearfy_plugin->load(array(
 			array('libs/factory/bootstrap', 'factory_bootstrap_330', 'admin'),
-			array('libs/factory/font-awesome', 'factory_fontawesome_321', 'admin'),
 			array('libs/factory/forms', 'factory_forms_329', 'admin'),
 			array('libs/factory/notices', 'factory_notices_323', 'admin'),
 			array('libs/factory/pages', 'factory_pages_322', 'admin'),
@@ -72,17 +71,12 @@
 		new WbcrClearfy_ConfigAdvanced($wbcr_clearfy_plugin);
 
 		/**
-		 * Include plugin component, the component is update manager, themes, core
+		 * Include plugin components
 		 */
 		$wbcr_clearfy_plugin->loadAddons(array(
-			'update_services' => WBCR_CLR_PLUGIN_DIR . '/components/updates-manager/update-services.php'
-		));
-
-		/**
-		 * Include plugin component, the component is disable comments
-		 */
-		$wbcr_clearfy_plugin->loadAddons(array(
-			'comments_plus' => WBCR_CLR_PLUGIN_DIR . '/components/comments-plus/comments-plus.php'
+			'updates_manager' => WBCR_CLR_PLUGIN_DIR . '/components/updates-manager/webcraftic-updates-manager.php',
+			'comments_plus' => WBCR_CLR_PLUGIN_DIR . '/components/comments-plus/comments-plus.php',
+			'gonzales' => WBCR_CLR_PLUGIN_DIR . '/components/assets-manager/gonzales.php'
 		));
 	}
 

@@ -17,10 +17,15 @@
 		qickStartAssistent: function() {
 			var self = this;
 
-			$('.wbcr-clearfy-switch').click(function() {
+			$('.wbcr-clearfy-button-activate-mode').click(function() {
 
-				var modeName = $(this).data('mode'),
-					modeOptions = $(this).data('mode-options');
+				var switcher = $(this).closest('.wbcr-clearfy-switch'),
+					modeName = switcher.data('mode'),
+					modeOptions = switcher.data('mode-options');
+
+				if( switcher.hasClass('wbcr-clearfy-loading') ) {
+					return false;
+				}
 
 				self.showConfirmationPopup(modeName, modeOptions);
 				return false;
@@ -30,9 +35,14 @@
 				self.hideConfirmationPopup();
 			});
 
-			$('.wbcr-clearfy-cancel-mode').click(function() {
-				var $this = $(this), modeName = $(this).closest('.wbcr-clearfy-switch').data('mode'),
-					switcher = $(this).closest('.wbcr-clearfy-switch');
+			$('.wbcr-clearfy-button-deativate-mode').click(function() {
+				var $this = $(this),
+					switcher = $(this).closest('.wbcr-clearfy-switch'),
+					modeName = switcher.data('mode');
+
+				if( switcher.hasClass('wbcr-clearfy-loading') ) {
+					return false;
+				}
 
 				switcher.addClass('wbcr-clearfy-loading');
 

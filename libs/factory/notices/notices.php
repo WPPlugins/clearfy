@@ -74,7 +74,7 @@ class FactoryNotices323 {
         ?>
 
         <?php if ( $this->hasNotices ) { ?>
-        <div class="updated factory-bootstrap-330 factory-fontawesome-321 factory-notices-323-notices">
+        <div class="updated factory-bootstrap-330 factory-fontawesome-000 factory-notices-323-notices">
         <?php
         foreach ($this->notices as $notice) {
             $this->showNotice($notice);

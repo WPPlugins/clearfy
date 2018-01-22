@@ -94,7 +94,7 @@
 
 			);
 
-			$options[] = array(
+			/*$options[] = array(
 				'type' => 'checkbox',
 				'way' => 'buttons',
 				'name' => 'redirect_from_http_to_https',
@@ -102,7 +102,7 @@
 				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'red'),
 				'hint' => __('If your site uses an SSL certificate, check this box to enable redirection from http to https.', 'clearfy') . '<br><br><b>Clearfy: </b>' . __('Puts the redirect from http to https.', 'clearfy') . '<br>--<br><span class="hint-warnign-color">' . __('Warning! Before activation, make sure your site is open https.', 'clearfy') . '</span>',
 				'default' => false
-			);
+			);*/
 
 			$options[] = array(
 				'type' => 'html',
@@ -175,8 +175,38 @@
 				'way' => 'buttons',
 				'name' => 'yoast_remove_image_from_xml_sitemap',
 				'title' => sprintf(__('Remove the tag %s from XML site map', 'clearfy'), 'image:image') . ' <span class="wbcr-clearfy-recomended-text">(' . __('Recommended', 'clearfy') . ')</span>',
-				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'red'),
+				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'green'),
 				'hint' => __('Yandex.Webmaster swears on a standard XML card from the plugin Yoast, tk. it has a specific tag', 'clearfy') . 'image:image<br><br><b>Clearfy: </b>' . sprintf(__('Remove the tag %s from XML site map of the plugin Yoast SEO.', 'clearfy'), 'image:image') . '<br>--<br><span class="hint-warnign-color">' . __('Attention! After activation, turn off the site map and enable it back to regenerate it.', 'clearfy') . '</span>' . '<br><span class="hint-warnign-color">' . __('In older versions of Yoast SEO may not work - update the plugin Yoast', 'clearfy') . '</span>',
+				'default' => false,
+				'eventsOn' => array()
+			);
+
+			/*$options[] = array(
+				'type' => 'html',
+				'id' => 'wbcr-clearfy-image-xml-sitemap-warning',
+				'cssClass' => 'factory-hints',
+				'html' => array($this, 'sfsdfsdf')
+			);*/
+
+			$options[] = array(
+				'type' => 'checkbox',
+				'way' => 'buttons',
+				'name' => 'yoast_remove_json_ld_search',
+				'title' => __('Disable JSON-LD sitelinks searchbox', 'clearfy') . '</span>',
+				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'grey'),
+				'hint' => __('If you’re not familiar with Search Action it’s the mark-up that helps search engines add a shiny Sitelinks Search Box below your search engine results. For the majority of webmasters the extra search box is an absolutely fantastic feature but for many it’s not required or wanted, especially if a site only has a few pages or if the site uses a customised search platform that only searches blog posts and not pages.', 'clearfy') . ' <br><b>Clearfy: </b>' . __('Disable JSON-LD sitelinks searchbox using WordPress in plugin Yoast SEO.', 'clearfy'),
+				'default' => false
+			);
+
+			$options[] = array(
+				'type' => 'checkbox',
+				'way' => 'buttons',
+				'name' => 'yoast_remove_json_ld_output',
+				'title' => __('Disable Yoast Structured Data', 'clearfy') . ' <span class="wbcr-clearfy-recomended-text"></span>',
+				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'grey'),
+				'hint' => __('Prevents output of the script tag of type application/ld+json containing
+schema.org data from the popular Yoast SEO and Yoast SEO Premium plugins.
+There is currently no UI to do so.', 'clearfy') . ' <br><b>Clearfy: </b>' . __('Disable Structured Data in plugin Yoast SEO.', 'clearfy'),
 				'default' => false
 			);
 
@@ -210,6 +240,10 @@
 
 			return apply_filters('wbcr_clr_seo_form_options', $formOptions);
 		}
+		/*public function sfsdfsdf()
+		{
+			echo 'fsdfsdf';
+		}*/
 	}
 
 	FactoryPages322::register($wbcr_clearfy_plugin, 'WbcrClr_SeoPage');

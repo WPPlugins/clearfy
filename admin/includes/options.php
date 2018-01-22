@@ -73,6 +73,16 @@
 			'tags' => array('recommended', 'clear_code')
 		),
 		array(
+			'name' => 'yoast_remove_json_ld_search',
+			'title' => __('Disable JSON-LD sitelinks searchbox', 'clearfy'),
+			'tags' => array()
+		),
+		array(
+			'name' => 'yoast_remove_json_ld_output',
+			'title' => __('Disable Yoast Structured Data', 'clearfy'),
+			'tags' => array()
+		),
+		array(
 			'name' => 'yoast_remove_head_comment',
 			'title' => sprintf(__('Remove comment from %s section', 'clearfy'), 'head'),
 			'tags' => array('recommended', 'clear_code')

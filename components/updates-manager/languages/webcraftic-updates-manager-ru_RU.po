@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: clearfy\n"
 "POT-Creation-Date: 2017-10-14 14:39+0300\n"
-"PO-Revision-Date: 2017-10-14 14:39+0300\n"
+"PO-Revision-Date: 2017-11-28 12:53+0300\n"
 "Last-Translator: alex.kovalevv@gmail.com <alex.kovalevv@gmail.com>\n"
 "Language-Team: Alex Kovalev <alex.kovalevv@gmail.com>\n"
 "Language: ru_RU\n"
@@ -63,7 +63,7 @@ msgid "Plugin Updates"
 msgstr "Обновления плагина"
 
 #: admin/pages/updates.php:60 admin/pages/updates.php:75
-msgid "Monual updates"
+msgid "Manual updates"
 msgstr "Ручные"
 
 #: admin/pages/updates.php:61 admin/pages/updates.php:76
@@ -146,7 +146,7 @@ msgstr ""
 "Включить автоматическое обновление, даже если папка VCS (.git, .hg, .svn) "
 "была найдена в каталоге WordPress"
 
-#: update-services.php:17
+#: webcraftic-updates-manager.php:17
 msgid ""
 "We found that you have the \"Clearfy - disable unused features\" plugin "
 "installed, this plugin already has update manager functions, so you can "
@@ -156,7 +156,7 @@ msgstr ""
 "неиспользуемые функции», этот плагин уже имеет функции менеджера обновлений, "
 "поэтому вы можете отключить плагин «Менеджер обновлений»!"
 
-#: update-services.php:82
+#: webcraftic-updates-manager.php:82
 msgid "Webcraftic Updates Manager"
 msgstr "Webcraftic менеджер обновлений"
 

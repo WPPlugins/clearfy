@@ -8,7 +8,7 @@
 
 	require_once(WBCR_UPM_PLUGIN_DIR . '/admin/pages/updates.php');
 
-	if( !defined('LOADING_UPDATE_SERVICES_AS_ADDON') ) {
+	if( !defined('LOADING_UPDATES_MANAGER_AS_ADDON') ) {
 		require_once(WBCR_UPM_PLUGIN_DIR . '/admin/pages/more-features.php');
 	}
 
@@ -16,30 +16,30 @@
 	{
 		$options[] = array(
 			'name' => 'plugin_updates',
-			'title' => __('Disable plugin updates', 'update-services'),
+			'title' => __('Disable plugin updates', 'webcraftic-updates-manager'),
 			'tags' => array('disable_all_updates'),
 			'values' => array('disable_all_updates' => 'disable_plugin_updates')
 		);
 		$options[] = array(
 			'name' => 'theme_updates',
-			'title' => __('Disable theme updates', 'update-services'),
+			'title' => __('Disable theme updates', 'webcraftic-updates-manager'),
 			'tags' => array('disable_all_updates'),
 			'values' => array('disable_all_updates' => 'disable_theme_updates')
 		);
 		$options[] = array(
 			'name' => 'auto_tran_update',
-			'title' => __('Disable Automatic Translation Updates', 'update-services'),
+			'title' => __('Disable Automatic Translation Updates', 'webcraftic-updates-manager'),
 			'tags' => array('disable_all_updates')
 		);
 		$options[] = array(
 			'name' => 'wp_update_core',
-			'title' => __('Disable wordPress core updates', 'update-services'),
+			'title' => __('Disable wordPress core updates', 'webcraftic-updates-manager'),
 			'tags' => array('disable_all_updates'),
 			'values' => array('disable_all_updates' => 'disable_core_updates')
 		);
 		$options[] = array(
 			'name' => 'enable_update_vcs',
-			'title' => __('Enable updates for VCS Installations', 'update-services'),
+			'title' => __('Enable updates for VCS Installations', 'webcraftic-updates-manager'),
 			'tags' => array()
 		);
 
@@ -50,7 +50,10 @@
 
 	function wbcr_upm_allow_quick_mods($mods)
 	{
-		$mods['disable_all_updates'] = __('Disable all updates', 'update-services');
+		$mods['disable_all_updates'] = array(
+			'title' => __('Disable all updates', 'webcraftic-updates-manager'),
+			'icon' => 'dashicons-cloud'
+		);
 
 		return $mods;
 	}
@@ -60,13 +63,13 @@
 	function wbcr_ump_set_plugin_meta($links, $file)
 	{
 		if( $file == WBCR_UPM_PLUGIN_BASE ) {
-			$links[] = '<a href="https://goo.gl/TcMcS4" style="color: #FF5722;font-weight: bold;" target="_blank">' . __('Get ultimate plugin free', 'update-services') . '</a>';
+			$links[] = '<a href="https://goo.gl/TcMcS4" style="color: #FF5722;font-weight: bold;" target="_blank">' . __('Get ultimate plugin free', 'webcraftic-updates-manager') . '</a>';
 		}
 
 		return $links;
 	}
 
-	if( !defined('LOADING_UPDATE_SERVICES_AS_ADDON') ) {
+	if( !defined('LOADING_UPDATES_MANAGER_AS_ADDON') ) {
 		add_filter('plugin_row_meta', 'wbcr_ump_set_plugin_meta', 10, 2);
 	}
 

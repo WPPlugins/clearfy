@@ -17,6 +17,7 @@
 		public function __construct($plugin = null)
 		{
 			$this->plugin = $plugin;
+			$this->request = new FactoryPages322_Request();
 
 			if( $plugin ) {
 				$this->scripts = $this->plugin->newScriptList();
@@ -26,8 +27,9 @@
 				$coreVersion = isset($this->deps['factory_core'])
 					? $this->deps['factory_core']
 					: null;
-				if( empty($coreVersion) )
+				if( empty($coreVersion) ) {
 					throw new Exception ("The version of the 'factory_core' is not specified in the var \$deps for the page '{$this->id}'.");
+				}
 
 				$scriptsClass = 'Factory' . $coreVersion . '_ScriptList';
 				$stylesClass = 'Factory' . $coreVersion . '_StyleList';
@@ -51,7 +53,7 @@
 				echo $this->result;
 			} else {
 				$action = isset($_GET['action'])
-					? sanitize_text_field($_GET['action'])
+					? $_GET['action']
 					: 'index';
 				$this->executeByName($action);
 			}
@@ -59,14 +61,37 @@
 
 		public function executeByName($action)
 		{
+			if( preg_match('/[-_]+/', $action) ) {
+				$action = $this->dashesToCamelCase($action, false);
+			}
 			$actionFunction = $action . 'Action';
 
 			$cancel = $this->OnActionExecuting($action);
-			if( $cancel === false )
+			if( $cancel === false ) {
 				return;
+			}
+
+			if( !method_exists($this, $actionFunction) ) {
+				$actionFunction = 'indexAction';
+			}
 
 			call_user_func_array(array($this, $actionFunction), array());
 			$this->OnActionExected($action);
+		}
+
+		protected function dashesToCamelCase($string, $capitalizeFirstCharacter = false)
+		{
+			$str = str_replace(' ', '', ucwords(preg_replace('/[-_]/', ' ', $string)));
+
+			if( !$capitalizeFirstCharacter ) {
+				$str[0] = strtolower($str[0]);
+			}
+
+			if( empty($str) ) {
+				throw new Exception('Dashed to camelcase parse error.');
+			}
+
+			return $str;
 		}
 
 		protected function OnActionExecuting($action)
