@@ -11,7 +11,7 @@
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages322_AdminPage
+		 * @see FactoryPages324_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -119,16 +119,16 @@
 				'html' => array($this, '_showFormButton')
 			);*/
 
-			$formOptions = array();
+			$form_options = array();
 
-			$formOptions[] = array(
+			$form_options[] = array(
 				'type' => 'form-group',
 				'items' => $options,
 				//'cssClass' => 'postbox'
 			);
 
-			return apply_filters('wbcr_clr_privacy_form_options', $formOptions);
+			return apply_filters('wbcr_clr_privacy_form_options', $form_options, $this);
 		}
 	}
 
-	FactoryPages322::register($wbcr_clearfy_plugin, 'WbcrClr_PrivacyPage');
+	FactoryPages324::register($wbcr_clearfy_plugin, 'WbcrClr_PrivacyPage');

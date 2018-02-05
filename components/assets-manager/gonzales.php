@@ -1,10 +1,10 @@
 <?php
 	/**
-	 * Plugin Name: Webcraftic assets manager
+	 * Plugin Name: Webcraftic Assets manager
 	 * Plugin URI: https://wordpress.org/plugins/gonzales/
-	 * Description: Make your website load FASTER by preventing specific scripts (.JS) & styles (.CSS) from loading on pages/posts and home page.
+	 * Description: Increase the speed of the pages by disabling unused scripts (.JS) and styles (.CSS). Make your website REACTIVE!
 	 * Author: Webcraftic <wordpress.webraftic@gmail.com>
-	 * Version: 1.0.0
+	 * Version: 1.0.1
 	 * Text Domain: gonzales
 	 * Domain Path: /languages/
 	 */
@@ -14,7 +14,7 @@
 		{
 			?>
 			<div class="notice notice-error">
-				<p><?php _e('We found that you use the plugin "Clearfy - disable unused functions", this plugin already has the same functions as "WP Asset CleanUp", so you can disable the "WP Asset CleanUp" plugin!'); ?></p>
+				<p><?php _e('We found that you use the plugin "Clearfy - disable unused functions", this plugin already has the same functions as "Assets manager", so you can disable the "Assets manager" plugin!', 'gonzales'); ?></p>
 			</div>
 		<?php
 		}
@@ -52,7 +52,7 @@
 				$wbcr_gonzales_plugin = new Factory326_Plugin(__FILE__, array(
 					'name' => 'wbcr_gonzales',
 					'title' => __('Webcraftic assets manager', 'gonzales'),
-					'version' => '1.0.0',
+					'version' => '1.0.1',
 					'host' => 'wordpress.org',
 					'url' => 'https://wordpress.org/plugins/gonzales/',
 					'assembly' => 'free',
@@ -63,8 +63,8 @@
 				$wbcr_gonzales_plugin->load(array(
 					array('libs/factory/bootstrap', 'factory_bootstrap_330', 'admin'),
 					array('libs/factory/forms', 'factory_forms_329', 'admin'),
-					array('libs/factory/pages', 'factory_pages_322', 'admin'),
-					array('libs/factory/clearfy', 'factory_clearfy_101', 'all')
+					array('libs/factory/pages', 'factory_pages_324', 'admin'),
+					array('libs/factory/clearfy', 'factory_clearfy_102', 'all')
 				));
 			}
 

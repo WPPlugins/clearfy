@@ -1,4 +1,4 @@
-=== Wp assest cleanup (Gonzales)  ===
+=== WP Asset CleanUp (Gonzales), Assets manager, Page speed optimizer ===
 Tags: dequeue script, dequeue style, pagespeed, speed, unload style, gonzales, assets clean, assets, assets cleanup, page speed optimizer, perfmatters, disable script, disable style, disable jquery, disable jquery-migrate, disable fonts
 Contributors: webcraftic
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=VDX7JNTQPNPFW
@@ -8,15 +8,13 @@ Requires PHP: 5.2
 Stable tag: trunk
 License: GPLv2
 
-Make your website load FASTER by preventing specific scripts (.JS) & styles (.CSS) from loading on pages/posts and home page.
+Increase the speed of the pages by disabling unused scripts (.JS) and styles (.CSS). Make your website REACTIVE!
 
 == Description ==
 
-There are often times when you are using a theme and a number of plugins which are enabled and run on the same page. However, you don’t need to use all of them and to improve the speed of your website and make the HTML source code cleaner (convenient for debugging purposes), it’s better to prevent those styles and scripts from loading.
+You should know that, a lot of WordPress plugins developers forget performance when creating plugins. This means that a lot of them load self scripts/styles on every single post and or page of your site. This is not good, because it slows your site down.
 
-For instance, you might use a plugin that generates contact forms and it loads its assets (.CSS and .JS files) in every page of your website instead of doing it only in the /contact page (if that’s the only place where you need it).
-
-WP Asset CleanUp scans your page and detects all the assets that are loaded. All you have to do when editing a page/post is just to select the ones you DO NOT wish to load.
+That's why we created the WP Asset CleanUp plugin (Gonzales), with it, you can choose which scripts and styles should be loaded on the page, and which ones do not. One example of this would be with the Contact Form 7 plugin. With two clicks you can disable it everywhere except for on your contact page.
 
 THIS PLUGIN’S BENEFITS INCLUDE
 
@@ -27,17 +25,13 @@ Remove possible conflicts between plugins/theme (e.g. 2 JavaScript files that ar
 Better performance score if you test your URL on websites such as GTmetrix, PageSpeed Insights, Pingdom Website Speed Test
 Google will love your website more as it would be faster and fast page load is nowadays a factor in search ranking
 Your server access log files (e.g the Apache ones) will be easier to scan and would take less space on your server
-Plugin works with WordPress Multisite Network enabled!
 
-NOTE: People that have tested the plugin are so far happy with it and I want to keep a good reputation for it. In case something is not working for you or have any suggestions, please write to me on the forum and I will be happy to assist you.
-
-== Details ==
-
-The plugin provides the option to **completely disable the commenting feature in WordPress**. When this option is selected, the following changes are made:
+We used some useful functions from plugins <strong>Asset Queue Manager</strong>, <strong>WP Asset CleanUp (Page Speed Optimizer)</strong>, <strong>Clearfy – disable unused features</strong>, <strong>wp disable</strong>, <strong>Disabler</strong>, <strong>Admin Tweaks</strong>
 
 == Translations ==
 
 * English - default, always included
+* French - Thank you very much to user (kingteamdunet)
 * Russian
 
 If you want to help with the translation, please contact me through this site or through the contacts inside the plugin.
@@ -50,7 +44,8 @@ If you want to help with the translation, please contact me through this site or
 
 == Screenshots ==
 1. Control panel
+2. Assets manager
 
 == Changelog ==
-= 1.0.1 =
+= 1.0.0 =
 * Plugin release

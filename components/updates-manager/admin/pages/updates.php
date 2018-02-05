@@ -5,13 +5,13 @@
 	 *
 	 * @since 1.0.0
 	 */
-	class WbcrUpm_UpdatesPage extends FactoryPages322_ImpressiveThemplate {
+	class WbcrUpm_UpdatesPage extends FactoryPages324_ImpressiveThemplate {
 
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages322_AdminPage
+		 * @see FactoryPages324_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -124,6 +124,18 @@
 				'default' => false,
 			);
 
+			$options[] = array(
+				'type' => 'checkbox',
+				'way' => 'buttons',
+				'name' => 'updates_nags_only_for_admin',
+				'title' => __('Updates nags only for Admin', 'webcraftic-updates-manager'),
+				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'green'),
+				'hint' => __('This plugin allows you to hide the update WordPress reminder from all users that are not assumed Administrators (cannot upgrade plugins).
+
+If you have multiple users then this means those who are not admins don’t need to see the message. Useful for CMS based sites, so the client doesn’t see the notice.', 'webcraftic-updates-manager'),
+				'default' => false,
+			);
+
 			/*$options[] = array(
 				'type' => 'separator',
 				'cssClass' => 'factory-separator-dashed'
@@ -142,8 +154,8 @@
 				//'cssClass' => 'postbox'
 			);
 
-			return apply_filters('wbcr_clr_seo_form_options', $formOptions);
+			return apply_filters('wbcr_upm_updates_form_options', $formOptions);
 		}
 	}
 
-	FactoryPages322::register($wbcr_update_services_plugin, 'WbcrUpm_UpdatesPage');
+	FactoryPages324::register($wbcr_update_services_plugin, 'WbcrUpm_UpdatesPage');

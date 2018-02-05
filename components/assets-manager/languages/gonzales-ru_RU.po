@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: clearfy\n"
-"POT-Creation-Date: 2017-11-16 09:39+0300\n"
-"PO-Revision-Date: 2017-11-16 09:43+0300\n"
+"POT-Creation-Date: 2017-11-16 09:47+0300\n"
+"PO-Revision-Date: 2017-11-16 13:23+0300\n"
 "Last-Translator: alex.kovalevv@gmail.com <alex.kovalevv@gmail.com>\n"
 "Language-Team: Alex Kovalev <alex.kovalevv@gmail.com>\n"
 "Language: ru_RU\n"
@@ -19,30 +19,31 @@ msgstr ""
 "X-Poedit-SearchPathExcluded-0: libs\n"
 
 #: admin/pages/assets-manager.php:33
-msgid "Webcraftic Assets manager"
-msgstr "Webcraftic менеджер скриптов"
+#: plugin/includes/class.configurate-assets.php:106
+msgid "Assets manager"
+msgstr "Менеджер скриптов"
 
-#: admin/pages/assets-manager.php:50
+#: admin/pages/assets-manager.php:49
 msgid "Comments"
 msgstr ""
 
-#: admin/pages/assets-manager.php:51
+#: admin/pages/assets-manager.php:50
 msgid "General"
 msgstr "Основные"
 
-#: admin/pages/assets-manager.php:116
+#: admin/pages/assets-manager.php:115
 msgid "Disable assets manager"
 msgstr "Отключить менеджер скриптов"
 
-#: admin/pages/assets-manager.php:118
+#: admin/pages/assets-manager.php:117
 msgid "Full disable of the module."
 msgstr "Полностью отключает работу модуля."
 
-#: admin/pages/assets-manager.php:140
+#: admin/pages/assets-manager.php:139
 msgid "Disable assets manager panel"
 msgstr "Скрыть панель в админбаре"
 
-#: admin/pages/assets-manager.php:142
+#: admin/pages/assets-manager.php:141
 msgid ""
 "By default in your admin bar there is a button for control the assets "
 "scripts and styles. With this option, you can turn off the script manager on "
@@ -52,19 +53,19 @@ msgstr ""
 "скриптами и стилями. Используя эту настроку вы можете скрыть эту панель из "
 "админбара, чтобы она не занимала место."
 
-#: admin/pages/assets-manager.php:156
+#: admin/pages/assets-manager.php:155
 msgid "Disable assets manager on front"
 msgstr "Отключить менеджер скриптов на внешней стороне сайта"
 
-#: admin/pages/assets-manager.php:158
+#: admin/pages/assets-manager.php:157
 msgid "Disables assets manager initialization for frontend."
 msgstr "Отключает инициализацию менеджера лицензий на внешней стороне сайта."
 
-#: admin/pages/assets-manager.php:165
+#: admin/pages/assets-manager.php:164
 msgid "Disable assets manager on back-end"
 msgstr "Отключить менеджер скриптов в админпанели"
 
-#: admin/pages/assets-manager.php:167
+#: admin/pages/assets-manager.php:166
 msgid "Disables assets manager initialization for backend."
 msgstr "Отключает инициализацию менеджера лицензий в админпанели сайта."
 
@@ -79,15 +80,11 @@ msgstr ""
 "деактивировать плагин \"WP Asset CleanUp\"!"
 
 #: gonzales.php:82
-msgid "Webcraftic assets cleanup"
-msgstr ""
+msgid "Webcraftic assets manager"
+msgstr "Webcraftic менеджер скриптов"
 
 #: plugin/includes/class.configurate-assets.php:80
 msgid "Script Manager"
-msgstr "Менеджер скриптов"
-
-#: plugin/includes/class.configurate-assets.php:106
-msgid "Assets manager"
 msgstr "Менеджер скриптов"
 
 #: plugin/includes/class.configurate-assets.php:108
@@ -172,7 +169,7 @@ msgid "Disable everwhere to view enable settings."
 msgstr ""
 "Нужно включить опцию \"повсюду\", чтобы увидеть дополнительные настройки."
 
-#~ msgid "Webcraftic assets manager"
+#~ msgid "Webcraftic Assets manager"
 #~ msgstr "Webcraftic менеджер скриптов"
 
 #~ msgid ""

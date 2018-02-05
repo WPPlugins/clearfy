@@ -5,13 +5,13 @@
 	 *
 	 * @since 1.0.0
 	 */
-	class WbcrCmp_CommentsPage extends FactoryPages322_ImpressiveThemplate {
+	class WbcrCmp_CommentsPage extends FactoryPages324_ImpressiveThemplate {
 
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages322_AdminPage
+		 * @see FactoryPages324_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -21,7 +21,7 @@
 
 		public function __construct(Factory326_Plugin $plugin)
 		{
-			$this->menuTitle = __('Comments tweaks', 'comments-plus');
+			$this->menuTitle = __('Disable comments', 'comments-plus');
 
 			if( !defined('LOADING_COMMENTS_PLUS_AS_ADDON') ) {
 				$this->internal = false;
@@ -29,7 +29,7 @@
 				$this->addLinkToPluginActions = true;
 			}
 
-			add_filter('wbcr_factory_imppage_actions_notice', array($this, 'actionsNotice'));
+			add_filter('wbcr_factory_imppage_actions_notice', array($this, 'actionsNotice'), 10, 2);
 
 			parent::__construct($plugin);
 		}
@@ -46,14 +46,20 @@
 		 * @param $notices
 		 * @return array
 		 */
-		public function actionsNotice($notices)
+		public function actionsNotice($notices, $plugin)
 		{
+			global $wbcr_comments_plus_plugin;
+
+			if( $wbcr_comments_plus_plugin->pluginName != $plugin->pluginName ) {
+				return $notices;
+			}
+
 			$notices[] = array(
 				'conditions' => array(
 					'wbcr_cmp_clear_comments' => 1
 				),
 				'type' => 'success',
-				'message' => __('All comments have been deleted.', 'factory_pages_322')
+				'message' => __('All comments have been deleted.', 'factory_pages_324')
 			);
 
 			$notices[] = array(
@@ -62,7 +68,7 @@
 					'wbcr_cmp_code' => 'interal_error'
 				),
 				'type' => 'danger',
-				'message' => __('An error occurred while trying to delete comments. Internal error occured. Please try again later.', 'factory_pages_322')
+				'message' => __('An error occurred while trying to delete comments. Internal error occured. Please try again later.', 'factory_pages_324')
 			);
 
 			return $notices;
@@ -305,4 +311,4 @@
 		}
 	}
 
-	FactoryPages322::register($wbcr_comments_plus_plugin, 'WbcrCmp_CommentsPage');
+	FactoryPages324::register($wbcr_comments_plus_plugin, 'WbcrCmp_CommentsPage');

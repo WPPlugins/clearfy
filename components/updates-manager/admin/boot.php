@@ -7,10 +7,23 @@
 	 */
 
 	require_once(WBCR_UPM_PLUGIN_DIR . '/admin/pages/updates.php');
+	require_once(WBCR_UPM_PLUGIN_DIR . '/admin/pages/plugins.php');
+	require_once(WBCR_UPM_PLUGIN_DIR . '/admin/pages/advanced.php');
 
 	if( !defined('LOADING_UPDATES_MANAGER_AS_ADDON') ) {
 		require_once(WBCR_UPM_PLUGIN_DIR . '/admin/pages/more-features.php');
 	}
+
+	function wbcr_upm_rating_widget_url($page_url, $plugin_name)
+	{
+		if( $plugin_name == 'wbcr_updates_manager' ) {
+			return 'https://goo.gl/Be2hQU';
+		}
+
+		return $page_url;
+	}
+
+	add_filter('wbcr_factory_imppage_rating_widget_url', 'wbcr_upm_rating_widget_url', 10, 2);
 
 	function wbcr_upm_group_options($options)
 	{
@@ -42,6 +55,16 @@
 			'title' => __('Enable updates for VCS Installations', 'webcraftic-updates-manager'),
 			'tags' => array()
 		);
+		$options[] = array(
+			'name' => 'plugins_update_filters',
+			'title' => __('Plugin filters', 'webcraftic-updates-manager'),
+			'tags' => array()
+		);
+		$options[] = array(
+			'name' => 'updates_nags_only_for_admin',
+			'title' => __('Updates nags only for Admin', 'webcraftic-updates-manager'),
+			'tags' => array('recommended')
+		);
 
 		return $options;
 	}
@@ -51,8 +74,8 @@
 	function wbcr_upm_allow_quick_mods($mods)
 	{
 		$mods['disable_all_updates'] = array(
-			'title' => __('Disable all updates', 'webcraftic-updates-manager'),
-			'icon' => 'dashicons-cloud'
+			'title' => __('One click disable all updates', 'webcraftic-updates-manager'),
+			'icon' => 'dashicons-update'
 		);
 
 		return $mods;

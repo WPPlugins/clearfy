@@ -5,13 +5,13 @@
 	 *
 	 * @since 1.0.0
 	 */
-	class WbcrGnz_AssetsManagerPage extends FactoryPages322_ImpressiveThemplate {
+	class WbcrGnz_AssetsManagerPage extends FactoryPages324_ImpressiveThemplate {
 
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages322_AdminPage
+		 * @see FactoryPages324_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -73,7 +73,7 @@
 			?>
 			<div class="wbcr-factory-sidebar-widget wbcr-factory-configuration wbcr-factory-warning wbcr-factory-hide">
 				<p>
-					<strong><?php _e('Make manager quiet after setting optimal configuration', 'factory_pages_322'); ?></strong>
+					<strong><?php _e('Make manager quiet after setting optimal configuration', 'factory_pages_324'); ?></strong>
 				</p>
 				<ul>
 					<li><b>Q:</b> When I should implement this definition?</li>
@@ -182,4 +182,4 @@
 		}
 	}
 
-	FactoryPages322::register($wbcr_gonzales_plugin, 'WbcrGnz_AssetsManagerPage');
+	FactoryPages324::register($wbcr_gonzales_plugin, 'WbcrGnz_AssetsManagerPage');

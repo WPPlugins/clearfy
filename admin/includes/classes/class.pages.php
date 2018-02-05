@@ -5,7 +5,7 @@
 	 * Author: Webcraftic <wordpress.webraftic@gmail.com>
 	 * Version: 1.0.0
 	 */
-	class WbcrClr_Page extends FactoryPages322_ImpressiveThemplate {
+	class WbcrClr_Page extends FactoryPages324_ImpressiveThemplate {
 
 		public function __construct(Factory326_Plugin $plugin)
 		{
@@ -15,7 +15,7 @@
 		/**
 		 * Requests assets (js and css) for the page.
 		 *
-		 * @see FactoryPages322_AdminPage
+		 * @see FactoryPages324_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @return void

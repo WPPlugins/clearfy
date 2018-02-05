@@ -8,13 +8,13 @@
 	 *
 	 * @since 1.0.0
 	 */
-	class WbcrClr_ComponentsPage extends FactoryPages322_ImpressiveThemplate {
+	class WbcrClr_ComponentsPage extends FactoryPages324_ImpressiveThemplate {
 
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages322_AdminPage
+		 * @see FactoryPages324_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -47,7 +47,7 @@
 		/**
 		 * Requests assets (js and css) for the page.
 		 *
-		 * @see FactoryPages322_AdminPage
+		 * @see FactoryPages324_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @return void
@@ -112,4 +112,4 @@
 		}
 	}
 
-	FactoryPages322::register($wbcr_clearfy_plugin, 'WbcrClr_ComponentsPage');
+	FactoryPages324::register($wbcr_clearfy_plugin, 'WbcrClr_ComponentsPage');

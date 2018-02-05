@@ -5,8 +5,8 @@
 	 *
 	 * @since 1.0.0
 	 */
-	class WbcrCmp_MoreFeaturesPage extends FactoryClearfy101_MoreFeaturesPage {
+	class WbcrCmp_MoreFeaturesPage extends FactoryClearfy102_MoreFeaturesPage {
 
 	}
 
-	FactoryPages322::register($wbcr_comments_plus_plugin, 'WbcrCmp_MoreFeaturesPage');
+	FactoryPages324::register($wbcr_comments_plus_plugin, 'WbcrCmp_MoreFeaturesPage');
