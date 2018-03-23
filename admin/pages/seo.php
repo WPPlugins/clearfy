@@ -1,17 +1,22 @@
 <?php
-
 	/**
 	 * The page Settings.
 	 *
 	 * @since 1.0.0
 	 */
-	class WbcrClr_SeoPage extends WbcrClr_Page {
+
+	// Exit if accessed directly
+	if( !defined('ABSPATH') ) {
+		exit;
+	}
+
+	class WCL_SeoPage extends WCL_Page {
 
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages324_AdminPage
+		 * @see FactoryPages400_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -22,27 +27,32 @@
 
 		public $page_menu_position = 16;
 
-		public function __construct(Factory326_Plugin $plugin)
+		/**
+		 * @param WCL_Plugin $plugin
+		 */
+		public function __construct(WCL_Plugin $plugin)
 		{
-			$this->menuTitle = __('SEO', 'clearfy');
+			$this->menu_title = __('SEO', 'clearfy');
 
 			parent::__construct($plugin);
+
+			$this->plugin = $plugin;
 		}
 
 		/**
-		 * Shows the description above the options.
-		 *
-		 * @since 1.0.0
-		 * @return void
+		 * Conflict notites
 		 */
-		/*public function _showHeader()
+		public function warningNotice()
 		{
-			?>
-			<div class="wbcr-clearfy-header">
-				<?php _e('This page contains important settings for SEO optimization.', 'clearfy') ?>
-			</div>
-		<?php
-		}*/
+			$notices = apply_filters('wbcr_clr_seo_page_warnings', array());
+
+			if( !empty($notices) ) {
+				foreach($notices as $message) {
+					$this->printWarningNotice($message);
+				}
+			}
+		}
+
 
 		/**
 		 * Permalinks options.
@@ -52,15 +62,12 @@
 		 */
 		public function getOptions()
 		{
-			global $wbcr_clearfy_plugin;
 			$options = array();
 
-			$preinsatall_components = (array)$wbcr_clearfy_plugin->options['deactive_preinstall_components'];
-
-			/*$options[] = array(
+			$options[] = array(
 				'type' => 'html',
-				'html' => array($this, '_showHeader')
-			);*/
+				'html' => '<div class="wbcr-factory-page-group-header">' . __('<strong>Basic SEO optimization settings</strong>.', 'clearfy') . '<p>' . __('Recommended settings that can complement your SEO plugin.', 'clearfy') . '</p></div>'
+			);
 
 			$options[] = array(
 				'type' => 'checkbox',
@@ -92,20 +99,9 @@
 				'type' => 'textarea',
 				'name' => 'robots_txt_text',
 				'title' => __('You can edit the robots.txt file in the box below:', 'clearfy'),
-				'default' => wbcr_clearfy_get_right_robot_txt(),
+				'default' => WCL_Helper::getRightRobotTxt(),
 				'height' => '300'
-
 			);
-
-			/*$options[] = array(
-				'type' => 'checkbox',
-				'way' => 'buttons',
-				'name' => 'redirect_from_http_to_https',
-				'title' => __('Redirect Http to Https', 'clearfy'),
-				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'red'),
-				'hint' => __('If your site uses an SSL certificate, check this box to enable redirection from http to https.', 'clearfy') . '<br><br><b>Clearfy: </b>' . __('Puts the redirect from http to https.', 'clearfy') . '<br>--<br><span class="hint-warnign-color">' . __('Warning! Before activation, make sure your site is open https.', 'clearfy') . '</span>',
-				'default' => false
-			);*/
 
 			$options[] = array(
 				'type' => 'html',
@@ -143,7 +139,7 @@
 				'default' => false
 			);
 
-			if( empty($preinsatall_components) || !in_array('yoast_seo', $preinsatall_components) ) {
+			if( $this->plugin->isActivateComponent('yoast_seo') ) {
 				$options[] = array(
 					'type' => 'html',
 					'html' => '<div class="wbcr-clearfy-group-header">' . '<strong>' . __('For the Yoast SEO plugin', 'clearfy') . '</strong>' . '<p>' . __('These settings will help you eliminate some problems associated with the popular Yoast SEO plugin', 'clearfy') . '</p>' . '</div>'
@@ -222,4 +218,4 @@ There is currently no UI to do so.', 'clearfy') . ' <br><b>Clearfy: </b>' . __('
 		}
 	}
 
-	FactoryPages324::register($wbcr_clearfy_plugin, 'WbcrClr_SeoPage');
+

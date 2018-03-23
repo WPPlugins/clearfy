@@ -5,38 +5,65 @@
 	 *
 	 * @since 1.0.0
 	 */
-	class WbcrClr_QuickStartPage extends WbcrClr_Page {
+
+	// Exit if accessed directly
+	if( !defined('ABSPATH') ) {
+		exit;
+	}
+
+	class WCL_QuickStartPage extends WCL_Page {
 		
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages324_AdminPage
+		 * @see FactoryPages400_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
 		 */
 		public $id = "quick_start";
-		
-		public $page_menu_dashicon = 'dashicons-performance';
-		
+
+		/**
+		 * @var string
+		 */
+		public $page_menu_dashicon = 'dashicons-clock';
+
+		/**
+		 * @var int
+		 */
 		public $page_menu_position = 100;
-		
+
+		/**
+		 * @var bool
+		 */
 		public $internal = false;
 
-		public $menuTarget = 'options-general.php';
-		
-		public $addLinkToPluginActions = true;
-		
-		//public $menuIcon = '\f321';
-		
+		/**
+		 * @var string
+		 */
+		public $menu_target = 'options-general.php';
+
+		/**
+		 * @var bool
+		 */
+		public $add_link_to_plugin_actions = true;
+
+		/**
+		 * @var string
+		 */
 		public $type = 'page';
-		
-		public function __construct(Factory326_Plugin $plugin)
+
+		/**
+		 * @param WCL_Plugin $plugin
+		 */
+		public function __construct(WCL_Plugin $plugin)
 		{
-			$this->menuTitle = __('Clearfy menu', 'clearfy');
+			$this->menu_title = __('Clearfy menu', 'clearfy');
 			
 			parent::__construct($plugin);
+
+			$this->plugin = $plugin;
 		}
 		
 		public function getMenuTitle()
@@ -47,7 +74,7 @@
 		/**
 		 * Requests assets (js and css) for the page.
 		 *
-		 * @see FactoryPages324_AdminPage
+		 * @see FactoryPages400_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @return void
@@ -56,7 +83,7 @@
 		{
 			parent::assets($scripts, $styles);
 			
-			$this->scripts->add(WBCR_CLR_PLUGIN_URL . '/admin/assets/js/general.js');
+			$this->scripts->add(WCL_PLUGIN_URL . '/admin/assets/js/general.js');
 			
 			$params = array(
 				'ajaxurl' => admin_url('admin-ajax.php'),
@@ -86,7 +113,7 @@
 		 */
 		public function getDebugReport()
 		{
-			$run_time = number_format(microtime(true) - HMW_REQUEST_TIME, 3);
+			$run_time = number_format(microtime(true), 3);
 			$pps = number_format(1 / $run_time, 0);
 			$memory_avail = ini_get('memory_limit');
 			$memory_used = number_format(memory_get_usage(true) / (1024 * 1024), 2);
@@ -122,9 +149,9 @@
 		 */
 		public function gererateReportAction()
 		{
-			require_once(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.zip-archive.php');
+			require_once(WCL_PLUGIN_DIR . '/includes/classes/class.zip-archive.php');
 			
-			$reposts_dir = WBCR_CLR_PLUGIN_DIR . '/reports';
+			$reposts_dir = WCL_PLUGIN_DIR . '/reports';
 			$reports_temp = $reposts_dir . '/temp';
 			
 			if( !file_exists($reposts_dir) ) {
@@ -140,33 +167,18 @@
 			fclose($file);
 			
 			$download_file_name = 'webcraftic-clearfy-report-' . date('Y.m.d-H.i.s') . '.zip';
-			$download_file_path = WBCR_CLR_PLUGIN_DIR . '/reports/' . $download_file_name;
+			$download_file_path = WCL_PLUGIN_DIR . '/reports/' . $download_file_name;
 			
-			Wbcr_ExtendedZip::zipTree(WBCR_CLR_PLUGIN_DIR . '/reports/temp', $download_file_path, ZipArchive::CREATE);
+			Wbcr_ExtendedZip::zipTree(WCL_PLUGIN_DIR . '/reports/temp', $download_file_path, ZipArchive::CREATE);
 			
-			array_map('unlink', glob(WBCR_CLR_PLUGIN_DIR . "/reports/temp/*"));
+			array_map('unlink', glob(WCL_PLUGIN_DIR . "/reports/temp/*"));
 			
-			wp_redirect(WBCR_CLR_PLUGIN_URL . '/reports/' . $download_file_name);
+			wp_redirect(WCL_PLUGIN_URL . '/reports/' . $download_file_name);
 			exit;
 		}
-		
-		/*public function selected($mode_name)
-		{
-			$get_modes = get_option($this->plugin->pluginName . '_quick_modes');
-			
-			if( $mode_name == 'reset' ) {
-				return ' wbcr-clearfy-mode-reset';
-			}
-			
-			return is_array($get_modes) && in_array($mode_name, $get_modes)
-				? ' wbcr-clearfy-active'
-				: '';
-		}*/
-		
+
 		public function showPageContent()
 		{
-			global $wbcr_clearfy_plugin;
-			
 			$allow_mods = apply_filters('wbcr_clearfy_allow_quick_mods', array(
 				'recommended' => array(
 					'title' => __('Set the recommened for me', 'clearfy'),
@@ -184,9 +196,7 @@
 				),
 			));
 
-			$preinsatall_components = (array)$wbcr_clearfy_plugin->options['deactive_preinstall_components'];
-
-			if( !empty($preinsatall_components) && in_array('widget_tools', $preinsatall_components) && isset($allow_mods['remove_default_widgets']) ) {
+			if( !$this->plugin->isActivateComponent('widget_tools') ) {
 				unset($allow_mods['remove_default_widgets']);
 			}
 
@@ -226,14 +236,14 @@
 
 							<div class="col-sm-12">
 								<?php
-									$group = WbcrClr_Group::getInstance($mode_name);
+									$group = WCL_Group::getInstance($mode_name);
 
 									$filter_mode_options = array();
 									foreach($group->getOptions() as $option) {
 										$filter_mode_options[$option->getName()] = $option->getTitle();
 									}
 
-									$print_group_options = wbcr_get_escape_json($filter_mode_options);
+									$print_group_options = WCL_Helper::getEscapeJson($filter_mode_options);
 								?>
 								<?php if( $mode_name == 'reset' ): ?>
 									<h4><?php _e('Reset settings', 'clearfy') ?></h4>
@@ -277,7 +287,7 @@
 								<label for="wbcr-clearfy-import-export">
 									<strong><?php _e('Import/Export settings', 'clearfy') ?></strong>
 								</label>
-								<textarea id="wbcr-clearfy-import-export"><?= wbcr_get_export_options(); ?></textarea>
+								<textarea id="wbcr-clearfy-import-export"><?= WCL_Helper::getExportOptions(); ?></textarea>
 								<button class="button wbcr-clearfy-import-options-button"><?php _e('Import options', 'clearfy') ?></button>
 							</p>
 						</div>
@@ -292,7 +302,7 @@
 									<p><?php _e('Generate a debug report which will contains inforamtion about your configuratin and installed plugins', 'clearfy') ?></p>
 
 									<p>
-										<a href="<?= admin_url('options-general.php?page=quick_start-' . $wbcr_clearfy_plugin->pluginName . '&action=gererate_report'); ?>" class="button"><?php _e('Generate Debug Report', 'clearfy') ?></a>
+										<a href="<?= admin_url('options-general.php?page=quick_start-' . $this->plugin->getPluginName() . '&action=gererate_report'); ?>" class="button"><?php _e('Generate Debug Report', 'clearfy') ?></a>
 									</p>
 								</li>
 								<li>
@@ -308,5 +318,3 @@
 		<?php
 		}
 	}
-	
-	FactoryPages324::register($wbcr_clearfy_plugin, 'WbcrClr_QuickStartPage');

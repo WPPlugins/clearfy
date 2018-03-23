@@ -1,17 +1,22 @@
 <?php
-
 	/**
 	 * The page Settings.
 	 *
 	 * @since 1.0.0
 	 */
-	class WbcrClr_WidgetsPage extends WbcrClr_Page {
+
+	// Exit if accessed directly
+	if( !defined('ABSPATH') ) {
+		exit;
+	}
+
+	class WCL_WidgetsPage extends WCL_Page {
 
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages324_AdminPage
+		 * @see FactoryPages400_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -20,11 +25,16 @@
 
 		public $page_menu_dashicon = 'dashicons-networking';
 
-		public function __construct(Factory326_Plugin $plugin)
+		/**
+		 * @param WCL_Plugin $plugin
+		 */
+		public function __construct(WCL_Plugin $plugin)
 		{
-			$this->menuTitle = __('Widgets', 'clearfy');
+			$this->menu_title = __('Widgets', 'clearfy');
 
 			parent::__construct($plugin);
+
+			$this->plugin = $plugin;
 		}
 
 		/**
@@ -36,6 +46,11 @@
 		public function getOptions()
 		{
 			$options = array();
+
+			$options[] = array(
+				'type' => 'html',
+				'html' => '<div class="wbcr-factory-page-group-header">' . __('<strong>Disable unused widgets</strong>.', 'clearfy') . '<p>' . __('Some widgets, such as the Calendar or Tag Cloud, create an extra query to the database, even if they are not displayed on the website. Of course, a couple of hits to the database will not do much harm to the whole site. However, if the resource contains a huge amount of content, and the speed of its work above all else, disabling unused functionality is the first step to optimizing and accelerating it.', 'clearfy') . '</p></div>'
+			);
 
 			$options[] = array(
 				'type' => 'checkbox',
@@ -171,8 +186,6 @@
 				//'cssClass' => 'postbox'
 			);
 
-			return apply_filters('wbcr_clr_seo_form_options', $form_options);
+			return apply_filters('wbcr_clr_widgets_form_options', $form_options, $this);
 		}
 	}
-
-	FactoryPages324::register($wbcr_clearfy_plugin, 'WbcrClr_WidgetsPage');

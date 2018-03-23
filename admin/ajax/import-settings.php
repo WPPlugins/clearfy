@@ -6,9 +6,14 @@
 	 * @version 1.0
 	 */
 
+	// Exit if accessed directly
+	if( !defined('ABSPATH') ) {
+		exit;
+	}
+
 	function wbcr_clearfy_import_settings()
 	{
-		global $wpdb, $wbcr_clearfy_plugin;
+		global $wpdb;
 
 		check_ajax_referer('wbcr_clearfy_ajax_quick_start_nonce', 'security');
 
@@ -17,7 +22,7 @@
 			exit;
 		}
 
-		$settings = wbcr_maybe_get_post_json('settings');
+		$settings = WCL_Helper::maybeGetPostJson('settings');
 
 		if( empty($settings) ) {
 			echo json_encode(array('error' => __('Settings are not defined or do not exist.', 'clearfy')));
@@ -32,7 +37,7 @@
 			$option_name = sanitize_text_field($option_name);
 			$option_value = wp_kses_post($option_value);
 
-			if( $wbcr_clearfy_plugin->pluginName . '_robots_txt_text' == $option_name ) {
+			if( WCL_Plugin::app()->getOptionName('robots_txt_text') == $option_name ) {
 				$site_url = get_home_url();
 				$dir_host_without_scheme = preg_replace("(^https?://)", "", $site_url);
 				$dir_host = $dir_host_without_scheme;
@@ -48,7 +53,7 @@
 				}
 
 				if( preg_match('/Sitemap:\s?(.*)/', $option_value, $matches) ) {
-					$site_map_url = trim($matches[1]);
+					$site_map_url = $matches[1];
 
 					if( filter_var($site_map_url, FILTER_VALIDATE_URL) ) {
 						$url_parts = parse_url($site_map_url);
@@ -67,7 +72,14 @@
 
 		$query .= implode(', ', $place_holders);
 
-		$wpdb->query("DELETE FROM {$wpdb->prefix}options WHERE option_name LIKE '%" . $wbcr_clearfy_plugin->pluginName . "_%';");
+		// Очищаем все опции
+		$wpdb->query("DELETE FROM {$wpdb->prefix}options WHERE option_name LIKE '%" . WCL_Plugin::app()
+				->getPrefix() . "_%';");
+
+		// Сбрасываем кеш опций
+		WCL_Plugin::app()->flushOptionsCache();
+
+		// Импортируем опции
 		$wpdb->query($wpdb->prepare("$query ", $values));
 
 		echo json_encode(array('status' => 'success'));

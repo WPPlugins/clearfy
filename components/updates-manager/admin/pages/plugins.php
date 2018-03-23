@@ -5,36 +5,62 @@
 	 *
 	 * @since 1.0.0
 	 */
-	class WbcrUpm_PluginsPage extends FactoryPages324_ImpressiveThemplate {
+
+	// Exit if accessed directly
+	if( !defined('ABSPATH') ) {
+		exit;
+	}
+
+
+	class WbcrUpm_PluginsPage extends Wbcr_FactoryPages400_ImpressiveThemplate {
 
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages324_AdminPage
+		 * @see FactoryPages400_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
 		 */
 		public $id = "plugins";
 
+		/**
+		 * @var string
+		 */
 		public $type = "page";
 
+		/**
+		 * @var string
+		 */
 		public $page_parent_page = 'updates';
 
-		public $page_menu_dashicon = 'dashicons-admin-plugins';
+		/**
+		 * @var string
+		 */
+		public $page_menu_dashicon = 'dashicons-cloud';
 
+		/**
+		 * @var
+		 */
 		private $is_disable_updates;
+
+		/**
+		 * @var
+		 */
 		private $is_auto_updates;
+
+		/**
+		 * @var array
+		 */
 		private $plugins_update_filters = array();
 
-		public function __construct(Factory326_Plugin $plugin)
+		/**
+		 * @param Wbcr_Factory400_Plugin $plugin
+		 */
+		public function __construct(Wbcr_Factory400_Plugin $plugin)
 		{
-			$this->menuTitle = __('Plugins', 'webcraftic-updates-manager');
-
-			if( !defined('LOADING_UPDATES_MANAGER_AS_ADDON') ) {
-				$this->page_parent_page = null;
-			}
+			$this->menu_title = __('Plugins', 'webcraftic-updates-manager');
 
 			parent::__construct($plugin);
 
@@ -49,7 +75,7 @@
 		{
 			parent::warningNotice();
 
-			$concat = __('This page you can individually disable plugin updates and auto updates.', 'webcraftic-updates-manager') . '<br>';
+			$concat = '';
 
 			if( $this->is_disable_updates ) {
 				$concat .= __('- To disable updates individually choose the “Manual or automatic plugin updates” option then save settings and comeback to this page.', 'webcraftic-updates-manager') . '<br>';
@@ -59,27 +85,28 @@
 				$concat .= __('- To configure plugin auto updates individually, choose the “Enable auto updates” option then save settings and comeback to this page.', 'webcraftic-updates-manager');
 			}
 
-			$this->printWarningNotice($concat);
+			if( !empty($concat) ) {
+				$this->printWarningNotice($concat);
+			}
 		}
 
 		/**
 		 * Requests assets (js and css) for the page.
 		 *
-		 * @see FactoryPages324_AdminPage
+		 * @see FactoryPages400_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @return void
 		 */
 		public function assets($scripts, $styles)
 		{
-
 			parent::assets($scripts, $styles);
-			$this->styles->add(WBCR_UPM_PLUGIN_URL . '/admin/assets/css/general.css');
+			$this->styles->add(WUP_PLUGIN_URL . '/admin/assets/css/general.css');
 		}
 
 		public function savePluginsUpdateFilters()
 		{
-			update_option($this->plugin->pluginName . '_plugins_update_filters', $this->plugins_update_filters);
+			$this->plugin->updateOption('plugins_update_filters', $this->plugins_update_filters);
 		}
 
 		public function disablePluginUpdatesAction()
@@ -201,6 +228,15 @@
 			}
 
 			?>
+
+			<?php $this->warningNotice(); ?>
+			<div class="wbcr-factory-page-group-header">
+				<strong><?php _e('Plugins list', 'webcraftic-updates-manager') ?></strong>
+
+				<p>
+					<?php _e('This page you can individually disable plugin updates and auto updates.', 'webcraftic-updates-manager') ?>
+				</p>
+			</div>
 			<style>
 				#the-list tr.inactive .check-column {
 					border-left: 3px solid #D54E21;
@@ -210,9 +246,7 @@
 					background: #FEF7F1;
 				}
 			</style>
-
-			<?php $this->warningNotice(); ?>
-			<form method="post">
+			<form method="post" style="padding: 20px;">
 				<?php wp_nonce_field($this->getResultId() . '_form') ?>
 				<p>
 					<select name="wbcr_upm_bulk_actions" id="wbcr_upm_bulk_actions">
@@ -328,5 +362,3 @@
 		<?php
 		}
 	}
-
-	FactoryPages324::register($wbcr_update_services_plugin, 'WbcrUpm_PluginsPage');

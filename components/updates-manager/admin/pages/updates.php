@@ -5,29 +5,41 @@
 	 *
 	 * @since 1.0.0
 	 */
-	class WbcrUpm_UpdatesPage extends FactoryPages324_ImpressiveThemplate {
+
+	// Exit if accessed directly
+	if( !defined('ABSPATH') ) {
+		exit;
+	}
+
+	class WbcrUpm_UpdatesPage extends Wbcr_FactoryPages400_ImpressiveThemplate {
 
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages324_AdminPage
+		 * @see FactoryPages400_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
 		 */
 		public $id = "updates";
 
+		/**
+		 * @var string
+		 */
 		public $page_menu_dashicon = 'dashicons-cloud';
 
-		public function __construct(Factory326_Plugin $plugin)
+		/**
+		 * @param Wbcr_Factory400_Plugin $plugin
+		 */
+		public function __construct(Wbcr_Factory400_Plugin $plugin)
 		{
-			$this->menuTitle = __('Updates manager', 'webcraftic-updates-manager');
+			$this->menu_title = __('Updates manager', 'webcraftic-updates-manager');
 
 			if( !defined('LOADING_UPDATES_MANAGER_AS_ADDON') ) {
 				$this->internal = false;
-				$this->menuTarget = 'options-general.php';
-				$this->addLinkToPluginActions = true;
+				$this->menu_target = 'options-general.php';
+				$this->add_link_to_plugin_actions = true;
 			}
 
 			parent::__construct($plugin);
@@ -49,6 +61,11 @@
 		public function getOptions()
 		{
 			$options = array();
+
+			$options[] = array(
+				'type' => 'html',
+				'html' => '<div class="wbcr-factory-page-group-header"><strong>' . __('General settings for WordPress, plugins and themes updates', 'webcraftic-updates-manager') . '</strong><p>' . __('This page, you can enable or disable automatic updates. To test the automatic updates, click the "Advanced" tab.', 'webcraftic-updates-manager') . '</p></div>'
+			);
 
 			$options[] = array(
 				'type' => 'dropdown',
@@ -158,4 +175,3 @@ If you have multiple users then this means those who are not admins don’t need
 		}
 	}
 
-	FactoryPages324::register($wbcr_update_services_plugin, 'WbcrUpm_UpdatesPage');

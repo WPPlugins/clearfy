@@ -39,15 +39,6 @@ Some functions are taken from the following popular plugins <strong>Easy Updates
 
 If you want to help with the translation, please contact me through this site or through the contacts inside the plugin.
 
-#### Recommended separate modules ####
-
-We invite you to check out a few other related free plugins that our team has also produced that you may find especially useful:
-
-* [Clearfy – disable tweaker and WordPress optimization plugin](https://wordpress.org/plugins/gonzales/)
-* [WordPress Assets manager, dequeue scripts, dequeue styles](https://wordpress.org/plugins/gonzales/)
-* [Disable Comments for Any Post Types (Disable XML-RPC, Disable Self Pingbacks, Remove Comments)](https://wordpress.org/plugins/comments-plus/)
-* [Disable admin notices individually](https://wordpress.org/plugins/disable-admin-notices/)
-
 == Installation ==
 This section describes how to install the plugin and get it working.
 
@@ -56,23 +47,12 @@ This section describes how to install the plugin and get it working.
 3. Use the Settings->Webcrfatic update manager screen to configure the plugin
 
 == Screenshots ==
-1. Control panel (General)
-2. Control panel (Plugins)
+1. Control panel
 
 == Changelog ==
-= 1.0.3 =
-* Fixed: Core bugs
-
-= 1.0.2 =
-* Added new feature Disable/Enable plugin updates individually.
-* Added new feature Disable/Enable plugin auto updates individually.
-* Added new feature Updates nags only for Admin. This plugin allows you to hide the update WordPress reminder from all users that are not assumed Administrators (cannot upgrade plugins).
-* Update core
-
 = 1.0.1 =
 * Fixed bug whith update core
 * Update core
 * Add french translation
-
 = 1.0.0 =
 * Plugin release

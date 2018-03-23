@@ -6,17 +6,57 @@
 	 * @version 1.0
 	 */
 
-	require_once(WBCR_UPM_PLUGIN_DIR . '/admin/pages/updates.php');
-	require_once(WBCR_UPM_PLUGIN_DIR . '/admin/pages/plugins.php');
-	require_once(WBCR_UPM_PLUGIN_DIR . '/admin/pages/advanced.php');
+	/**
+	 * Ошибки совместимости с похожими плагинами
+	 */
+	function wbcr_upm_admin_conflict_notices_error()
+	{
+		$notices = array();
 
-	if( !defined('LOADING_UPDATES_MANAGER_AS_ADDON') ) {
-		require_once(WBCR_UPM_PLUGIN_DIR . '/admin/pages/more-features.php');
+		$default_notice = WUP_Plugin::app()
+				->getPluginTitle() . ': ' . __('We found that you have the plugin %s installed. The functions of this plugin already exist in %s. Please deactivate plugin %s to avoid conflicts between plugins\' functions.', 'webcraftic-updates-manager');
+		$default_notice .= ' ' . __('If you do not want to deactivate the plugin %s for some reason, we strongly recommend do not use the same plugins\' functions at the same time!', 'webcraftic-updates-manager');
+
+		if( is_plugin_active('companion-auto-update/companion-auto-update.php') ) {
+			$notices[] = sprintf($default_notice, 'Companion Auto Update', WUP_Plugin::app()
+				->getPluginTitle(), 'Companion Auto Update', 'Companion Auto Update');
+		}
+
+		if( is_plugin_active('disable-updates/disable-updates.php') ) {
+			$notices[] = sprintf($default_notice, 'Disable Updates', WUP_Plugin::app()
+				->getPluginTitle(), 'Disable Updates', 'Disable Updates');
+		}
+
+		if( is_plugin_active('disable-wordpress-updates/disable-updates.php') ) {
+			$notices[] = sprintf($default_notice, 'Disable All WordPress Updates', WUP_Plugin::app()
+				->getPluginTitle(), 'Disable All WordPress Updates', 'Disable All WordPress Updates');
+		}
+
+		if( is_plugin_active('stops-core-theme-and-plugin-updates/main.php') ) {
+			$notices[] = sprintf($default_notice, 'Easy Updates Manager', WUP_Plugin::app()
+				->getPluginTitle(), 'Easy Updates Manager', 'Easy Updates Manager');
+		}
+
+		if( empty($notices) ) {
+			return;
+		}
+
+		?>
+		<div id="wbcr-update-manager-conflict-error" class="notice notice-error is-dismissible">
+			<?php foreach((array)$notices as $notice): ?>
+				<p>
+					<?= $notice ?>
+				</p>
+			<?php endforeach; ?>
+		</div>
+	<?php
 	}
+
+	add_action('admin_notices', 'wbcr_upm_admin_conflict_notices_error');
 
 	function wbcr_upm_rating_widget_url($page_url, $plugin_name)
 	{
-		if( $plugin_name == 'wbcr_updates_manager' ) {
+		if( $plugin_name == WUP_Plugin::app()->getPluginName() ) {
 			return 'https://goo.gl/Be2hQU';
 		}
 
@@ -85,7 +125,7 @@
 
 	function wbcr_ump_set_plugin_meta($links, $file)
 	{
-		if( $file == WBCR_UPM_PLUGIN_BASE ) {
+		if( $file == WUP_PLUGIN_BASE ) {
 			$links[] = '<a href="https://goo.gl/TcMcS4" style="color: #FF5722;font-weight: bold;" target="_blank">' . __('Get ultimate plugin free', 'webcraftic-updates-manager') . '</a>';
 		}
 

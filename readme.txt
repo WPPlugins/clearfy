@@ -27,19 +27,20 @@ You’ll get **50+** useful functions for your WordPress website optimization, m
 #### WordPress optimization plugin Clearfy — the beginning ####
 We create plugins, themes and customer’s projects more than 8 years. Every time, we faced the same problem — each project is unique and do not need all WordPress functions which continued to consume hosting resources, make SEO problems and interfered with daily work. To fix this we used our prepared code snippets and wasted many time for theirs testing and revisions. Therefore, we decided to create universal plugin to speed up our work. Using all of our skills, we collected them into one WordPress plugin called **Clearfy**. Initially we used optimization plugin for customer’s projects and ours but later we understood that problem is global so we shared plugin for you absolutely free.
 
-Maybe you know the situations when you need to remove extra code, widget or delete duplicate pages on your website. Sometimes you inserted code snippets, which you have found in web by yourself or spent big money with freelancers. Now you have excellent opportunity to optimize WordPress with Clarify plugin and not waste your time at specialists or use doubtful solutions.
-
 https://www.youtube.com/watch?v=TtrX7YKdalY
+
+Maybe you know the situations when you need to remove extra code, widget or delete duplicate pages on your website. Sometimes you inserted code snippets, which you have found in web by yourself or spent big money with freelancers. Now you have excellent opportunity to optimize WordPress with Clarify plugin and not waste your time at specialists or use doubtful solutions.
 
 #### How Clearfy will improve WordPress SEO ####
 Based on users’ feedback, who optimized WordPress with Clearfy plugin, there is good performance growth at the Pingdom, GTmetrix, Google PageSpeed Insights and YSlow services.
 
 In addition, we observed important features:
+
 * the page indexing of websites, blogs and online stores has improved;
 * the pages became better ranking by search engines after duplicates deletion;
 * websites became cleaner for search engines that was improved SEO and traffic.
 
-Do you want the same or better? Download Clearfy for free and see for yourself! Configuring the plugin takes only 5-10 minutes. Just think how long it would be take you to find and configure all optimization scripts, plugins, if you had not the all in one solution Clearfy.
+Do you want the same or better? **Download Clearfy for free** and see for yourself! Configuring the plugin takes only 5-10 minutes. Just think how long it would be take you to find and configure all optimization scripts, plugins, if you had not the all in one solution Clearfy.
 
 ### More than 50 Clearfy plugin features for WordPress optimization ###
 #### Code cleanup ####
@@ -144,6 +145,7 @@ You can forget about opening `functions.php`, insertion kilometers of code and, 
 Of course, there are many similar solutions, but to replace Clearfy, you will need to install about 30 plugins, each of which performs only a small role in WordPress optimization.
 
 Thus, the Clearfy plugin, amazing with its functions, will be your indispensable assistant to improve:
+
 * security;
 * promotion and SEO;
 * speed of the website, blog and online store.
@@ -157,6 +159,7 @@ We used some useful functions from plugins **WP Asset CleanUp (Gonzales)**, **bi
 
 #### Recommended separate add-ons ####
 If you think that you do not need all Clearfy features, you can pick up a mini plugin in the list below. Each of these plugins solves only one specific task. All of them are already part of the Clearfy plugin:
+
 * [WordPress Assets manager, dequeue scripts, dequeue styles](https://wordpress.org/plugins/gonzales/ "WP Asset CleanUp Manager (Gonzales)")
 * [Disable Comments for Any Post Types (Disable XML-RPC, Disable Self Pingbacks, Remove Comments)](https://wordpress.org/plugins/comments-plus/ "Disable Comments for Any Post Types (Disable XML-RPC, Disable Self Pingbacks, Remove Comments)")
 * [Disable updates, Updates manager, Disable automatic updates](https://wordpress.org/plugins/webcraftic-updates-manager/ "Disable updates, Updates manager, Disable automatic updates")
@@ -167,6 +170,7 @@ If you think that you do not need all Clearfy features, you can pick up a mini p
 * Russian
 * French — big thanks to @kingteamdunet, @fchaussin users
 * Italian (70%)
+* Chinese — big thanks to @idoog and @robertsky_
 
 We are very need for your help with [translating the Clearfy plugin](https://translate.wordpress.org/projects/wp-plugins/clearfy) into your native language. We want to make it international and understandable for everyone. Please contact us via email inside the plugin, or create a topic on our [support forum](https://wordpress.org/support/plugin/clearfy) if you can help with the translations. In exchange for your help, we will give you better support and our premium plugins absolutely free!
 
@@ -230,6 +234,34 @@ Of course! To do this, email us your wishes with address, which you will find in
 6. Features
 
 == Changelog ==
+
+= 1.2.0 =
+* Fixed: Google fonts dns-prefetch erroneous deletion
+* Fixed: Importing and saving settings issues
+* Fixed: The "Recent Comments" widget does not deleted
+* Fixed: Redirection for rss feeds did not work
+* Fixed: urlspan.js was loaded when it was not necessary
+* Fixed: "Disable All WordPress Updates" deleted notifications in the adminbar
+* Fixed: Clearfy and DeliPress сonflict on php 7.1
+* Fixed: The gravatars didn't turned off when disable comments
+* Fixed: Slowing down the plugins page when updates were disabled
+* Fixed: Issues with setting alt attributes for images
+* Fixed: The plugin interface did not work and the styles were not loaded due to security settings
+* ADDED: Plugin options caching to reduce database queries for 90%. Clearfy became lighter and faster.
+* ADDED: Compress and cache the plugin core files, to reduce the load on the admin panel
+* ADDED: Google Analytics cache
+* ADDED: Google Fonts asynchronous
+* ADDED: Font Awesome asynchronous
+* ADDED: Google Fonts disabling
+* ADDED: Google Maps disabling
+* ADDED: Dashicons disabling
+* ADDED: XFN (XHTML Friends Network) Profile Link disabling
+* ADDED: Gravatars disabling
+* ADDED: html minification settings was enhanced
+* ADDED: Transliteration of Cyrillic alphabet for URLs and filenames
+* ADDED: Login page protection (you can rename the login page)
+* ADDED: Warnings about plugin conflicts. You can see the warnings if you have plugins' options which can intersect with Clearfy and cause conflicts.
+
 = 1.1.92 =
 * Fixed bug: admin area loads slower – when theme and plugin updates: disabled
 * Fixed bug: hide errors when logging into the site – breaks login
@@ -340,3 +372,7 @@ Of course! To do this, email us your wishes with address, which you will find in
 = 1.0.2 =
 * Updated readme.txt file
 * Translated the plugin into Russian
+
+== Upgrade Notice ==
+
+* One, Two, Three

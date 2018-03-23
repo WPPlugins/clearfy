@@ -6,8 +6,13 @@
 	 * @copyright (c) 2017 Webraftic Ltd
 	 * @version 1.0
 	 */
-	class WbcrUpm_ConfigUpdates extends WbcrFactoryClearfy_Configurate {
 
+	// Exit if accessed directly
+	if( !defined('ABSPATH') ) {
+		exit;
+	}
+
+	class WbcrUpm_ConfigUpdates extends Wbcr_FactoryClearfy200_Configurate {
 
 		public function registerActionsAndFilters()
 		{
@@ -35,7 +40,6 @@
 			/**
 			 * Theme updates
 			 */
-
 			switch( $this->getOption('theme_updates') ) {
 				case 'disable_theme_updates':
 					add_filter('site_transient_update_themes', array($this, 'lastCheckedNow'), 50);
@@ -92,6 +96,45 @@
 			if( $this->getOption('updates_nags_only_for_admin') && !current_user_can('update_core') ) {
 				remove_action('admin_notices', 'update_nag', 3);
 			}
+
+			add_action('schedule_event', array($this, 'filterCronEvents'));
+		}
+
+		/**
+		 * Filter cron events
+		 * @param $event
+		 * @return bool
+		 */
+		public function filterCronEvents($event)
+		{
+			$core_updates = $this->getOption('wp_update_core') == 'disable_core_updates';
+			$plugins_updates = $this->getOption('plugin_updates') == 'disable_plugin_updates';
+			$themes_updates = $this->getOption('theme_updates') == 'disable_theme_updates';
+
+			switch( $event->hook ) {
+				case 'wp_version_check':
+					$event = $core_updates
+						? false
+						: $event;
+					break;
+				case 'wp_update_plugins':
+					$event = $plugins_updates
+						? false
+						: $event;
+					break;
+				case 'wp_update_themes':
+					$event = $themes_updates
+						? false
+						: $event;
+					break;
+				case 'wp_maybe_auto_update':
+					$event = $core_updates
+						? false
+						: $event;
+					break;
+			}
+
+			return $event;
 		}
 
 		/**
@@ -103,7 +146,7 @@
 		 */
 		public function pluginsAutoUpdate($update, $item)
 		{
-			$filters = get_option($this->plugin->pluginName . '_plugins_update_filters');
+			$filters = $this->getOption('plugins_update_filters');
 
 			$slug_parts = explode('/', $item->plugin);
 			$actual_slug = array_shift($slug_parts);
@@ -163,7 +206,7 @@
 
 			if( isset($r['body']['plugins']) ) {
 				$r_plugins = json_decode($r['body']['plugins'], true);
-				$filters = get_option($this->plugin->pluginName . '_plugins_update_filters');
+				$filters = $this->getOption('plugins_update_filters');
 
 				if( isset($r_plugins['plugins']) && !empty($r_plugins['plugins']) ) {
 					foreach($r_plugins['plugins'] as $slug => $plugin) {
@@ -207,34 +250,66 @@
 			add_filter('send_core_update_notification_email', '__return_false');
 			add_filter('automatic_updates_send_debug_email', '__return_false');
 			add_filter('automatic_updates_is_vcs_checkout', '__return_true');
+			remove_action('admin_notices', 'update_nag', 3);
+			remove_action('admin_notices', 'maintenance_nag');
 		}
 
 		/**
 		 * Initialize and load the plugin stuff
-		 *
-		 * @since        1.3
-		 * @author        scripts@schloebe.de
+		 * @author scripts@schloebe.de
 		 */
 		function adminInitForPlugins()
 		{
+			/*
+			 * 2.8 to 3.0
+			 */
+			remove_action('load-plugins.php', 'wp_update_plugins');
+			remove_action('load-update.php', 'wp_update_plugins');
+			remove_action('admin_init', '_maybe_update_plugins');
+			remove_action('wp_update_plugins', 'wp_update_plugins');
+			wp_clear_scheduled_hook('wp_update_plugins');
+
+			/*
+			 * 3.0
+			 */
 			remove_action('load-update-core.php', 'wp_update_plugins');
 			wp_clear_scheduled_hook('wp_update_plugins');
 		}
 
 		function adminInitForThemes()
 		{
+			/*
+			 * 2.8 to 3.0
+			 */
+			remove_action('load-themes.php', 'wp_update_themes');
+			remove_action('load-update.php', 'wp_update_themes');
+			remove_action('admin_init', '_maybe_update_themes');
+			remove_action('wp_update_themes', 'wp_update_themes');
+			wp_clear_scheduled_hook('wp_update_themes');
+
+			/*
+			 * 3.0
+			 */
 			remove_action('load-update-core.php', 'wp_update_themes');
 			wp_clear_scheduled_hook('wp_update_themes');
 		}
 
 		/**
 		 * Initialize and load the plugin stuff
-		 *
-		 * @since        1.3
-		 * @author        scripts@schloebe.de
+		 * @author scripts@schloebe.de
 		 */
 		function adminInitForCore()
 		{
+			/*
+			 * 2.8 to 3.0
+			 */
+			remove_action('wp_version_check', 'wp_version_check');
+			remove_action('admin_init', '_maybe_update_core');
+			wp_clear_scheduled_hook('wp_version_check');
+
+			/*
+			 * 3.7+
+			 */
 			remove_action('wp_maybe_auto_update', 'wp_maybe_auto_update');
 			remove_action('admin_init', 'wp_maybe_auto_update');
 			remove_action('admin_init', 'wp_auto_update_core');

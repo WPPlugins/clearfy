@@ -4,90 +4,41 @@
 	 * Plugin URI: https://wordpress.org/plugins/clearfy/
 	 * Description: Disables unused Wordpress features, improves performance and increases SEO rankings, using Clearfy, which makes WordPress very easy.
 	 * Author: Webcraftic <wordpress.webraftic@gmail.com>
-	 * Version: 1.1.92
+	 * Version: 1.2.0
 	 * Text Domain: clearfy
 	 * Domain Path: /languages/
 	 */
+
+	// Exit if accessed directly
+	if( !defined('ABSPATH') ) {
+		exit;
+	}
 
 	if( defined('WBCR_CLEARFY_PLUGIN_ACTIVE') ) {
 		return;
 	}
 	define('WBCR_CLEARFY_PLUGIN_ACTIVE', true);
 
-	define('WBCR_CLR_PLUGIN_DIR', dirname(__FILE__));
-	define('WBCR_CLR_PLUGIN_BASE', plugin_basename(__FILE__));
-	define('WBCR_CLR_PLUGIN_URL', plugins_url(null, __FILE__));
+	define('WCL_PLUGIN_DIR', dirname(__FILE__));
+	define('WCL_PLUGIN_BASE', plugin_basename(__FILE__));
+	define('WCL_PLUGIN_URL', plugins_url(null, __FILE__));
 
 	
 
+	require_once(WCL_PLUGIN_DIR . '/includes/helpers.php');
+
 	// creating a plugin via the factory
-	require_once(WBCR_CLR_PLUGIN_DIR . '/libs/factory/core/boot.php');
+	require_once(WCL_PLUGIN_DIR . '/libs/factory/core/boot.php');
+	require_once(WCL_PLUGIN_DIR . '/includes/class.plugin.php');
 
-	add_action('plugins_loaded', 'wbcr_clearfy_plugin_init');
+	new WCL_Plugin(__FILE__, array(
+		'prefix' => 'wbcr_clearfy_',
+		'plugin_name' => 'wbcr_clearfy',
+		'plugin_title' => __('Clearfy', 'clearfy'),
+		'plugin_version' => '1.2.0',
+		'required_php_version' => '5.2',
+		'required_wp_version' => '4.2',
+		'plugin_build' => 'free',
+		'updates' => WCL_PLUGIN_DIR . '/updates/'
 
-	function wbcr_clearfy_plugin_init()
-	{
-		global $wbcr_clearfy_plugin;
-
-		// Localization plugin
-		load_plugin_textdomain('clearfy', false, dirname(WBCR_CLR_PLUGIN_BASE) . '/languages/');
-
-		$wbcr_clearfy_plugin = new Factory326_Plugin(__FILE__, array(
-			'name' => 'wbcr_clearfy',
-			'title' => __('Clearfy', 'clearfy'),
-			'version' => '1.1.92',
-			'host' => 'wordpress.org',
-			'url' => 'https://wordpress.org/plugins/clearfy/',
-			'assembly' => 'free',
-			'updates' => WBCR_CLR_PLUGIN_DIR . '/updates/',
-			'deactive_preinstall_components' => get_option('wbcr_clearfy_deactive_preinstall_components', array())
-		));
-
-		// requires factory modules
-		$wbcr_clearfy_plugin->load(array(
-			array('libs/factory/bootstrap', 'factory_bootstrap_330', 'admin'),
-			array('libs/factory/forms', 'factory_forms_329', 'admin'),
-			array('libs/factory/pages', 'factory_pages_324', 'admin'),
-			array('libs/factory/clearfy', 'factory_clearfy_102', 'all')
-		));
-
-		require(WBCR_CLR_PLUGIN_DIR . '/includes/functions.php');
-
-		// loading other files
-		if( is_admin() ) {
-			require(WBCR_CLR_PLUGIN_DIR . '/admin/boot.php');
-		}
-
-		require(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.configurate-code-clean.php');
-		require(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.configurate-privacy.php');
-		require(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.configurate-security.php');
-		require(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.configurate-seo.php');
-		require(WBCR_CLR_PLUGIN_DIR . '/includes/classes/class.configurate-advanced.php');
-
-		new WbcrClearfy_ConfigCodeClean($wbcr_clearfy_plugin);
-		new WbcrClearfy_ConfigPrivacy($wbcr_clearfy_plugin);
-		new WbcrClearfy_ConfigSecurity($wbcr_clearfy_plugin);
-		new WbcrClearfy_ConfigSeo($wbcr_clearfy_plugin);
-		new WbcrClearfy_ConfigAdvanced($wbcr_clearfy_plugin);
-
-		$addons = array();
-		$preinsatall_components = (array)$wbcr_clearfy_plugin->options['deactive_preinstall_components'];
-
-		if( empty($preinsatall_components) || !in_array('update_manager', $preinsatall_components) ) {
-			$addons['updates_manager'] = WBCR_CLR_PLUGIN_DIR . '/components/updates-manager/webcraftic-updates-manager.php';
-		}
-		if( empty($preinsatall_components) || !in_array('comments_tools', $preinsatall_components) ) {
-			$addons['comments_plus'] = WBCR_CLR_PLUGIN_DIR . '/components/comments-plus/comments-plus.php';
-		}
-		if( empty($preinsatall_components) || !in_array('asset_manager', $preinsatall_components) ) {
-			$addons['gonzales'] = WBCR_CLR_PLUGIN_DIR . '/components/assets-manager/gonzales.php';
-		}
-		if( empty($preinsatall_components) || !in_array('disable_notices', $preinsatall_components) ) {
-			$addons['disable_admin_notices'] = WBCR_CLR_PLUGIN_DIR . '/components/disable-admin-notices/disable-admin-notices.php';
-		}
-
-		/**
-		 * Include plugin components
-		 */
-		$wbcr_clearfy_plugin->loadAddons($addons);
-	}
+	));
