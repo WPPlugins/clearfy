@@ -22,11 +22,15 @@
 
 		public $page_parent_page = 'updates';
 
-		public $page_menu_dashicon = 'dashicons-cloud';
+		public $page_menu_dashicon = 'dashicons-admin-tools';
 
 		public function __construct(Factory326_Plugin $plugin)
 		{
 			$this->menuTitle = __('Advanced', 'webcraftic-updates-manager');
+
+			if( !defined('LOADING_UPDATES_MANAGER_AS_ADDON') ) {
+				$this->page_parent_page = null;
+			}
 
 			parent::__construct($plugin);
 		}

@@ -205,9 +205,11 @@
 
 			$userId = get_current_user_id();
 			$colorName = get_user_meta($userId, 'admin_color', true);
-
+			
 			if( $colorName !== 'fresh' ) {
-				wp_enqueue_style('factory-bootstrap-330-colors', FACTORY_BOOTSTRAP_330_URL . '/assets/flat/css/bootstrap.' . $colorName . '.css');
+				if( file_exists(FACTORY_BOOTSTRAP_330_DIR . '/assets/flat/css/bootstrap.' . $colorName . '.css') ) {
+					wp_enqueue_style('factory-bootstrap-330-colors', FACTORY_BOOTSTRAP_330_URL . '/assets/flat/css/bootstrap.' . $colorName . '.css');
+				}
 			}
 
 			if( $colorName == 'light' ) {

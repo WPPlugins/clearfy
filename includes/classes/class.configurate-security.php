@@ -25,8 +25,12 @@
 		 * @return string
 		 */
 
-		public function changeLoginErrors()
+		public function changeLoginErrors($errors)
 		{
+			if( !in_array($GLOBALS['pagenow'], array('wp-login.php')) ) {
+				return $errors;
+			}
+
 			return __('<strong>ERROR</strong>: Wrong login or password', 'clearfy');
 		}
 

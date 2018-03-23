@@ -4,7 +4,7 @@
 	 * Plugin URI: https://wordpress.org/plugins/webcraftic-updates-manager/
 	 * Description: Manage all your WordPress updates, automatic updates, logs, and loads more.
 	 * Author: Webcraftic <wordpress.webraftic@gmail.com>
-	 * Version: 1.0.1
+	 * Version: 1.0.3
 	 * Text Domain: webcraftic-updates-manager
 	 * Domain Path: /languages/
 	 */
@@ -52,7 +52,7 @@
 				$wbcr_update_services_plugin = new Factory326_Plugin(__FILE__, array(
 					'name' => 'wbcr_updates_manager',
 					'title' => __('Webcraftic Updates Manager', 'webcraftic-updates-manager'),
-					'version' => '1.0.1',
+					'version' => '1.0.3',
 					'host' => 'wordpress.org',
 					'url' => 'https://wordpress.org/plugins/webcraftic-updates-manager/',
 					'assembly' => 'free',

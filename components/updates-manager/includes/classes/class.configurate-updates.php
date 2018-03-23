@@ -18,7 +18,7 @@
 
 			switch( $this->getOption('plugin_updates') ) {
 				case 'disable_plugin_updates':
-					add_filter('site_transient_update_plugins', '__return_false', 50);
+					add_filter('site_transient_update_plugins', array($this, 'lastCheckedNow'), 50);
 					add_action('admin_init', array($this, 'adminInitForPlugins'));
 					add_filter('auto_update_plugin', '__return_false');
 					break;
@@ -38,7 +38,7 @@
 
 			switch( $this->getOption('theme_updates') ) {
 				case 'disable_theme_updates':
-					add_filter('site_transient_update_themes', '__return_false', 50);
+					add_filter('site_transient_update_themes', array($this, 'lastCheckedNow'), 50);
 					add_action('admin_init', array($this, 'adminInitForThemes'));
 					add_filter('auto_update_theme', '__return_false');
 					break;

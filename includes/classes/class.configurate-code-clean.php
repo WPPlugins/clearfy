@@ -336,6 +336,6 @@
 
 		public function removeHtmlCommentsMain($data)
 		{
-			return preg_replace('#<!--(?!<!)[^\[>].*?-->#s', '', $data);
+			return preg_replace('#<!--(?!<!|\s?ngg_resource)[^\[>].*?-->#s', '', $data);
 		}
 	}

@@ -28,8 +28,40 @@
 		$place_holders = array();
 		$query = "INSERT INTO {$wpdb->prefix}options (option_name, option_value) VALUES ";
 
-		foreach($settings as $key => $value) {
-			array_push($values, sanitize_text_field($key), wp_kses_post($value));
+		foreach($settings as $option_name => $option_value) {
+			$option_name = sanitize_text_field($option_name);
+			$option_value = wp_kses_post($option_value);
+
+			if( $wbcr_clearfy_plugin->pluginName . '_robots_txt_text' == $option_name ) {
+				$site_url = get_home_url();
+				$dir_host_without_scheme = preg_replace("(^https?://)", "", $site_url);
+				$dir_host = $dir_host_without_scheme;
+
+				if( is_ssl() ) {
+					$dir_host = 'https://' . $dir_host_without_scheme;
+				}
+
+				$replace_host_value = preg_replace('/(Host:\s?)(.*)/', '$1' . $dir_host, $option_value);
+
+				if( !empty($replace_host_value) ) {
+					$option_value = $replace_host_value;
+				}
+
+				if( preg_match('/Sitemap:\s?(.*)/', $option_value, $matches) ) {
+					$site_map_url = trim($matches[1]);
+
+					if( filter_var($site_map_url, FILTER_VALIDATE_URL) ) {
+						$url_parts = parse_url($site_map_url);
+						$replace_sitemap_value = preg_replace('/(Sitemap:\s?)(.*)/', '$1' . $url_parts['scheme'] . '://' . $dir_host_without_scheme . $url_parts['path'] . PHP_EOL, $option_value);
+
+						if( !empty($replace_sitemap_value) ) {
+							$option_value = $replace_sitemap_value;
+						}
+					}
+				}
+			}
+
+			array_push($values, $option_name, $option_value);
 			$place_holders[] = "('%s', '%s')";/* In my case, i know they will always be integers */
 		}
 
