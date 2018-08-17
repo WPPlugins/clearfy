@@ -1,4 +1,4 @@
-=== Clearfy – WordPress optimization plugin and disable ultimate tweaker ===
+﻿=== Clearfy – WordPress optimization plugin and disable ultimate tweaker ===
 Contributors: webcraftic
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=VDX7JNTQPNPFW
 Tags: wp disable, disable comments, disable updates, disable emoji, disable embeds, remove querystrings, disable rest api, bicycles by falbar, remove rss feeds, remove meta generator, yoast seo remove comments, yoast seo, yoast seo breadcrumbs, disable embeds,remove embeds, remove rsd link, dns-prefetch, remove dns-prefetch, meta generator, rsd link, wlw manifest link, remove wlw manifest link, canonical link, remove canonical link, shortlink link, remove shortlink link, emoji, attachment pages, remove attachment pages, rss feeds, disable rss feeds, rest api, disable rest api, remove rest api, clearfy, archives date, post pagination, archives author, hide login errors, recent comments, tag, rpc, xml, xml rpc, xmlrpc, admin bar, remove querystrings, reduce HTTP requests, disable heartbeat, disable revision, heartbeat, revision, clean, optimize, remove rest-api, remove rest-api, remove jquery migrate, html minify, robots.txt editor, plugin updates, disable plugin updates, disable core updates, core updates, enable automatic updates, disable widgets, disable default widgets, remove html comments
@@ -164,6 +164,7 @@ If you think that you do not need all Clearfy features, you can pick up a mini p
 * [Disable Comments for Any Post Types (Disable XML-RPC, Disable Self Pingbacks, Remove Comments)](https://wordpress.org/plugins/comments-plus/ "Disable Comments for Any Post Types (Disable XML-RPC, Disable Self Pingbacks, Remove Comments)")
 * [Disable updates, Updates manager, Disable automatic updates](https://wordpress.org/plugins/webcraftic-updates-manager/ "Disable updates, Updates manager, Disable automatic updates")
 * [Disable admin notices individually](https://wordpress.org/plugins/disable-admin-notices/ "Disable admin notices individually")
+* [Cyrlitera – transliteration of links and file names](https://wordpress.org/plugins/cyrlitera/)
 
 #### Translations ####
 * English (default), always included
@@ -227,13 +228,30 @@ Of course! To do this, email us your wishes with address, which you will find in
 == Screenshots ==
 
 1. Control panel quick start
-2. WP Asset CleanUp Manager (Gonzales)
+2. WordPress Assets manager, dequeue scripts, dequeue styles
 3. Control panel - confirmation of your list of functions
 4. Control panel seo tab
 5. Control panel comments tab
 6. Features
 
 == Changelog ==
+= 1.2.1 =
+* Fixed: Bug with Buddypress (forum issue BUG. Blank Edit buddypress page)
+* Fixed: In version 1.2.0, changes were lost 1.9.1 and 1.9.2
+* Fixed: Did not work function to remove XFN profiler
+* Fixed: Changed the redirect type from 302 to 301 when you try go to through of page navigation.
+* Fixed: Problems with translations
+* Fixed: Remove comments function kill the tags <!--noindex--><!--/noindex-->
+* Fixed: [Cyrlitera component] bug with transliteration of file names
+* Added: [Cyrlitera component] - transliteration of cyrillic symbols into Latin alphabet, normalization of file names.
+* Added: [Cyrlitera component] Forced transliteration for file names
+* Added: [Cyrlitera component] Function of converting files to lowercase
+* Added: [Cyrlitera component] Forced transliteration function
+* Added: [Cyrlitera component] The function of redirecting old records to new ones
+* Added: [Cyrlitera component] Ability to change the base of symbols of transliteration
+* Added: [Cyrlitera component] Button for converting old posts, categories, tags
+* Added: [Cyrlitera component] Button to restore old links
+* Added: Compatibility with PHP 7.2
 
 = 1.2.0 =
 * Fixed: Google fonts dns-prefetch erroneous deletion
@@ -372,7 +390,3 @@ Of course! To do this, email us your wishes with address, which you will find in
 = 1.0.2 =
 * Updated readme.txt file
 * Translated the plugin into Russian
-
-== Upgrade Notice ==
-
-* One, Two, Three

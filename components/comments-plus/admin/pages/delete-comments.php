@@ -12,13 +12,13 @@
 	}
 
 
-	class WbcrCmp_DeleteCommentsPage extends Wbcr_FactoryPages400_ImpressiveThemplate {
+	class WbcrCmp_DeleteCommentsPage extends Wbcr_FactoryPages401_ImpressiveThemplate {
 
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages400_AdminPage
+		 * @see FactoryPages401_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -41,7 +41,7 @@
 		/**
 		 * We register notifications for some actions
 		 *
-		 * @see libs\factory\pages\themplates\FactoryPages400_ImpressiveThemplate
+		 * @see libs\factory\pages\themplates\FactoryPages401_ImpressiveThemplate
 		 * @param $notices
 		 * @param Wbcr_Factory400_Plugin $plugin
 		 * @return array
@@ -72,7 +72,7 @@
 		/**
 		 * Prints the content of the page
 		 *
-		 * @see libs\factory\pages\themplates\FactoryPages400_ImpressiveThemplate
+		 * @see libs\factory\pages\themplates\FactoryPages401_ImpressiveThemplate
 		 */
 		public function showPageContent()
 		{
@@ -83,7 +83,7 @@
 						SUM(comment_approved='spam') as spamcount,
 						SUM(comment_approved='0') as unpcount,
 						SUM(comment_approved='trash') as trashcount
-						FROM wp_comments");
+						FROM {$wpdb->prefix}comments");
 
 			$stat_data_by_post_type = $wpdb->get_results("SELECT
 						SUM(comment_count) as type_comments_count, post_type

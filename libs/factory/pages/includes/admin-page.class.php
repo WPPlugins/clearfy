@@ -14,9 +14,9 @@
 		exit;
 	}
 	
-	if( !class_exists('Wbcr_FactoryPages400_AdminPage') ) {
+	if( !class_exists('Wbcr_FactoryPages401_AdminPage') ) {
 		
-		class Wbcr_FactoryPages400_AdminPage extends Wbcr_FactoryPages400_Page {
+		class Wbcr_FactoryPages401_AdminPage extends Wbcr_FactoryPages401_Page {
 			
 			/**
 			 * Visible page title.
@@ -316,10 +316,10 @@
 			 * @param string $action
 			 * @param array $query_args
 			 */
-			protected function redirectToAction($action, $query_args = array())
+			public function redirectToAction($action, $query_args = array())
 			{
 				
-				wp_redirect($this->getActionUrl($action, $query_args));
+				wp_safe_redirect($this->getActionUrl($action, $query_args));
 				exit;
 			}
 			

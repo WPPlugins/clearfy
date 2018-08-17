@@ -84,7 +84,7 @@
 
 			protected function setTextDomain()
 			{
-				// Localization plugin
+
 				load_plugin_textdomain('cyrlitera', false, dirname(WCTR_PLUGIN_BASE) . '/languages/');
 			}
 			
@@ -94,9 +94,17 @@
 					self::app()->load(array(
 						array('libs/factory/bootstrap', 'factory_bootstrap_400', 'admin'),
 						array('libs/factory/forms', 'factory_forms_400', 'admin'),
-						array('libs/factory/pages', 'factory_pages_400', 'admin'),
+						array('libs/factory/pages', 'factory_pages_401', 'admin'),
 						array('libs/factory/clearfy', 'factory_clearfy_200', 'all')
 					));
+				}
+			}
+
+			protected function initActivation()
+			{
+				if( !$this->as_addon ) {
+					include_once(WCTR_PLUGIN_DIR . '/admin/activation.php');
+					self::app()->registerActivation('WCTR_Activation');
 				}
 			}
 
@@ -115,7 +123,7 @@
 				require_once(WCTR_PLUGIN_DIR . '/admin/boot.php');
 				require_once(WCTR_PLUGIN_DIR . '/admin/options.php');
 
-				//$this->initActivation();
+				$this->initActivation();
 				$this->registerPages();
 			}
 			

@@ -18,12 +18,10 @@
 	{
 		$options = array();
 
-		if( defined('LOADING_DISABLE_ADMIN_NOTICES_AS_ADDON') ) {
-			$options[] = array(
-				'type' => 'html',
-				'html' => '<div class="wbcr-factory-page-group-header">' . '<strong>' . __('Admin notifications, Update nags', 'disable-admin-notices') . '</strong>' . '<p>' . __('Do you know the situation, when some plugin offers you to update to premium, to collect technical data and shows many annoying notices? You are close these notices every now and again but they newly appears and interfere your work with WordPress. Even worse, some plugin’s authors delete “close” button from notices and they shows in your admin panel forever.', 'disable-admin-notices') . '</p>' . '</div>'
-			);
-		}
+		$options[] = array(
+			'type' => 'html',
+			'html' => '<div class="wbcr-factory-page-group-header">' . '<strong>' . __('Admin notifications, Update nags', 'disable-admin-notices') . '</strong>' . '<p>' . __('Do you know the situation, when some plugin offers you to update to premium, to collect technical data and shows many annoying notices? You are close these notices every now and again but they newly appears and interfere your work with WordPress. Even worse, some plugin’s authors delete “close” button from notices and they shows in your admin panel forever.', 'disable-admin-notices') . '</p>' . '</div>'
+		);
 
 		$options[] = array(
 			'type' => 'dropdown',
@@ -89,7 +87,7 @@
 
 	/**
 	 * @param $form
-	 * @param $page FactoryPages400_ImpressiveThemplate
+	 * @param $page Wbcr_FactoryPages401_ImpressiveThemplate
 	 * @return mixed
 	 */
 	function wbcr_dan_additionally_form_options($form, $page)
@@ -110,7 +108,7 @@
 	add_filter('wbcr_clr_additionally_form_options', 'wbcr_dan_additionally_form_options', 10, 2);
 
 	/**
-	 * @param $html_builder FactoryForms400_Html
+	 * @param $html_builder Wbcr_FactoryForms400_Html
 	 */
 	function wbcr_dan_reset_notices_button($html_builder)
 	{

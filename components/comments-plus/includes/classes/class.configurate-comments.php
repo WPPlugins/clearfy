@@ -225,7 +225,7 @@
 				?>
 				<script>
 					jQuery(document).ready(function($) {
-						$(".wrap h2").first().after(<?php echo json_encode( '<div style="color: #900"><p>' . sprintf( __( 'Note: The <em>%s</em> plugin is currently active, and comments are completely disabled on: %s. Many of the settings below will not be applicable for those post types.', 'comments-plus' ), $this->plugin->pluginTitle, implode(', ', $names ) ) . '</p></div>' );?>);
+						$(".wrap h2").first().after(<?php echo json_encode( '<div style="color: #900"><p>' . sprintf( __( 'Note: The <em>%s</em> plugin is currently active, and comments are completely disabled on: %s. Many of the settings below will not be applicable for those post types.', 'comments-plus' ), $this->plugin->getPluginTitle(), implode(', ', $names ) ) . '</p></div>' );?>);
 					});
 				</script>
 			<?php
@@ -356,12 +356,6 @@
 			return $fields;
 		}
 
-		/**
-		 * Remove X-Pingback
-		 * https://github.com/nickyurov/
-
-		 */
-
 		public function removeXPingback($headers)
 		{
 			unset($headers['X-Pingback']);
@@ -409,6 +403,6 @@
 			}
 
 			wp_enqueue_style('wbcr-comments-plus-url-span', WCM_PLUGIN_URL . '/assets/css/url-span.css', array(), $this->plugin->getPluginVersion());
-			wp_enqueue_script('wbcr-comments-plus-url-span', WCM_PLUGIN_URL . '/assets/js/url-span.js', array(), $this->plugin->getPluginVersion(), true);
+			wp_enqueue_script('wbcr-comments-plus-url-span', WCM_PLUGIN_URL . '/assets/js/url-span.js', array('jquery'), $this->plugin->getPluginVersion(), true);
 		}
 	}

@@ -11,13 +11,13 @@
 		exit;
 	}
 	
-	class WbcrCmp_CommentsPage extends Wbcr_FactoryPages400_ImpressiveThemplate {
+	class WbcrCmp_CommentsPage extends Wbcr_FactoryPages401_ImpressiveThemplate {
 		
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages400_AdminPage
+		 * @see FactoryPages401_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string

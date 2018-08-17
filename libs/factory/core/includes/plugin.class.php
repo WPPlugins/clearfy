@@ -270,7 +270,7 @@
 				if( !class_exists($class_name) ) {
 					throw new Exception('A class with this name {' . $class_name . '} does not exist.');
 				}
-				Wbcr_FactoryPages400::register($this, $class_name);
+				Wbcr_FactoryPages401::register($this, $class_name);
 			}
 
 			/**

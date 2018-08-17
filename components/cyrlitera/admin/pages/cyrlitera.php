@@ -11,13 +11,13 @@
 		exit;
 	}
 
-	class WCTR_CyrliteraPage extends Wbcr_FactoryPages400_ImpressiveThemplate {
+	class WCTR_CyrliteraPage extends Wbcr_FactoryPages401_ImpressiveThemplate {
 
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages400_AdminPage
+		 * @see FactoryPages401_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -50,7 +50,7 @@
 				: __('General', 'cyrlitera');
 		}
 
-		protected function afterFormSave()
+		/*protected function afterFormSave()
 		{
 			$use_transliterations = $this->plugin->getOption('use_transliterations');
 			$transliterate_existing_slugs = $this->plugin->getOption('transliterate_existing_slugs');
@@ -60,7 +60,7 @@
 			}
 			WCTR_Helper::convertExistingSlugs();
 			$this->plugin->updateOption('transliterate_existing_slugs', 1);
-		}
+		}*/
 
 		/**
 		 * Permalinks options.

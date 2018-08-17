@@ -10,7 +10,7 @@
 		exit;
 	}
 
-	class WCL_Page extends Wbcr_FactoryPages400_ImpressiveThemplate {
+	class WCL_Page extends Wbcr_FactoryPages401_ImpressiveThemplate {
 
 		/**
 		 * @param WCL_Plugin $plugin
@@ -23,7 +23,7 @@
 		/**
 		 * Requests assets (js and css) for the page.
 		 *
-		 * @see Wbcr_FactoryPages400_AdminPage
+		 * @see Wbcr_FactoryPages401_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @return void
