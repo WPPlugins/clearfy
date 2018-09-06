@@ -4,7 +4,7 @@
 	 * Activator for the cyrlitera
 	 * @author Webcraftic <wordpress.webraftic@gmail.com>
 	 * @copyright (c) 09.03.2018, Webcraftic
-	 * @see Wbcr_Factory400_Activator
+	 * @see Wbcr_Factory406_Activator
 	 * @version 1.0
 	 */
 
@@ -13,7 +13,7 @@
 		exit;
 	}
 
-	class WCTR_Activation extends Wbcr_Factory400_Activator {
+	class WCTR_Activation extends Wbcr_Factory406_Activator {
 
 		/**
 		 * Runs activation actions.

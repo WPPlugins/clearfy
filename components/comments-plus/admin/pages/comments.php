@@ -11,13 +11,13 @@
 		exit;
 	}
 	
-	class WbcrCmp_CommentsPage extends Wbcr_FactoryPages401_ImpressiveThemplate {
+	class WbcrCmp_CommentsPage extends Wbcr_FactoryPages407_ImpressiveThemplate {
 		
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages401_AdminPage
+		 * @see FactoryPages407_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -26,9 +26,9 @@
 		public $page_menu_dashicon = 'dashicons-testimonial';
 		
 		/**
-		 * @param Wbcr_Factory400_Plugin $plugin
+		 * @param Wbcr_Factory406_Plugin $plugin
 		 */
-		public function __construct(Wbcr_Factory400_Plugin $plugin)
+		public function __construct(Wbcr_Factory406_Plugin $plugin)
 		{
 			$this->menu_title = __('Disable comments', 'comments-plus');
 			
@@ -47,7 +47,24 @@
 				? __('Comments', 'comments-plus')
 				: __('General', 'comments-plus');
 		}
-		
+
+		/**
+		 * Requests assets (js and css) for the page.
+		 *
+		 * @see Wbcr_FactoryPages407_AdminPage
+		 *
+		 * @since 1.0.0
+		 * @return void
+		 */
+		public function assets($scripts, $styles)
+		{
+			parent::assets($scripts, $styles);
+
+			// Add Clearfy styles for HMWP pages
+			if( defined('WBCR_CLEARFY_PLUGIN_ACTIVE') ) {
+				$this->styles->add(WCL_PLUGIN_URL . '/admin/assets/css/general.css');
+			}
+		}
 		
 		/**
 		 * Permalinks options.
@@ -130,7 +147,7 @@
 						'name' => 'remove_url_from_comment_form',
 						'title' => __('Remove field "site" in comment form', 'comments-plus'),
 						'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'grey'),
-						'hint' => __('Tired of spam in the comments? Do visitors leave "blank" comments for the sake of a link to their site?', 'comments-plus') . '<br><b>Clearfy: </b>' . __('Removes the "Site" field from the comment form.', 'comments-plus') . '<br>--<br><span class="hint-warnign-color"> *' . __('Works with the standard comment form, if the form is manually written in your theme-it probably will not work!', 'comments-plus') . '</span>',
+						'hint' => __('Tired of spam in the comments? Do visitors leave "blank" comments for the sake of a link to their site?', 'comments-plus') . '<br><b>Clearfy: </b>' . __('Removes the "Site" field from the comment form.', 'comments-plus') . '<br>--<br><span class="wbcr-factory-light-orange-color"> *' . __('Works with the standard comment form, if the form is manually written in your theme-it probably will not work!', 'comments-plus') . '</span>',
 						'default' => false
 					),
 					array(

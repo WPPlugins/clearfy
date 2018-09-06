@@ -14,9 +14,9 @@
 		exit;
 	}
 	
-	if( !class_exists('Wbcr_FactoryPages401_AdminPage') ) {
+	if( !class_exists('Wbcr_FactoryPages407_AdminPage') ) {
 		
-		class Wbcr_FactoryPages401_AdminPage extends Wbcr_FactoryPages401_Page {
+		class Wbcr_FactoryPages407_AdminPage extends Wbcr_FactoryPages407_Page {
 			
 			/**
 			 * Visible page title.
@@ -51,7 +51,7 @@
 			 * @link http://codex.wordpress.org/Function_Reference/add_menu_page
 			 * @var string
 			 */
-			public $menuPosition = null;
+			public $menu_position = null;
 			
 			/**
 			 * Menu type. Set it to add the page to the specified type menu.
@@ -109,7 +109,7 @@
 			 */
 			public $add_link_to_plugin_actions = false;
 			
-			public function __construct(Wbcr_Factory400_Plugin $plugin)
+			public function __construct(Wbcr_Factory406_Plugin $plugin)
 			{
 				parent::__construct($plugin);
 				$this->configure();
@@ -158,6 +158,14 @@
 				$this->scripts->connect();
 				$this->styles->connect();
 			}
+
+			/**
+			 * @return string
+			 */
+			public function getMenuScope()
+			{
+				return $this->plugin->getPluginName();
+			}
 			
 			/**
 			 * @param null $id
@@ -170,7 +178,7 @@
 					: $this->id;
 				
 				if( $this->plugin ) {
-					return $id . '-' . $this->plugin->getPluginName();
+					return $id . '-' . $this->getMenuScope();
 				}
 				
 				return $id;
@@ -183,13 +191,13 @@
 			{
 				$result_id = $this->getResultId();
 				
-				$this->hidden = apply_filters('wbcr_factory_400_page_is_hidden_' . $result_id, $this->hidden);
+				$this->hidden = apply_filters('wbcr_factory_406_page_is_hidden_' . $result_id, $this->hidden);
 
 				if( $this->hidden ) {
 					return;
 				}
 				
-				$this->internal = apply_filters('wbcr_factory_400_page_is_internal_' . $result_id, $this->internal);
+				$this->internal = apply_filters('wbcr_factory_406_page_is_internal_' . $result_id, $this->internal);
 
 				if( $this->internal ) {
 					$this->menu_target = null;
@@ -228,7 +236,7 @@
 					$this->assets($this->scripts, $this->styles);
 					
 					if( !$this->scripts->isEmpty('bootstrap') || !$this->styles->isEmpty('bootstrap') ) {
-						add_action('wbcr_factory_400_bootstrap_enqueue_scripts_' . $this->plugin->getPluginName(), array(
+						add_action('wbcr_factory_406_bootstrap_enqueue_scripts_' . $this->plugin->getPluginName(), array(
 							$this,
 							'actionAdminBootstrapScripts'
 						));
@@ -278,7 +286,7 @@
 					add_menu_page($this->page_title, $this->menu_title, $this->capabilitiy, $result_id, array(
 						$this,
 						'show'
-					), null, $this->menuPosition);
+					), null, $this->menu_position);
 					
 					if( !empty($this->menu_sub_title) ) {
 						

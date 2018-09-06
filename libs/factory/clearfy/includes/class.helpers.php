@@ -15,8 +15,8 @@
 		exit;
 	}
 
-	if( !class_exists('WbcrFactoryClearfy200_Helpers') ) {
-		class WbcrFactoryClearfy200_Helpers {
+	if( !class_exists('WbcrFactoryClearfy203_Helpers') ) {
+		class WbcrFactoryClearfy203_Helpers {
 
 			/**
 			 * Is permalink enabled?

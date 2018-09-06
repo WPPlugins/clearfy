@@ -14,14 +14,14 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_Factory400_StyleList') ) {
+	if( !class_exists('Wbcr_Factory406_StyleList') ) {
 
 		/**
 		 * Style List
 		 *
 		 * @since 1.0.0
 		 */
-		class Wbcr_Factory400_StyleList extends Wbcr_Factory400_AssetsList {
+		class Wbcr_Factory406_StyleList extends Wbcr_Factory406_AssetsList {
 
 			public function connect($source = 'wordpress')
 			{

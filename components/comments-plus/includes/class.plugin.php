@@ -19,7 +19,7 @@
 					
 				}
 			} else {
-				class WCM_PluginFactory extends Wbcr_Factory400_Plugin {
+				class WCM_PluginFactory extends Wbcr_Factory406_Plugin {
 					
 				}
 			}
@@ -28,7 +28,7 @@
 		class WCM_Plugin extends WCM_PluginFactory {
 			
 			/**
-			 * @var Wbcr_Factory400_Plugin
+			 * @var Wbcr_Factory406_Plugin
 			 */
 			private static $app;
 			
@@ -51,7 +51,7 @@
 						? $data['plugin_parent']
 						: null;
 					
-					if( !($plugin_parent instanceof Wbcr_Factory400_Plugin) ) {
+					if( !($plugin_parent instanceof Wbcr_Factory406_Plugin) ) {
 						throw new Exception('An invalid instance of the class was passed.');
 					}
 					
@@ -76,7 +76,7 @@
 			}
 			
 			/**
-			 * @return Wbcr_Factory400_Plugin
+			 * @return Wbcr_Factory406_Plugin
 			 */
 			public static function app()
 			{
@@ -93,10 +93,10 @@
 			{
 				if( !$this->as_addon ) {
 					self::app()->load(array(
-						array('libs/factory/bootstrap', 'factory_bootstrap_400', 'admin'),
-						array('libs/factory/forms', 'factory_forms_400', 'admin'),
-						array('libs/factory/pages', 'factory_pages_401', 'admin'),
-						array('libs/factory/clearfy', 'factory_clearfy_200', 'all')
+						array('libs/factory/bootstrap', 'factory_bootstrap_406', 'admin'),
+						array('libs/factory/forms', 'factory_forms_407', 'admin'),
+						array('libs/factory/pages', 'factory_pages_407', 'admin'),
+						array('libs/factory/clearfy', 'factory_clearfy_203', 'all')
 					));
 				}
 			}

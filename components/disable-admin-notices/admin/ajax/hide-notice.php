@@ -15,7 +15,7 @@
 	{
 		check_ajax_referer(WDN_Plugin::app()->getPluginName() . '_ajax_hide_notices_nonce', 'security');
 
-		if( !current_user_can('update_plugins') ) {
+		if( !current_user_can('manage_options') ) {
 			echo json_encode(array('error' => __('You don\'t have enough capability to edit this information.', 'disable-admin-notices')));
 			exit;
 		}

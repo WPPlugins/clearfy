@@ -13,7 +13,7 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_FactoryForms400_OptionsValueProvider') ) {
+	if( !class_exists('Wbcr_FactoryForms407_OptionsValueProvider') ) {
 
 		/**
 		 * Factory Options Value Provider
@@ -22,7 +22,7 @@
 		 *
 		 * @since 1.0.0
 		 */
-		class Wbcr_FactoryForms400_OptionsValueProvider implements Wbcr_IFactoryForms400_ValueProvider {
+		class Wbcr_FactoryForms407_OptionsValueProvider implements Wbcr_IFactoryForms407_ValueProvider {
 
 			/**
 			 * Values to save $optionName => $optionValue
@@ -43,7 +43,7 @@
 			/**
 			 * Creates a new instance of an options value provider.
 			 */
-			public function __construct(Wbcr_Factory400_Plugin $plugin)
+			public function __construct(Wbcr_Factory406_Plugin $plugin)
 			{
 				$this->plugin = $plugin;
 			}

@@ -17,7 +17,7 @@
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages401_AdminPage
+		 * @see FactoryPages407_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -74,7 +74,7 @@
 		/**
 		 * Requests assets (js and css) for the page.
 		 *
-		 * @see FactoryPages401_AdminPage
+		 * @see FactoryPages407_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @return void
@@ -84,12 +84,16 @@
 			parent::assets($scripts, $styles);
 			
 			$this->scripts->add(WCL_PLUGIN_URL . '/admin/assets/js/general.js');
+			//для импорта натсроек нужен стрипт обновления пакета.
+			$this->scripts->add(WCL_PLUGIN_URL . '/admin/assets/js/update-package.js');
 			
 			$params = array(
 				'ajaxurl' => admin_url('admin-ajax.php'),
 				'ajax_nonce' => wp_create_nonce('wbcr_clearfy_ajax_quick_start_nonce'),
 			);
+
 			wp_localize_script('jquery', 'wbcr_clearfy_ajax', $params);
+
 		}
 		
 		/**
@@ -180,10 +184,6 @@
 		public function showPageContent()
 		{
 			$allow_mods = apply_filters('wbcr_clearfy_allow_quick_mods', array(
-				'recommended' => array(
-					'title' => __('Set the recommened for me', 'clearfy'),
-					'icon' => 'dashicons-thumbs-up'
-				),
 				'clear_code' => array('title' => __('One click code clearing', 'clearfy'), 'icon' => 'dashicons-yes'),
 				'defence' => array('title' => __('One click security', 'clearfy'), 'icon' => 'dashicons-shield'),
 				'seo_optimize' => array(
@@ -281,6 +281,9 @@
 							<?php _e('During the setup, an unknown error occurred, please try again or contact the plug-in support.', 'clearfy') ?>
 						</div>
 					</div>
+
+					<?php do_action('wbcr_clearfy_quick_boards'); ?>
+
 					<div class="col-sm-12">
 						<div class="wbcr-clearfy-export-import-board wbcr-clearfy-board">
 							<p>

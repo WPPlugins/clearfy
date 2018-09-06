@@ -4,8 +4,8 @@
 		exit;
 	}
 	
-	if( !class_exists('Wbcr_Factory400_Base') ) {
-		class  Wbcr_Factory400_Base {
+	if( !class_exists('Wbcr_Factory406_Base') ) {
+		class  Wbcr_Factory406_Base {
 			
 			/**
 			 * Буферизуем опции плагинов в этот атрибут, для быстрого доступа
@@ -22,9 +22,9 @@
 			protected $prefix;
 			
 			/**
-			 * Экзамеляр класса Wbcr_Factory400_Request, необходим управляет http запросами
+			 * Экзамеляр класса Wbcr_Factory406_Request, необходим управляет http запросами
 			 *
-			 * @var Wbcr_Factory400_Request
+			 * @var Wbcr_Factory406_Request
 			 */
 			public $request;
 			
@@ -38,7 +38,7 @@
 					throw new Exception('Не передан один из обязательных атрибутов (prefix) или атрибует не соотвествует типу данных string.');
 				}
 				
-				$this->request = new Wbcr_Factory400_Request();
+				$this->request = new Wbcr_Factory406_Request();
 
 				if( !isset(self::$_opt_buffer[$this->prefix]) ) {
 					$cache_options = get_option($this->prefix . 'cache_options', array());

@@ -11,6 +11,6 @@
 		exit;
 	}
 
-	class WbcrGnz_MoreFeaturesPage extends Wbcr_FactoryClearfy200_MoreFeaturesPage {
+	class WbcrGnz_MoreFeaturesPage extends Wbcr_FactoryClearfy203_MoreFeaturesPage {
 
 	}

@@ -20,7 +20,16 @@
 	function wbcr_gnz_set_plugin_meta($links, $file)
 	{
 		if( $file == WGZ_PLUGIN_BASE ) {
-			$links[] = '<a href="https://goo.gl/TcMcS4" style="color: #FF5722;font-weight: bold;" target="_blank">' . __('Get ultimate plugin free', 'gonzales') . '</a>';
+
+			$url = 'https://clearfy.pro';
+
+			if( get_locale() == 'ru_RU' ) {
+				$url = 'https://ru.clearfy.pro';
+			}
+
+			$url .= '?utm_source=wordpress.org&utm_campaign=' . WGZ_Plugin::app()->getPluginName();
+
+			$links[] = '<a href="' . $url . '" style="color: #FF5722;font-weight: bold;" target="_blank">' . __('Get ultimate plugin free', 'gonzales') . '</a>';
 		}
 
 		return $links;
@@ -32,14 +41,14 @@
 
 	function wbcr_gnz_rating_widget_url($page_url, $plugin_name)
 	{
-		if( $plugin_name == WGZ_Plugin::app()->getPluginName() ) {
+		if( !defined('LOADING_GONZALES_AS_ADDON') && ($plugin_name == WGZ_Plugin::app()->getPluginName()) ) {
 			return 'https://goo.gl/zyNV6z';
 		}
 
 		return $page_url;
 	}
 
-	add_filter('wbcr_factory_pages_401_imppage_rating_widget_url', 'wbcr_gnz_rating_widget_url', 10, 2);
+	add_filter('wbcr_factory_pages_407_imppage_rating_widget_url', 'wbcr_gnz_rating_widget_url', 10, 2);
 
 	function wbcr_gnz_group_options($options)
 	{

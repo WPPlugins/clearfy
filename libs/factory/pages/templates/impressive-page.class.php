@@ -14,15 +14,15 @@
 		exit;
 	}
 	
-	if( !class_exists('Wbcr_FactoryPages401_ImpressiveThemplate') ) {
+	if( !class_exists('Wbcr_FactoryPages407_ImpressiveThemplate') ) {
 		/**
-		 * Class Wbcr_FactoryPages401_ImpressiveThemplate
+		 * Class Wbcr_FactoryPages407_ImpressiveThemplate
 		 *
 		 * @method string getInfoWidget() - get widget content information
 		 * @method string getRatingWidget(array $args = array()) - get widget content rating
 		 * @method string getDonateWidget() - get widget content donate
 		 */
-		abstract class Wbcr_FactoryPages401_ImpressiveThemplate extends Wbcr_FactoryPages401_AdminPage {
+		abstract class Wbcr_FactoryPages407_ImpressiveThemplate extends Wbcr_FactoryPages407_AdminPage {
 			
 			//public $menu_target = 'options-general.php';
 			
@@ -32,47 +32,69 @@
 			public $internal = true;
 			
 			/**
+			 * Тип страницы
+			 * options - предназначена для создании страниц с набором опций и настроек.
+			 * page - произвольный контент, любой html код
+			 *
 			 * @var string
 			 */
 			public $type = 'options';
 			
 			/**
+			 * ID родительской страницы, если указан, тогда эта страница будет внутренней странтцей
+			 *
 			 * @var string
 			 */
 			public $page_parent_page;
-			
+
 			/**
+			 * Иконка страницы
+			 * Полный список иконок смотреть тут:
+			 * https://developer.wordpress.org/resource/dashicons/#admin-network
+			 *
 			 * @var string
 			 */
 			public $page_menu_dashicon;
-			
+
 			/**
+			 * Позиция закладки в меню плагина.
+			 * 0 - в самом конце, 100 - в самом начале
+			 *
 			 * @var int
 			 */
 			public $page_menu_position = 10;
-			
+
 			/**
+			 * Заголовок страницы, также использует в меню, как название закладки
+			 *
 			 * @var bool
 			 */
 			public $show_page_title = true;
-			
+
 			/**
+			 * Показывать правый сайдбар?
+			 * Сайдбар будет показан на внутренних страницах шаблона.
+			 *
 			 * @var bool
 			 */
 			public $show_right_sidebar_in_options = false;
-			
+
 			/**
+			 * Показывать нижний сайдбар?
+			 * Сайдбар будет показан на внутренних страницах шаблона.
+			 *
 			 * @var bool
 			 */
 			public $show_bottom_sidebar = true;
 			
 			/**
-			 * @param Wbcr_Factory400_Plugin $plugin
+			 * @param Wbcr_Factory406_Plugin $plugin
 			 */
-			public function __construct(Wbcr_Factory400_Plugin $plugin)
+			public function __construct(Wbcr_Factory406_Plugin $plugin)
 			{
-				$this->menuIcon = FACTORY_PAGES_401_URL . '/templates/assets/img/webcraftic-plugin-icon.png';
-				
+				$this->menuIcon = FACTORY_PAGES_407_URL . '/templates/assets/img/webcraftic-plugin-icon.png';
+				$this->plugin = $plugin;
+
 				parent::__construct($plugin);
 				
 				global $factory_impressive_page_menu;
@@ -81,14 +103,14 @@
 					? ' ' . $this->page_menu_dashicon
 					: '';
 				
-				$this->title_plugin_action_link = __('Settings', 'wbcr_factory_pages_401');
+				$this->title_plugin_action_link = __('Settings', 'wbcr_factory_pages_407');
 				
 				//if( $this->type == 'options' ) {
 				//$this->show_right_sidebar_in_options = true;
 				//$this->show_bottom_sidebar = false;
 				//}
 				
-				$factory_impressive_page_menu[$plugin->getPluginName()][$this->getResultId()] = array(
+				$factory_impressive_page_menu[$this->getMenuScope()][$this->getResultId()] = array(
 					'type' => $this->type, // page, options
 					'url' => $this->getBaseUrl(),
 					'title' => '<span class="dashicons' . $dashicon . '"></span> ' . $this->getMenuTitle(),
@@ -118,7 +140,7 @@
 			/**
 			 * Requests assets (js and css) for the page.
 			 *
-			 * @see FactoryPages401_AdminPage
+			 * @see FactoryPages407_AdminPage
 			 *
 			 * @since 1.0.0
 			 * @return void
@@ -142,10 +164,10 @@
 					'control.checkbox'
 				), 'bootstrap');
 				
-				$this->styles->add(FACTORY_PAGES_401_URL . '/templates/assets/css/impressive.page.template.css');
+				$this->styles->add(FACTORY_PAGES_407_URL . '/templates/assets/css/impressive.page.template.css');
 				//$this->styles->add('https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css');
 			}
-			
+
 			/**
 			 * @return string
 			 */
@@ -213,7 +235,7 @@
 			{
 				global $factory_impressive_page_menu;
 				
-				if( 'options' === $factory_impressive_page_menu[$this->plugin->getPluginName()][$this->getResultId()]['type'] ) {
+				if( 'options' === $factory_impressive_page_menu[$this->getMenuScope()][$this->getResultId()]['type'] ) {
 					$this->showOptions();
 				} else {
 					$this->showPage();
@@ -241,19 +263,19 @@
 					$GLOBALS['wp_fastest_cache']->deleteCache();
 				}
 
-				wbcr_factory_400_do_action_deprecated('wbcr_factory_400_imppage_flush_cache', array(
+				wbcr_factory_406_do_action_deprecated('wbcr_factory_406_imppage_flush_cache', array(
 					$this->plugin->getPluginName(),
 					$this->getResultId()
-				), '4.0.1', 'wbcr_factory_400_imppage_after_form_save');
+				), '4.0.1', 'wbcr_factory_406_imppage_after_form_save');
 
 				/**
 				 * @since 4.0.1
 				 */
-				do_action('wbcr_factory_400_imppage_after_form_save', $this->plugin, $this);
+				do_action('wbcr_factory_406_imppage_after_form_save', $this->plugin, $this);
 
 				$this->afterFormSave();
 
-				$this->redirectToAction('index', apply_filters('wbcr_factory_400_imppage_after_form_save_redirect_args', array(
+				$this->redirectToAction('index', apply_filters('wbcr_factory_406_imppage_after_form_save_redirect_args', array(
 					$this->plugin->getPluginName() . '_saved' => 1
 				)));
 			}
@@ -265,7 +287,7 @@
 			protected function warningNotice()
 			{
 				/*if( WP_CACHE ) {
-					$this->printWarningNotice(__("It seems that a caching/performance plugin is active on this site. Please manually invalidate that plugin's cache after making any changes to the settings below.", 'wbcr_factory_pages_401'));
+					$this->printWarningNotice(__("It seems that a caching/performance plugin is active on this site. Please manually invalidate that plugin's cache after making any changes to the settings below.", 'wbcr_factory_pages_407'));
 				}*/
 				// Метод предназначен для вызова в дочернем классе
 			}
@@ -339,7 +361,7 @@
 				/**
 				 * @since 4.0.1
 				 */
-				do_action('wbcr_factory_pages_401_imppage_print_all_notices', $this->plugin, $this);
+				do_action('wbcr_factory_pages_407_imppage_print_all_notices', $this->plugin, $this);
 			}
 
 			private function showActionsNotice()
@@ -350,13 +372,13 @@
 							$this->plugin->getPluginName() . '_saved' => '1'
 						),
 						'type' => 'success',
-						'message' => __('The settings have been updated successfully!', 'wbcr_factory_pages_401') . (WP_CACHE
-								? '<br>' . __("It seems that a caching/performance plugin is active on this site. Please manually invalidate that plugin's cache after making any changes to the settings below.", 'wbcr_factory_pages_401')
+						'message' => __('The settings have been updated successfully!', 'wbcr_factory_pages_407') . (WP_CACHE
+								? '<br>' . __("It seems that a caching/performance plugin is active on this site. Please manually invalidate that plugin's cache after making any changes to the settings below.", 'wbcr_factory_pages_407')
 								: '')
 					)
 				);
 				
-				$notices = apply_filters('wbcr_factory_pages_401_imppage_actions_notice', $notices, $this->plugin, $this->id);
+				$notices = apply_filters('wbcr_factory_pages_407_imppage_actions_notice', $notices, $this->plugin, $this->id);
 				$notices = $this->getActionNotices($notices);
 				
 				foreach($notices as $key => $notice) {
@@ -395,7 +417,7 @@
 			{
 				global $factory_impressive_page_menu;
 				
-				$page_menu = $factory_impressive_page_menu[$this->plugin->getPluginName()];
+				$page_menu = $factory_impressive_page_menu[$this->getMenuScope()];
 				$self_page_id = $this->getResultId();
 				$current_page = isset($page_menu[$self_page_id])
 					? $page_menu[$self_page_id]
@@ -442,7 +464,7 @@
 			{
 				global $factory_impressive_page_menu;
 				$self_page_id = $this->getResultId();
-				$page_menu = $factory_impressive_page_menu[$this->plugin->getPluginName()];
+				$page_menu = $factory_impressive_page_menu[$this->getMenuScope()];
 				$current_page = isset($page_menu[$self_page_id])
 					? $page_menu[$self_page_id]
 					: null;
@@ -519,7 +541,7 @@
 					<?php endif; ?>
 					<?php if( $this->type == 'options' ): ?>
 						<div class="wbcr-factory-control">
-						<input name="<?= $this->plugin->getPluginName() ?>_save_action" class="wbcr-factory-type-save" type="submit" value="<?php _e('Save settings', 'wbcr_factory_pages_401'); ?>">
+						<input name="<?= $this->plugin->getPluginName() ?>_save_action" class="wbcr-factory-type-save" type="submit" value="<?php _e('Save settings', 'wbcr_factory_pages_407'); ?>">
 						<?php wp_nonce_field('wbcr_factory_' . $this->getResultId() . '_save_action'); ?>
 						</div><?php endif; ?>
 				</div>
@@ -560,25 +582,25 @@
 
 			protected function getPageWidgets($position = 'bottom')
 			{
-				wbcr_factory_400_apply_filters_deprecated('wbcr_factory_pages_401_imppage_right_sidebar_widgets', array(
+				wbcr_factory_406_apply_filters_deprecated('wbcr_factory_pages_407_imppage_right_sidebar_widgets', array(
 					array(
 						'info_widget' => $this->getInfoWidget(),
 						'rating_widget' => $this->getRatingWidget(),
 						'donate_widget' => $this->getDonateWidget()
 					),
 					$this->getResultId()
-				), '4.0.1', 'wbcr_factory_pages_401_imppage_get_widgets');
+				), '4.0.1', 'wbcr_factory_pages_407_imppage_get_widgets');
 
-				wbcr_factory_400_apply_filters_deprecated('wbcr_factory_pages_401_imppage_bottom_sidebar_widgets', array(
+				wbcr_factory_406_apply_filters_deprecated('wbcr_factory_pages_407_imppage_bottom_sidebar_widgets', array(
 					array(
 						'info_widget' => $this->getInfoWidget(),
 						'rating_widget' => $this->getRatingWidget(),
 						'donate_widget' => $this->getDonateWidget()
 					),
 					$this->getResultId()
-				), '4.0.1', 'wbcr_factory_pages_401_imppage_get_widgets');
+				), '4.0.1', 'wbcr_factory_pages_407_imppage_get_widgets');
 
-				return apply_filters('wbcr_factory_pages_401_imppage_get_widgets', array(
+				return apply_filters('wbcr_factory_pages_407_imppage_get_widgets', array(
 					'info_widget' => $this->getInfoWidget(),
 					'rating_widget' => $this->getRatingWidget(),
 					'donate_widget' => $this->getDonateWidget()
@@ -593,12 +615,12 @@
 				
 				global $factory_impressive_page_menu;
 
-				$form = new Wbcr_FactoryForms400_Form(array(
+				$form = new Wbcr_FactoryForms407_Form(array(
 					'scope' => rtrim($this->plugin->getPrefix(), '_'),
 					'name' => $this->getResultId() . "-options"
 				), $this->plugin);
 				
-				$form->setProvider(new Wbcr_FactoryForms400_OptionsValueProvider($this->plugin));
+				$form->setProvider(new Wbcr_FactoryForms407_OptionsValueProvider($this->plugin));
 				
 				$options = $this->getOptions();
 				
@@ -643,27 +665,27 @@
 					check_admin_referer('wbcr_factory_' . $this->getResultId() . '_save_action');
 
 					if( !current_user_can('administrator') && !current_user_can($this->capabilitiy) ) {
-						wp_die(__('You do not have permission to edit page.', 'wbcr_factory_pages_401'));
+						wp_die(__('You do not have permission to edit page.', 'wbcr_factory_pages_407'));
 						exit;
 					}
 
-					wbcr_factory_400_do_action_deprecated('wbcr_factory_400_imppage_before_save', array(
+					wbcr_factory_406_do_action_deprecated('wbcr_factory_406_imppage_before_save', array(
 						$form,
 						$this->plugin->getPluginName()
-					), '4.0.1', 'wbcr_factory_400_imppage_before_form_save');
+					), '4.0.1', 'wbcr_factory_406_imppage_before_form_save');
 
-					do_action('wbcr_factory_400_imppage_before_form_save', $form, $this->plugin, $this);
+					do_action('wbcr_factory_406_imppage_before_form_save', $form, $this->plugin, $this);
 
 					$this->beforeFormSave();
 					
 					$form->save();
 
-					wbcr_factory_400_do_action_deprecated('wbcr_factory_400_imppage_saved', array(
+					wbcr_factory_406_do_action_deprecated('wbcr_factory_406_imppage_saved', array(
 						$form,
 						$this->plugin->getPluginName()
-					), '4.0.1', 'wbcr_factory_400_imppage_form_saved');
+					), '4.0.1', 'wbcr_factory_406_imppage_form_saved');
 					
-					do_action('wbcr_factory_400_imppage_form_saved', $form, $this->plugin, $this);
+					do_action('wbcr_factory_406_imppage_form_saved', $form, $this->plugin, $this);
 
 					$this->formSaved();
 					
@@ -674,14 +696,14 @@
 				
 				?>
 				<div id="WBCR" class="wrap">
-					<div class="wbcr-factory-pages-401-impressive-page-template factory-bootstrap-400 factory-fontawesome-000">
+					<div class="wbcr-factory-pages-407-impressive-page-template factory-bootstrap-406 factory-fontawesome-000">
 						<div class="wbcr-factory-options wbcr-factory-options-<?= esc_attr($this->id) ?>">
 							<div class="wbcr-factory-left-navigation-bar">
 								<?php $this->showPageMenu() ?>
 							</div>
 							<?php
 								$min_height = 0;
-								foreach($factory_impressive_page_menu[$this->plugin->getPluginName()] as $page) {
+								foreach($factory_impressive_page_menu[$this->getMenuScope()] as $page) {
 									if( !isset($page['parent']) || empty($page['parent']) ) {
 										$min_height += 61;
 									}
@@ -724,7 +746,7 @@
 				global $factory_impressive_page_menu;
 				?>
 				<div id="WBCR" class="wrap">
-					<div class="wbcr-factory-pages-401-impressive-page-template factory-bootstrap-400 factory-fontawesome-000">
+					<div class="wbcr-factory-pages-407-impressive-page-template factory-bootstrap-406 factory-fontawesome-000">
 						<div class="wbcr-factory-page wbcr-factory-page-<?= $this->id ?>">
 							<?php $this->showHeader(); ?>
 							
@@ -733,7 +755,7 @@
 							</div>
 							<?php
 								$min_height = 0;
-								foreach($factory_impressive_page_menu[$this->plugin->getPluginName()] as $page) {
+								foreach($factory_impressive_page_menu[$this->getMenuScope()] as $page) {
 									if( !isset($page['parent']) || empty($page['parent']) ) {
 										$min_height += 61;
 									}
@@ -774,24 +796,24 @@
 						<span class="wbcr-factory-hint-icon-simple wbcr-factory-simple-red">
 							<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJCAQAAABKmM6bAAAAUUlEQVQIHU3BsQ1AQABA0X/komIrnQHYwyhqQ1hBo9KZRKL9CBfeAwy2ri42JA4mPQ9rJ6OVt0BisFM3Po7qbEliru7m/FkY+TN64ZVxEzh4ndrMN7+Z+jXCAAAAAElFTkSuQmCC" alt=""/>
 						</span>
-							- <?php _e('A neutral setting that can not harm your site, but you must be sure that you need to use it.', 'wbcr_factory_pages_401'); ?>
+							- <?php _e('A neutral setting that can not harm your site, but you must be sure that you need to use it.', 'wbcr_factory_pages_407'); ?>
 						</li>
 						<li>
 						<span class="wbcr-factory-hint-icon-simple wbcr-factory-simple-grey">
 							<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJCAQAAABKmM6bAAAAUUlEQVQIHU3BsQ1AQABA0X/komIrnQHYwyhqQ1hBo9KZRKL9CBfeAwy2ri42JA4mPQ9rJ6OVt0BisFM3Po7qbEliru7m/FkY+TN64ZVxEzh4ndrMN7+Z+jXCAAAAAElFTkSuQmCC" alt=""/>
 						</span>
-							- <?php _e('When set this option, you must be careful. Plugins and themes may depend on this function. You must be sure that you can disable this feature for the site.', 'wbcr_factory_pages_401'); ?>
+							- <?php _e('When set this option, you must be careful. Plugins and themes may depend on this function. You must be sure that you can disable this feature for the site.', 'wbcr_factory_pages_407'); ?>
 						</li>
 						<li>
 						<span class="wbcr-factory-hint-icon-simple wbcr-factory-simple-green">
 							<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJCAQAAABKmM6bAAAAUUlEQVQIHU3BsQ1AQABA0X/komIrnQHYwyhqQ1hBo9KZRKL9CBfeAwy2ri42JA4mPQ9rJ6OVt0BisFM3Po7qbEliru7m/FkY+TN64ZVxEzh4ndrMN7+Z+jXCAAAAAElFTkSuQmCC" alt=""/>
 						</span>
-							- <?php _e('Absolutely safe setting, We recommend to use.', 'wbcr_factory_pages_401'); ?>
+							- <?php _e('Absolutely safe setting, We recommend to use.', 'wbcr_factory_pages_407'); ?>
 						</li>
 					</ul>
 					----------<br>
 					
-					<p><?php _e('Hover to the icon to get help for the feature you selected.', 'wbcr_factory_pages_401'); ?></p>
+					<p><?php _e('Hover to the icon to get help for the feature you selected.', 'wbcr_factory_pages_407'); ?></p>
 				</div>
 			<?php
 			}
@@ -804,22 +826,22 @@
 					$page_url = $args[0];
 				}
 				
-				$page_url = apply_filters('wbcr_factory_pages_401_imppage_rating_widget_url', $page_url, $this->plugin->getPluginName(), $this->getResultId());
+				$page_url = apply_filters('wbcr_factory_pages_407_imppage_rating_widget_url', $page_url, $this->plugin->getPluginName(), $this->getResultId());
 				
 				?>
 				<div class="wbcr-factory-sidebar-widget">
 					<p>
-						<strong><?php _e('Do you want the plugin to improved and update?', 'wbcr_factory_pages_401'); ?></strong>
+						<strong><?php _e('Do you want the plugin to improved and update?', 'wbcr_factory_pages_407'); ?></strong>
 					</p>
 					
-					<p><?php _e('Help the author, leave a review on wordpress.org. Thanks to feedback, I will know that the plugin is really useful to you and is needed.', 'wbcr_factory_pages_401'); ?></p>
+					<p><?php _e('Help the author, leave a review on wordpress.org. Thanks to feedback, I will know that the plugin is really useful to you and is needed.', 'wbcr_factory_pages_407'); ?></p>
 					
-					<p><?php _e('And also write your ideas on how to extend or improve the plugin.', 'wbcr_factory_pages_401'); ?></p>
+					<p><?php _e('And also write your ideas on how to extend or improve the plugin.', 'wbcr_factory_pages_407'); ?></p>
 					
 					<p>
 						<i class="wbcr-factory-icon-5stars"></i>
 						<a href="<?= $page_url ?>" title="Go rate us" target="_blank">
-							<strong><?php _e('Go rate us and push ideas', 'wbcr_factory_pages_401'); ?></strong>
+							<strong><?php _e('Go rate us and push ideas', 'wbcr_factory_pages_407'); ?></strong>
 						</a>
 					</p>
 				</div>
@@ -831,7 +853,7 @@
 				?>
 				<div class="wbcr-factory-sidebar-widget">
 					<p>
-						<strong><?php _e('Donation for plugin development', 'wbcr_factory_pages_401'); ?></strong>
+						<strong><?php _e('Donation for plugin development', 'wbcr_factory_pages_407'); ?></strong>
 					</p>
 					
 					<?php if( get_locale() !== 'ru_RU' ): ?>
@@ -840,7 +862,7 @@
 							<input type="hidden" name="hosted_button_id" value="VDX7JNTQPNPFW">
 							
 							<div class="wbcr-factory-donation-price">5$</div>
-							<input type="image" src="<?= FACTORY_PAGES_401_URL ?>/templates/assets/img/paypal-donate.png" border="0" name="submit" alt="PayPal – The safer, easier way to pay online!">
+							<input type="image" src="<?= FACTORY_PAGES_407_URL ?>/templates/assets/img/paypal-donate.png" border="0" name="submit" alt="PayPal – The safer, easier way to pay online!">
 						</form>
 					<?php else: ?>
 						<iframe frameborder="0" allowtransparency="true" scrolling="no" src="https://money.yandex.ru/embed/donate.xml?account=410011242846510&quickpay=donate&payment-type-choice=on&mobile-payment-type-choice=on&default-sum=300&targets=%D0%9D%D0%B0+%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%BA%D1%83+%D0%BF%D0%BB%D0%B0%D0%B3%D0%B8%D0%BD%D0%B0+%D0%B8+%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D1%83+%D0%BD%D0%BE%D0%B2%D1%8B%D1%85+%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B9.+&target-visibility=on&project-name=Webcraftic&project-site=&button-text=05&comment=on&hint=%D0%9A%D0%B0%D0%BA%D1%83%D1%8E+%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8E+%D0%BD%D1%83%D0%B6%D0%BD%D0%BE+%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%B8%D1%82%D1%8C+%D0%B2+%D0%BF%D0%BB%D0%B0%D0%B3%D0%B8%D0%BD%3F&mail=on&successURL=" width="508" height="187"></iframe>
@@ -859,7 +881,7 @@
 			{
 				?>
 				<div id="WBCR" class="wrap">
-					<div class="wbcr-factory-pages-401-impressive-page-template factory-bootstrap-400 factory-fontawesome-000">
+					<div class="wbcr-factory-pages-407-impressive-page-template factory-bootstrap-406 factory-fontawesome-000">
 						<div id="wbcr-factory-confirm-dialog">
 							<h2><?php echo $data['title'] ?></h2>
 							

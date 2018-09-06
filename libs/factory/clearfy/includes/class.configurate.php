@@ -14,14 +14,14 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_FactoryClearfy200_Configurate') ) {
+	if( !class_exists('Wbcr_FactoryClearfy203_Configurate') ) {
 
-		abstract class Wbcr_FactoryClearfy200_Configurate {
+		abstract class Wbcr_FactoryClearfy203_Configurate {
 
 			/**
-			 * @param Wbcr_Factory400_Plugin $plugin
+			 * @param Wbcr_Factory406_Plugin $plugin
 			 */
-			public function __construct(Wbcr_Factory400_Plugin $plugin)
+			public function __construct(Wbcr_Factory406_Plugin $plugin)
 			{
 				$this->plugin = $plugin;
 				$this->registerActionsAndFilters();

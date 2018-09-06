@@ -12,14 +12,14 @@
 		exit;
 	}
 
-	class WbcrCmp_ConfigComments extends Wbcr_FactoryClearfy200_Configurate {
+	class WbcrCmp_ConfigComments extends Wbcr_FactoryClearfy203_Configurate {
 
 		private $modified_types = array();
 
 		/**
-		 * @param Wbcr_Factory400_Plugin $plugin
+		 * @param Wbcr_Factory406_Plugin $plugin
 		 */
-		public function __construct(Wbcr_Factory400_Plugin $plugin)
+		public function __construct(Wbcr_Factory406_Plugin $plugin)
 		{
 			parent::__construct($plugin);
 			$this->plugin = $plugin;
@@ -396,6 +396,7 @@
 			ob_flush();
 		}
 
+		// todo: Убрать это грязное решение со скриптами.
 		public function assetsUrlSpanScripts()
 		{
 			if( !is_singular() ) {

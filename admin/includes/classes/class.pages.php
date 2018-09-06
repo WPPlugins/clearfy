@@ -10,7 +10,7 @@
 		exit;
 	}
 
-	class WCL_Page extends Wbcr_FactoryPages401_ImpressiveThemplate {
+	class WCL_Page extends Wbcr_FactoryPages407_ImpressiveThemplate {
 
 		/**
 		 * @param WCL_Plugin $plugin
@@ -23,7 +23,7 @@
 		/**
 		 * Requests assets (js and css) for the page.
 		 *
-		 * @see Wbcr_FactoryPages401_AdminPage
+		 * @see Wbcr_FactoryPages407_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @return void
@@ -33,6 +33,13 @@
 			parent::assets($scripts, $styles);
 
 			$this->styles->add(WCL_PLUGIN_URL . '/admin/assets/css/general.css');
+
+			/**
+			 * Allows you to enqueue scripts to the internal pages of the plugin.
+			 * $this->getResultId() - page id + plugin name = quick_start-wbcr_clearfy
+			 * @since 1.3.0
+			 */
+			do_action('wbcr_clearfy_page_enqueue_scripts', $this->getResultId(), $scripts, $styles);
 		}
 
 		/**

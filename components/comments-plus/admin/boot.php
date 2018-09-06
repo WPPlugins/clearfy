@@ -11,17 +11,6 @@
 		exit;
 	}
 
-	function wbcr_cmp_rating_widget_url($page_url, $plugin_name)
-	{
-		if( $plugin_name == WCM_Plugin::app()->getPluginName() ) {
-			return 'https://goo.gl/v4QkW5';
-		}
-
-		return $page_url;
-	}
-
-	add_filter('wbcr_factory_pages_401_imppage_rating_widget_url', 'wbcr_cmp_rating_widget_url', 10, 2);
-
 	function wbcr_cmp_group_options($options)
 	{
 		$options[] = array(
@@ -48,7 +37,7 @@
 		$options[] = array(
 			'name' => 'remove_x_pingback',
 			'title' => __('Disable X-Pingback', 'comments-plus'),
-			'tags' => array('recommended', 'defence', 'disable_all_comments')
+			'tags' => array('recommended', 'defence', 'disable_all_comments', 'hide_my_wp')
 		);
 		$options[] = array(
 			'name' => 'remove_url_from_comment_form',
@@ -76,7 +65,16 @@
 	function wbcr_cmp_set_plugin_meta($links, $file)
 	{
 		if( $file == WCM_PLUGIN_BASE ) {
-			$links[] = '<a href="https://goo.gl/TcMcS4" style="color: #FF5722;font-weight: bold;" target="_blank">' . __('Get ultimate plugin free', 'comments-plus') . '</a>';
+
+			$url = 'https://clearfy.pro';
+
+			if( get_locale() == 'ru_RU' ) {
+				$url = 'https://ru.clearfy.pro';
+			}
+
+			$url .= '?utm_source=wordpress.org&utm_campaign=' . WCM_Plugin::app()->getPluginName();
+
+			$links[] = '<a href="' . $url . '" style="color: #FF5722;font-weight: bold;" target="_blank">' . __('Get ultimate plugin free', 'comments-plus') . '</a>';
 		}
 
 		return $links;
@@ -85,6 +83,17 @@
 	if( !defined('LOADING_COMMENTS_PLUS_AS_ADDON') ) {
 		add_filter('plugin_row_meta', 'wbcr_cmp_set_plugin_meta', 10, 2);
 	}
+
+	function wbcr_cmp_rating_widget_url($page_url, $plugin_name)
+	{
+		if( !defined('LOADING_COMMENTS_PLUS_AS_ADDON') && ($plugin_name == WCM_Plugin::app()->getPluginName()) ) {
+			return 'https://goo.gl/v4QkW5';
+		}
+
+		return $page_url;
+	}
+
+	add_filter('wbcr_factory_pages_407_imppage_rating_widget_url', 'wbcr_cmp_rating_widget_url', 10, 2);
 
 
 

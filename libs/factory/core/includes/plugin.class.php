@@ -3,7 +3,7 @@
 	 * The file contains the class to register a plugin in the Factory.
 	 *
 	 * @author Alex Kovalev <alex.kovalevv@gmail.com>
-	 * @copyright (c) 2018, Webcraftic Ltd
+	 * @copyright (c) 2018 Webcraftic Ltd
 	 *
 	 * @package factory-core
 	 * @since 1.0.0
@@ -14,9 +14,9 @@
 		exit;
 	}
 	
-	if( !class_exists('Wbcr_Factory400_Plugin') ) {
+	if( !class_exists('Wbcr_Factory406_Plugin') ) {
 		
-		abstract class Wbcr_Factory400_Plugin extends Wbcr_Factory400_Base {
+		abstract class Wbcr_Factory406_Plugin extends Wbcr_Factory406_Base {
 
 			/**
 			 * Is a current page one of the admin pages?
@@ -29,33 +29,41 @@
 			/**
 			 * The Bootstrap Manager class.n.
 			 *
-			 * @var Wbcr_FactoryBootstrap400_Manager
+			 * @var Wbcr_FactoryBootstrap406_Manager
 			 */
 			public $bootstrap;
 
 			/**
 			 * The Bootstrap Manager class.n.
 			 *
-			 * @var Wbcr_FactoryForms400_Manager
+			 * @var Wbcr_FactoryForms407_Manager
 			 */
 			public $forms;
 
 			/**
+			 * Заголовок плагина
+			 *
 			 * @var string
 			 */
 			protected $plugin_title;
 
 			/**
+			 * Название плагина
+			 *
 			 * @var string
 			 */
 			protected $plugin_name;
 
 			/**
+			 * Версия плагина
+			 *
 			 * @var string
 			 */
 			protected $plugin_version;
 
 			/**
+			 * Тип сборки плагина. Возможнные варианты: free, premium, trial
+			 *
 			 * @var string
 			 */
 			protected $plugin_build;
@@ -66,21 +74,29 @@
 			protected $plugin_assembly;
 
 			/**
+			 * Абсолютный путь к основному файлу плагина.
+			 *
 			 * @var string
 			 */
 			protected $main_file;
 
 			/**
+			 * Абсолютный путь к директории плагина
+			 *
 			 * @var string
 			 */
 			protected $plugin_root;
 
 			/**
+			 * Относительный путь к директории плагина
+			 *
 			 * @var string
 			 */
 			protected $relative_path;
 
 			/**
+			 * Ссылка на директорию плагина
+			 *
 			 * @var string
 			 */
 			protected $plugin_url;
@@ -93,17 +109,16 @@
 			protected $activator_class = array();
 
 			/**
+			 * Путь к директории миграций. В этой директории хранятся миграции для разных версий плагина.
+			 * По умолчанию plugin_dir/updates
 			 * @var string
 			 */
 			protected $updates;
 
 			/**
-			 * @var Wbcr_Factory400_Plugin
-			 */
-			private static $app;
-
-			/**
-			 * @var array[] Wbcr_Factory400_Plugin
+			 * Подключенные компоненнты плагина
+			 *
+			 * @var array[] Wbcr_Factory406_Plugin
 			 */
 			private $plugin_addons;
 
@@ -127,12 +142,10 @@
 				parent::__construct($plugin_path, $data);
 
 				foreach((array)$data as $option_name => $option_value) {
-					if( !isset($this->$option_name) ) {
+					if( property_exists($this, $option_name) ) {
 						$this->$option_name = $option_value;
 					}
 				}
-
-				self::$app = $this;
 
 				$this->is_admin = is_admin();
 				
@@ -151,6 +164,10 @@
 					? $this->plugin_name
 					: basename($plugin_path);
 
+				if( empty($this->updates) && file_exists($this->plugin_root . '/updates') ) {
+					$this->updates = $this->plugin_root . '/updates';
+				}
+
 				// init actions
 				$this->setupActions();
 
@@ -159,15 +176,6 @@
 					register_activation_hook($this->main_file, array($this, 'forceActivationHook'));
 					register_deactivation_hook($this->main_file, array($this, 'deactivationHook'));
 				}
-			}
-
-
-			/**
-			 * @return WHM_Plugin
-			 */
-			public static function app()
-			{
-				return self::$app;
 			}
 
 			/**
@@ -235,24 +243,41 @@
 			}
 
 			/**
-			 * @param Wbcr_FactoryBootstrap400_Manager $bootstrap
+			 * @param $attr_name
+			 * @return null
 			 */
-			public function setBootstap(Wbcr_FactoryBootstrap400_Manager $bootstrap)
+			public function getPluginInfoAttr($attr_name)
+			{
+				if( isset($this->plugin_data[$attr_name]) ) {
+					return $this->plugin_data[$attr_name];
+				}
+
+				return null;
+			}
+
+			/**
+			 * @return object
+			 */
+			public function getPluginInfo()
+			{
+				return (object)$this->plugin_data;
+			}
+
+			/**
+			 * @param Wbcr_FactoryBootstrap406_Manager $bootstrap
+			 */
+			public function setBootstap(Wbcr_FactoryBootstrap406_Manager $bootstrap)
 			{
 				$this->bootstrap = $bootstrap;
 			}
 
 			/**
-			 * @param Wbcr_FactoryForms400_Manager $forms
+			 * @param Wbcr_FactoryForms407_Manager $forms
 			 */
-			public function setForms(Wbcr_FactoryForms400_Manager $forms)
+			public function setForms(Wbcr_FactoryForms407_Manager $forms)
 			{
 				$this->forms = $forms;
 			}
-
-			//protected abstract function setTextDomain();
-
-			//protected abstract function setModules();
 
 			/**
 			 * @param string $class_name
@@ -270,7 +295,36 @@
 				if( !class_exists($class_name) ) {
 					throw new Exception('A class with this name {' . $class_name . '} does not exist.');
 				}
-				Wbcr_FactoryPages401::register($this, $class_name);
+
+				if( !class_exists('Wbcr_FactoryPages407') ) {
+					throw new Exception('The factory_pages_407 module is not included.');
+				}
+
+				Wbcr_FactoryPages407::register($this, $class_name);
+			}
+
+			/**
+			 * @param string $class_name
+			 * @param string $path
+			 */
+			public function registerType($class_name, $file_path)
+			{
+
+				if( !file_exists($file_path) ) {
+					throw new Exception('The page file was not found by the path {' . $file_path . '} you set.');
+				}
+
+				require_once($file_path);
+
+				if( !class_exists($class_name) ) {
+					throw new Exception('A class with this name {' . $class_name . '} does not exist.');
+				}
+
+				if( !class_exists('Wbcr_FactoryTypes000') ) {
+					throw new Exception('The factory_types_000 module is not included.');
+				}
+
+				Wbcr_FactoryTypes000::register($class_name, $this);
 			}
 
 			/**
@@ -286,11 +340,18 @@
 					$this->loadModule($module);
 				}
 				
-				do_action('wbcr_factory_400_core_modules_loaded-' . $this->plugin_name);
+				do_action('wbcr_factory_406_core_modules_loaded-' . $this->plugin_name);
 			}
 
 			/**
-			 * Loads add-ons for the plugin.
+			 * Загружает аддоны для плагина, как часть проекта, а не как отдельный плагин
+			 * @param array $addons - массив со списком загружаемых аддонов.
+			 * array(
+			 * 'hide_login_page' => -  ключ, идентификатора массива с информацией об аддоне
+			 * array(
+			 * 'WHLP_Plugin', - имя основного класса аддона
+			 * WCL_PLUGIN_DIR . '/components/hide-login-page/hide-login-page.php' - пусть к основному файлу аддона
+			 * ));
 			 */
 			protected function loadAddons($addons)
 			{
@@ -300,28 +361,47 @@
 				
 				foreach($addons as $addon_name => $addon_path) {
 					if( !isset($this->plugin_addons[$addon_name]) ) {
-						$const_name = strtoupper('LOADING_' . $addon_name . '_AS_ADDON');
+
+						// При подключении аддона, мы объявляем константу, что такой аддон уже загружен
+						// $addon_name индентификатор аддона в вверхнем регистре
+						$const_name = strtoupper('LOADING_' . str_replace('-', '_', $addon_name) . '_AS_ADDON');
 
 						if( !defined($const_name) ) {
 							define($const_name, true);
 						}
+
 						require_once($addon_path[1]);
 
+						// Передаем аддону информацию о родительском плагине
 						$plugin_data = $this->plugin_data;
+
+						// Устанавливаем метку для аддона, которая указывает на то, что это аддон
 						$plugin_data['as_addon'] = true;
+
+						// Передаем класс родителя в аддон, для того,
+						// чтобы аддон использовал экземпляр класса родителя, а не создавал свой собственный.
 						$plugin_data['plugin_parent'] = $this;
 
-						$this->plugin_addons[$addon_name] = new $addon_path[0]($this->main_file, $plugin_data);
+						// Создаем экземпляр класса аддона и записываем его в список загруженных аддонов
+						if( class_exists($addon_path[0]) ) {
+							$this->plugin_addons[$addon_name] = new $addon_path[0]($this->main_file, $plugin_data);
+						}
 					}
 				}
 			}
 			
 			/**
-			 * Loads a specified module.
+			 * Загружает специальные модули для расширения фреймворка "Factory"
 			 *
 			 * @since 3.2.0
-			 * @param string $modulePath
-			 * @param string $moduleVersion
+			 * @param array $module - массив с информацией о загружаемом модуле,
+			 * пример array('libs/factory/bootstrap', 'factory_bootstrap_406', 'admin'),
+			 * $module[0] - относительный путь к директории модуля
+			 * $module[1] - идентификатор модуля с префиксом 000
+			 * $module[2] - область применения,
+			 * admin - модуль будет загружен только в админ панели,
+			 * public - будет загружен только на фронтенде
+			 * all - модуль будет загружен везде
 			 * @return void
 			 */
 			protected function loadModule($module)
@@ -331,8 +411,12 @@
 					: 'all';
 				
 				if( $scope == 'all' || (is_admin() && $scope == 'admin') || (!is_admin() && $scope == 'public') ) {
-					
-					require $this->plugin_root . '/' . $module[0] . '/boot.php';
+
+					if( !file_exists($this->plugin_root . '/' . $module[0] . '/boot.php') ) {
+						throw new Exception('Module ' . $module[1] . ' is not included.');
+					}
+
+					require_once $this->plugin_root . '/' . $module[0] . '/boot.php';
 					do_action('wbcr_' . $module[1] . '_plugin_created', $this);
 				}
 			}
@@ -360,7 +444,7 @@
 
 				if( $this->is_admin ) {
 					add_action('admin_init', array($this, 'customizePluginRow'), 20);
-					/*add_action('wbcr_factory_400_core_modules_loaded-' . $this->plugin_name, array(
+					/*add_action('wbcr_factory_406_core_modules_loaded-' . $this->plugin_name, array(
 						$this,
 						'modulesLoaded'
 					));*/
@@ -464,7 +548,7 @@
 			{
 				
 				$db_version = $this->getPluginVersionFromDatabase();
-				do_action('wbcr_factory_400_plugin_activation_or_update_' . $this->plugin_name, $force_activation, $db_version, $this);
+				do_action('wbcr_factory_406_plugin_activation_or_update_' . $this->plugin_name, $force_activation, $db_version, $this);
 				
 				// there are not any previous version of the plugin in the past
 				if( !$db_version ) {
@@ -513,7 +597,7 @@
 			 */
 			public function activationHook()
 			{
-				$cancelled = apply_filters('wbcr_factory_400_cancel_plugin_activation_' . $this->plugin_name, false);
+				$cancelled = apply_filters('wbcr_factory_406_cancel_plugin_activation_' . $this->plugin_name, false);
 
 				if( $cancelled ) {
 					return;
@@ -526,14 +610,14 @@
 					}
 				}
 				
-				do_action('wbcr_factory_400_plugin_activation', $this);
-				do_action('wbcr_factory_400_plugin_activation_' . $this->plugin_name, $this);
+				do_action('wbcr_factory_406_plugin_activation', $this);
+				do_action('wbcr_factory_406_plugin_activation_' . $this->plugin_name, $this);
 				
 				// just time to know when the plugin was activated the first time
-				$activated = $this->getOption('factory_400_plugin_activated_' . $this->plugin_name, 0);
+				$activated = $this->getOption('factory_406_plugin_activated_' . $this->plugin_name, 0);
 				
 				if( !$activated ) {
-					$this->updateOption('factory_400_plugin_activated_' . $this->plugin_name, time());
+					$this->updateOption('factory_406_plugin_activated_' . $this->plugin_name, time());
 				}
 			}
 			
@@ -545,14 +629,14 @@
 			 */
 			public function deactivationHook()
 			{
-				$cancelled = apply_filters('wbcr_factory_400_cancel_plugin_deactivation_' . $this->plugin_name, false);
+				$cancelled = apply_filters('wbcr_factory_406_cancel_plugin_deactivation_' . $this->plugin_name, false);
 				
 				if( $cancelled ) {
 					return;
 				}
 				
-				do_action('wbcr_factory_400_plugin_deactivation', $this);
-				do_action('wbcr_factory_400_plugin_deactivation_' . $this->plugin_name, $this);
+				do_action('wbcr_factory_406_plugin_deactivation', $this);
+				do_action('wbcr_factory_406_plugin_deactivation_' . $this->plugin_name, $this);
 				
 				if( !empty($this->activator_class) ) {
 					foreach((array)$this->activator_class as $activator_class) {
@@ -632,10 +716,10 @@
 				}
 				
 				// just time to know when the plugin was activated the first time
-				$activated = $this->getOption('factory_400_plugin_activated_' . $this->plugin_name, 0);
+				$activated = $this->getOption('factory_406_plugin_activated_' . $this->plugin_name, 0);
 
 				if( !$activated ) {
-					$this->updateOption('factory_400_plugin_activated_' . $this->plugin_name, time());
+					$this->updateOption('factory_406_plugin_activated_' . $this->plugin_name, time());
 				}
 			}
 			
@@ -688,7 +772,7 @@
 					return;
 				}
 				
-				$messages = apply_filters('wbcr_factory_400_plugin_row_' . $this->plugin_name, array(), $file, $plugin_data);
+				$messages = apply_filters('wbcr_factory_406_plugin_row_' . $this->plugin_name, array(), $file, $plugin_data);
 				
 				// if nothign to show then, use default handle
 				/*if( count($messages) == 0 ) {
@@ -818,12 +902,12 @@
 			
 			public function newScriptList()
 			{
-				return new Wbcr_Factory400_ScriptList($this);
+				return new Wbcr_Factory406_ScriptList($this);
 			}
 			
 			public function newStyleList()
 			{
-				return new Wbcr_Factory400_StyleList($this);
+				return new Wbcr_Factory406_StyleList($this);
 			}
 		}
 	}

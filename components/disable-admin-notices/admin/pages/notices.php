@@ -11,13 +11,13 @@
 		exit;
 	}
 
-	class WDN_NoticesPage extends Wbcr_FactoryPages401_ImpressiveThemplate {
+	class WDN_NoticesPage extends Wbcr_FactoryPages407_ImpressiveThemplate {
 
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages401_AdminPage
+		 * @see FactoryPages407_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -26,9 +26,9 @@
 		public $page_menu_dashicon = 'dashicons-testimonial';
 
 		/**
-		 * @param Wbcr_Factory400_Plugin $plugin
+		 * @param Wbcr_Factory406_Plugin $plugin
 		 */
-		public function __construct(Wbcr_Factory400_Plugin $plugin)
+		public function __construct(Wbcr_Factory406_Plugin $plugin)
 		{
 			$this->menu_title = __('Hide admin notices', 'disable-admin-notices');
 
@@ -50,11 +50,29 @@
 				: __('General', 'disable-admin-notices');
 		}
 
+		/**
+		 * Requests assets (js and css) for the page.
+		 *
+		 * @see Wbcr_FactoryPages407_AdminPage
+		 *
+		 * @since 1.0.0
+		 * @return void
+		 */
+		public function assets($scripts, $styles)
+		{
+			parent::assets($scripts, $styles);
+
+			// Add Clearfy styles for HMWP pages
+			if( defined('WBCR_CLEARFY_PLUGIN_ACTIVE') ) {
+				$this->styles->add(WCL_PLUGIN_URL . '/admin/assets/css/general.css');
+			}
+		}
+
 
 		/**
 		 * We register notifications for some actions
 		 * @param array $notices
-		 * @param Wbcr_Factory400_Plugin $plugin
+		 * @param Wbcr_Factory406_Plugin $plugin
 		 * @return array
 		 */
 		public function actionsNotice($notices)
@@ -73,7 +91,7 @@
 					'wbcr_dan_code' => 'interal_error'
 				),
 				'type' => 'danger',
-				'message' => __('An error occurred while trying to delete comments. Internal error occured. Please try again later.', 'factory_pages_401')
+				'message' => __('An error occurred while trying to delete comments. Internal error occured. Please try again later.', 'factory_pages_407')
 			);*/
 
 			return $notices;

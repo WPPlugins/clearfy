@@ -13,13 +13,13 @@
 	if( !defined('ABSPATH') ) {
 		exit;
 	}
-	if( !class_exists('Wbcr_Factory400_AssetsList') ) {
+	if( !class_exists('Wbcr_Factory406_AssetsList') ) {
 		/**
 		 * Assets List
 		 *
 		 * @since 1.0.0
 		 */
-		class Wbcr_Factory400_AssetsList {
+		class Wbcr_Factory406_AssetsList {
 
 			protected $all = array();
 			public $header_place = array();
@@ -29,15 +29,15 @@
 			protected $default_place;
 
 			/**
-			 * @var Wbcr_Factory400_Plugin
+			 * @var Wbcr_Factory406_Plugin
 			 */
 			protected $plugin;
 
 			/**
-			 * @param Wbcr_Factory400_Plugin $plugin
+			 * @param Wbcr_Factory406_Plugin $plugin
 			 * @param bool $defaultIsFooter
 			 */
-			public function __construct(Wbcr_Factory400_Plugin $plugin, $defaultIsFooter = true)
+			public function __construct(Wbcr_Factory406_Plugin $plugin, $defaultIsFooter = true)
 			{
 				$this->plugin = $plugin;
 

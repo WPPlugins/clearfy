@@ -12,7 +12,7 @@
 		exit;
 	}
 
-	class WDN_ConfigHideNotices extends Wbcr_FactoryClearfy200_Configurate {
+	class WDN_ConfigHideNotices extends Wbcr_FactoryClearfy203_Configurate {
 
 		public function registerActionsAndFilters()
 		{
@@ -235,6 +235,10 @@
 								$class_name = get_class($class);
 								$method_name = $callback['function'][1];
 								$uniq_id2 = md5($class_name . ':' . $method_name);
+
+								if( strpos($class_name, 'Wbcr_FactoryNotices') !== false ) {
+									continue;
+								}
 							}
 						}
 						//838339d1a188e17fec838c2df3058603
@@ -281,12 +285,40 @@
 					unset($wp_filter['user_admin_notices']);
 				}
 			} elseif( isset($wp_filter['admin_notices']) ) {
-				unset($wp_filter['admin_notices']);
+				foreach($wp_filter['admin_notices']->callbacks as $f_key => $f) {
+					foreach($f as $c_name => $clback) {
+						if( is_array($clback['function']) && sizeof($clback['function']) == 2 ) {
+							$class = $clback['function'][0];
+							if( is_object($class) ) {
+								$class_name = get_class($class);
+								if( strpos($class_name, 'Wbcr_FactoryNotices') !== false ) {
+									continue;
+								}
+							}
+						}
+
+						unset($wp_filter['admin_notices']->callbacks[$f_key][$c_name]);
+					}
+				}
+
+				unset($f_key);
+				unset($f);
 			}
 			if( isset($wp_filter['all_admin_notices']) ) {
-				unset($wp_filter['all_admin_notices']);
+				foreach($wp_filter['all_admin_notices']->callbacks as $f_key => $f) {
+					foreach($f as $c_name => $clback) {
+						#Fix for Divi theme
+						if( $c_name != 'et_pb_export_layouts_interface' ) {
+							unset($wp_filter['all_admin_notices']->callbacks[$f_key][$c_name]);
+						}
+					}
+				}
+
+				unset($f_key);
+				unset($f);
 			}
 		}
+
 
 		/**
 		 * Get excerpt from string
@@ -296,7 +328,7 @@
 		 * @param Integer $maxLength Maximum length the excerpt may be
 		 * @return String excerpt
 		 */
-		function getExcerpt($str, $startPos = 0, $maxLength = 100)
+		public function getExcerpt($str, $startPos = 0, $maxLength = 100)
 		{
 			if( strlen($str) > $maxLength ) {
 				$excerpt = substr($str, $startPos, $maxLength - 3);

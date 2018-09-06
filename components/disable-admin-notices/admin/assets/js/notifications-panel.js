@@ -10,6 +10,7 @@
 
 	$(document).ready(function() {
 		$(document).on('click', '.wbcr-han-panel-restore-notify-link', function() {
+
 			var self = $(this),
 				noticeID = $(this).data('notice-id'),
 				counterEl = $('.wbcr-han-adminbar-counter');

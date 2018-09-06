@@ -14,9 +14,9 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_FactoryForms400_Html') ) {
+	if( !class_exists('Wbcr_FactoryForms407_Html') ) {
 
-		class Wbcr_FactoryForms400_Html extends Wbcr_FactoryForms400_CustomElement {
+		class Wbcr_FactoryForms407_Html extends Wbcr_FactoryForms407_CustomElement {
 
 			public $type = 'html';
 

@@ -4,8 +4,8 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_Factory400_Plugin') ) {
-		class Wbcr_Factory400_Request {
+	if( !class_exists('Wbcr_Factory406_Request') ) {
+		class Wbcr_Factory406_Request {
 
 			/**
 			 * @param null $param

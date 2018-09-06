@@ -12,7 +12,7 @@
 		exit;
 	}
 
-	class WbcrUpm_ConfigUpdates extends Wbcr_FactoryClearfy200_Configurate {
+	class WbcrUpm_ConfigUpdates extends Wbcr_FactoryClearfy203_Configurate {
 
 		public function registerActionsAndFilters()
 		{
@@ -110,6 +110,10 @@
 			$core_updates = $this->getOption('wp_update_core') == 'disable_core_updates';
 			$plugins_updates = $this->getOption('plugin_updates') == 'disable_plugin_updates';
 			$themes_updates = $this->getOption('theme_updates') == 'disable_theme_updates';
+
+			if( !is_object($event) || empty($event->hook) ) {
+				return $event;
+			}
 
 			switch( $event->hook ) {
 				case 'wp_version_check':

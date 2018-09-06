@@ -13,21 +13,21 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_Factory400_Activator') ) {
+	if( !class_exists('Wbcr_Factory406_Activator') ) {
 		/**
 		 * Plugin Activator
 		 *
 		 * @since 1.0.0
 		 */
-		abstract class Wbcr_Factory400_Activator {
+		abstract class Wbcr_Factory406_Activator {
 
 			/**
 			 * Curent plugin.
-			 * @var Wbcr_Factory400_Plugin
+			 * @var Wbcr_Factory406_Plugin
 			 */
 			public $plugin;
 
-			public function __construct(Wbcr_Factory400_Plugin $plugin)
+			public function __construct(Wbcr_Factory406_Plugin $plugin)
 			{
 				$this->plugin = $plugin;
 			}

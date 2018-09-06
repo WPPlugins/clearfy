@@ -14,9 +14,9 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_FactoryPages401_Page') ) {
+	if( !class_exists('Wbcr_FactoryPages407_Page') ) {
 
-		class Wbcr_FactoryPages401_Page {
+		class Wbcr_FactoryPages407_Page {
 
 			/**
 			 * Page id used to call.
@@ -26,7 +26,7 @@
 
 			/**
 			 * Current Factory Plugin.
-			 * @var Wbcr_Factory400_Plugin
+			 * @var Wbcr_Factory406_Plugin
 			 */
 			public $plugin;
 
@@ -37,10 +37,10 @@
 
 
 			/**
-			 * @param Wbcr_Factory400_Plugin $plugin
+			 * @param Wbcr_Factory406_Plugin $plugin
 			 * @throws Exception
 			 */
-			public function __construct(Wbcr_Factory400_Plugin $plugin)
+			public function __construct(Wbcr_Factory406_Plugin $plugin)
 			{
 				$this->plugin = $plugin;
 
