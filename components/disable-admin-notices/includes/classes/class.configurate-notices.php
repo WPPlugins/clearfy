@@ -307,10 +307,24 @@
 			if( isset($wp_filter['all_admin_notices']) ) {
 				foreach($wp_filter['all_admin_notices']->callbacks as $f_key => $f) {
 					foreach($f as $c_name => $clback) {
-						#Fix for Divi theme
-						if( $c_name != 'et_pb_export_layouts_interface' ) {
-							unset($wp_filter['all_admin_notices']->callbacks[$f_key][$c_name]);
+						if( is_array($clback['function']) && sizeof($clback['function']) == 2 ) {
+							$class = $clback['function'][0];
+							if( is_object($class) ) {
+								$class_name = get_class($class);
+
+								#Fix for Learn dash
+								if( $class_name == 'Learndash_Admin_Menus_Tabs' ) {
+									continue;
+								}
+							}
 						}
+
+						#Fix for Divi theme
+						if( $c_name == 'et_pb_export_layouts_interface' ) {
+							continue;
+						}
+
+						unset($wp_filter['all_admin_notices']->callbacks[$f_key][$c_name]);
 					}
 				}
 

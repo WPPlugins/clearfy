@@ -91,7 +91,7 @@
 			$current_url = add_query_arg(array('wbcr_assets_manager' => 1));
 
 			$menu_items['assetsManager'] = array(
-				'title' => __('Script Manager', 'gonzales') . ' (Beta)',
+				'title' => '<span class="dashicons dashicons-list-view"></span> ' . __('Script Manager', 'gonzales'),
 				'href' => $current_url
 			);
 
@@ -111,7 +111,7 @@
 
 			$args = array(
 				'id' => 'assetsManager',
-				'title' => __('Script Manager', 'gonzales') . ' (Beta)',
+				'title' => __('Script Manager', 'gonzales'),
 				'href' => $current_url
 			);
 			$wp_admin_bar->add_node($args);
@@ -447,7 +447,7 @@
 
 				$this->updateOption('assets_manager_options', $options);
 
-				// todo: test cache control
+				// todo: создать отдельный файл для сброса кеша и перенести этот код туда
 				if( function_exists('w3tc_pgcache_flush') ) {
 					w3tc_pgcache_flush();
 				} elseif( function_exists('wp_cache_clear_cache') ) {

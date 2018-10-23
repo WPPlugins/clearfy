@@ -42,10 +42,21 @@
 			return self::$app;
 		}
 
+		// todo: перенести этот медот в фреймворк
 		protected function setTextDomain()
 		{
 			// Localization plugin
-			load_plugin_textdomain('clearfy', false, dirname(WCL_PLUGIN_BASE) . '/languages/');
+			//load_plugin_textdomain('clearfy', false, dirname(WCL_PLUGIN_BASE) . '/languages/');
+
+			$domain = 'clearfy';
+			$locale = apply_filters('plugin_locale', is_admin()
+				? get_user_locale()
+				: get_locale(), $domain);
+			$mofile = $domain . '-' . $locale . '.mo';
+
+			if( !load_textdomain($domain, WCL_PLUGIN_DIR . '/languages/' . $mofile) ) {
+				load_muplugin_textdomain($domain);
+			}
 		}
 
 		protected function initActivation()
@@ -302,7 +313,7 @@
 				$this->updateOption('deactive_preinstall_components', $deactivate_components);
 			}
 
-			do_action('wbcr_clearfy_activated_component', $component_name);
+			//do_action('wbcr/clearfy/activated_component', $component_name);
 
 			return true;
 		}

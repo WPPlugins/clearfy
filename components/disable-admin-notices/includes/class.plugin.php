@@ -82,10 +82,21 @@
 				return self::$app;
 			}
 
+			// todo: перенести этот медот в фреймворк
 			protected function setTextDomain()
 			{
 				// Localization plugin
-				load_plugin_textdomain('disable-admin-notices', false, dirname(WDN_PLUGIN_BASE) . '/languages/');
+				//load_plugin_textdomain('disable-admin-notices', false, dirname(WCL_PLUGIN_BASE) . '/languages/');
+
+				$domain = 'disable-admin-notices';
+				$locale = apply_filters('plugin_locale', is_admin()
+					? get_user_locale()
+					: get_locale(), $domain);
+				$mofile = $domain . '-' . $locale . '.mo';
+
+				if( !load_textdomain($domain, WDN_PLUGIN_DIR . '/languages/' . $mofile) ) {
+					load_muplugin_textdomain($domain);
+				}
 			}
 			
 			protected function setModules()
