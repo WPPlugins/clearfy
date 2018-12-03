@@ -12,13 +12,13 @@
 	}
 
 
-	class WbcrCmp_DeleteCommentsPage extends Wbcr_FactoryPages407_ImpressiveThemplate {
+	class WbcrCmp_DeleteCommentsPage extends Wbcr_FactoryClearfy206_PageBase {
 
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages407_AdminPage
+		 * @see FactoryPages410_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -27,11 +27,16 @@
 		public $type = "page";
 		public $page_parent_page = "comments";
 		public $page_menu_dashicon = 'dashicons-testimonial';
+		/**
+		 * Доступена для мультисайтов
+		 * @var bool
+		 */
+		public $available_for_multisite = true;
 
 		/**
-		 * @param Wbcr_Factory406_Plugin $plugin
+		 * @param Wbcr_Factory409_Plugin $plugin
 		 */
-		public function __construct(Wbcr_Factory406_Plugin $plugin)
+		public function __construct(Wbcr_Factory409_Plugin $plugin)
 		{
 			$this->menu_title = __('Comments cleaner', 'comments-plus');
 
@@ -39,29 +44,11 @@
 		}
 
 		/**
-		 * Requests assets (js and css) for the page.
-		 *
-		 * @see Wbcr_FactoryPages407_AdminPage
-		 *
-		 * @since 1.0.0
-		 * @return void
-		 */
-		public function assets($scripts, $styles)
-		{
-			parent::assets($scripts, $styles);
-
-			// Add Clearfy styles for HMWP pages
-			if( defined('WBCR_CLEARFY_PLUGIN_ACTIVE') ) {
-				$this->styles->add(WCL_PLUGIN_URL . '/admin/assets/css/general.css');
-			}
-		}
-
-		/**
 		 * We register notifications for some actions
 		 *
-		 * @see libs\factory\pages\themplates\FactoryPages407_ImpressiveThemplate
+		 * @see libs\factory\pages\themplates\FactoryPages410_ImpressiveThemplate
 		 * @param $notices
-		 * @param Wbcr_Factory406_Plugin $plugin
+		 * @param Wbcr_Factory409_Plugin $plugin
 		 * @return array
 		 */
 		public function getActionNotices($notices)
@@ -86,16 +73,69 @@
 
 			return $notices;
 		}
+		
+		public function getStats()
+		{
+			if( WCM_Plugin::app()->isNetworkActive() ) {
+				$stats = $this->getMultisiteStats();
+			} else {
+				$stats = $this->getSiteStats();
+			}
 
-		/**
-		 * Prints the content of the page
-		 *
-		 * @see libs\factory\pages\themplates\FactoryPages407_ImpressiveThemplate
-		 */
-		public function showPageContent()
+			return $stats;
+		}
+
+		public function getMultisiteStats()
+		{
+			$stats = array();
+			foreach(WCM_Plugin::app()->getActiveSites() as $site) {
+				switch_to_blog($site->blog_id);
+				$site_stats = $this->getSiteStats();
+				$stats = $this->mergeStats($stats, $site_stats);
+				restore_current_blog();
+			}
+
+			return $stats;
+		}
+		
+		public function mergeStats($current_stats, $new_stats)
+		{
+			if( !isset($current_stats['stat_data']) ) {
+				$current_stats['stat_data'] = $new_stats['stat_data'];
+			} else {
+				$comment_fields = array('total_comments', 'order_notes_count', 'spamcount', 'unpcount', 'trashcount');
+				foreach($comment_fields as $comment_field) {
+					if( is_null($current_stats['stat_data'][0]->$comment_field) ) {
+						$current_stats['stat_data'][0]->$comment_field = 0;
+					}
+					if( is_null($new_stats['stat_data'][0]->$comment_field) ) {
+						$new_stats['stat_data'][0]->$comment_field = 0;
+					}
+					if( $new_stats['stat_data'][0]->$comment_field ) {
+						$current_stats['stat_data'][0]->$comment_field = $current_stats['stat_data'][0]->$comment_field + $new_stats['stat_data'][0]->$comment_field;
+					}
+				}
+			}
+			
+			if( !isset($current_stats['post_types']) ) {
+				$current_stats['post_types'] = $new_stats['post_types'];
+			} else {
+				foreach($new_stats['post_types'] as $post_type_key => $post_type) {
+					if( array_key_exists($post_type_key, $current_stats['post_types']) ) {
+						$current_stats['post_types'][$post_type_key]['comments_count'] += $new_stats['post_types'][$post_type_key]['comments_count'];
+					} else {
+						$current_stats['post_types'][$post_type_key] = $new_stats['post_types'][$post_type_key];
+					}
+				}
+			}
+			
+			return $current_stats;
+		}
+		
+		
+		public function getSiteStats()
 		{
 			global $wpdb;
-
 			$stat_data = $wpdb->get_results("SELECT count(*) as total_comments,
 						SUM(comment_type='order_note') as order_notes_count,
 						SUM(comment_approved='spam') as spamcount,
@@ -123,6 +163,23 @@
 
 				$post_types[$type_name] = array('label' => $type->label, 'comments_count' => $comments_count);
 			}
+
+			return array(
+				'stat_data' => $stat_data,
+				'post_types' => $post_types
+			);
+		}
+
+		/**
+		 * Prints the content of the page
+		 *
+		 * @see libs\factory\pages\themplates\FactoryPages410_ImpressiveThemplate
+		 */
+		public function showPageContent()
+		{
+			$stats = $this->getStats();
+			$stat_data = $stats['stat_data'];
+			$post_types = $stats['post_types'];
 
 			?>
 			<script>
@@ -244,69 +301,122 @@
 		}
 
 		/**
+		 * @return bool
+		 */
+		protected function deleteAllComments()
+		{
+			global $wpdb;
+			$delete_order_notes = $this->request->post('wbcr_cmp_delete_order_notes', false, 'intval');
+
+			if( $wpdb->query("TRUNCATE $wpdb->commentmeta") != false ) {
+				$delete_all_sql = "TRUNCATE $wpdb->comments";
+				if( class_exists('WooCommerce') ) {
+					if( !$delete_order_notes ) {
+						$delete_all_sql = "DELETE FROM $wpdb->comments WHERE comment_type != 'order_note'";
+					}
+				}
+				if( $wpdb->query($delete_all_sql) != false ) {
+					$wpdb->query("UPDATE $wpdb->posts SET comment_count = 0 WHERE post_author != 0");
+					$wpdb->query("OPTIMIZE TABLE $wpdb->commentmeta");
+					$wpdb->query("OPTIMIZE TABLE $wpdb->comments");
+
+					return true;
+				}
+			}
+
+			return false;
+		}
+
+		/**
+		 * @param string $post_type
+		 * @return bool
+		 */
+		protected function deleteCommentsByPostType($post_type = 'post')
+		{
+			global $wpdb;
+
+			$delete_order_notes = $this->request->post('wbcr_cmp_delete_order_notes', false, 'intval');
+
+			$wpdb->query("DELETE cmeta FROM $wpdb->commentmeta cmeta INNER JOIN $wpdb->comments comments ON cmeta.comment_id=comments.comment_ID INNER JOIN $wpdb->posts posts ON comments.comment_post_ID=posts.ID WHERE posts.post_type = '%s'");
+
+			$delete_certain_sql = "DELETE comments FROM $wpdb->comments comments INNER JOIN $wpdb->posts posts ON comments.comment_post_ID=posts.ID WHERE posts.post_type = '%s'";
+
+			if( class_exists('WooCommerce') ) {
+				if( !$delete_order_notes ) {
+					$delete_certain_sql .= " and comment_type != 'order_note'";
+				}
+			}
+
+			$wpdb->query($wpdb->prepare($delete_certain_sql, $post_type));
+			$wpdb->query($wpdb->prepare("UPDATE $wpdb->posts SET comment_count = 0 WHERE post_author != 0 AND post_type = '%s'", $post_type));
+
+			return true;
+		}
+
+		/**
+		 * @param $post_types
+		 * @return bool
+		 */
+		protected function deleteCommentsByPostTypes($post_types)
+		{
+			global $wpdb;
+
+			if( empty($post_types) || !is_array($post_types) ) {
+				return false;
+			}
+
+			foreach($post_types as $post_type) {
+				$this->deleteCommentsByPostType($post_type);
+			}
+
+			$wpdb->query("OPTIMIZE TABLE $wpdb->commentmeta");
+			$wpdb->query("OPTIMIZE TABLE $wpdb->comments");
+
+			return true;
+		}
+
+		/**
 		 * This action deletes all comments from the database without restoring.
 		 */
 		public function deleteAllCommentsAction()
 		{
-			global $wpdb;
 			check_admin_referer($this->getResultId() . '_delete_all_comments');
 
 			if( isset($_POST['wbcr_cmp_delete_all']) ) {
 				$post_types = $this->request->post('wbcr_cmp_post_type', array(), true);
-				$delete_order_notes = $this->request->post('wbcr_cmp_delete_order_notes', false, 'intval');
+
+				$result = false;
 
 				if( empty($post_types) || in_array('all', $post_types) ) {
-					if( $wpdb->query("TRUNCATE $wpdb->commentmeta") != false ) {
-						$delete_all_sql = "TRUNCATE $wpdb->comments";
-
-						if( class_exists('WooCommerce') ) {
-							if( !$delete_order_notes ) {
-								$delete_all_sql = "DELETE FROM $wpdb->comments WHERE comment_type != 'order_note'";
-							}
-						}
-						if( $wpdb->query($delete_all_sql) != false ) {
-							$wpdb->query("UPDATE $wpdb->posts SET comment_count = 0 WHERE post_author != 0");
-							$wpdb->query("OPTIMIZE TABLE $wpdb->commentmeta");
-							$wpdb->query("OPTIMIZE TABLE $wpdb->comments");
-
-							$this->redirectToAction('index', array(
-								'wbcr_cmp_clear_comments' => '1'
-							));
-						} else {
-							$this->redirectToAction('index', array(
-								'wbcr_cmp_clear_comments_error' => '1',
-								'wbcr_cmp_code' => 'interal_error',
-							));
+					if( WCM_Plugin::app()->isNetworkActive() ) {
+						foreach(WCM_Plugin::app()->getActiveSites() as $site) {
+							switch_to_blog($site->blog_id);
+							$result = $this->deleteAllComments();
+							restore_current_blog();
 						}
 					} else {
-						$this->redirectToAction('index', array(
-							'wbcr_cmp_clear_comments_error' => '1',
-							'wbcr_cmp_code' => 'interal_error',
-						));
+						$result = $this->deleteAllComments();
 					}
 				} else {
-
-					// Loop through post_types and remove comments/meta and set posts comment_count to 0
-					foreach($post_types as $delete_post_type) {
-						$wpdb->query("DELETE cmeta FROM $wpdb->commentmeta cmeta INNER JOIN $wpdb->comments comments ON cmeta.comment_id=comments.comment_ID INNER JOIN $wpdb->posts posts ON comments.comment_post_ID=posts.ID WHERE posts.post_type = '$delete_post_type'");
-
-						$delete_certain_sql = "DELETE comments FROM $wpdb->comments comments INNER JOIN $wpdb->posts posts ON comments.comment_post_ID=posts.ID WHERE posts.post_type = '$delete_post_type'";
-
-						if( class_exists('WooCommerce') ) {
-							if( !$delete_order_notes ) {
-								$delete_certain_sql .= " and comment_type != 'order_note'";
-							}
+					if( WCM_Plugin::app()->isNetworkActive() ) {
+						foreach(WCM_Plugin::app()->getActiveSites() as $site) {
+							switch_to_blog($site->blog_id);
+							$result = $this->deleteCommentsByPostTypes($post_types);
+							restore_current_blog();
 						}
-
-						$wpdb->query($delete_certain_sql);
-						$wpdb->query("UPDATE $wpdb->posts SET comment_count = 0 WHERE post_author != 0 AND post_type = '$delete_post_type'");
+					} else {
+						$result = $this->deleteCommentsByPostTypes($post_types);
 					}
-
-					$wpdb->query("OPTIMIZE TABLE $wpdb->commentmeta");
-					$wpdb->query("OPTIMIZE TABLE $wpdb->comments");
-
+				}
+				
+				if( $result ) {
 					$this->redirectToAction('index', array(
 						'wbcr_cmp_clear_comments' => '1'
+					));
+				} else {
+					$this->redirectToAction('index', array(
+						'wbcr_cmp_clear_comments_error' => '1',
+						'wbcr_cmp_code' => 'interal_error',
 					));
 				}
 			}
@@ -321,28 +431,45 @@
 		 */
 		public function deleteComments($type = 0)
 		{
+			if( in_array($type, array('spam', 'trash', 0)) ) {
+				
+				if( WCM_Plugin::app()->isNetworkActive() ) {
+					foreach(WCM_Plugin::app()->getActiveSites() as $site) {
+						switch_to_blog($site->blog_id);
+						$this->deleteCommentsByType($type);
+						restore_current_blog();
+					}
+				} else {
+					$this->deleteCommentsByType($type);
+				}
+
+				$this->redirectToAction('index', array(
+					'wbcr_cmp_clear_comments' => '1'
+				));
+			}
+		}
+
+		/**
+		 * @param int $type
+		 * @return false|int
+		 */
+		private function deleteCommentsByType($type = 0)
+		{
 			global $wpdb;
 
-			if( in_array($type, array('spam', 'trash', 0)) ) {
-				$wpdb->query("DELETE cmeta
-					FROM $wpdb->commentmeta cmeta
-					INNER JOIN $wpdb->comments comments ON cmeta.comment_id=comments.comment_ID
-					WHERE comment_approved='{$type}'");
+			$wpdb->query("DELETE cmeta
+				FROM $wpdb->commentmeta cmeta
+				INNER JOIN {$wpdb->comments} comments ON cmeta.comment_id=comments.comment_ID
+				WHERE comment_approved='{$type}'");
 
-				if( $wpdb->query("DELETE FROM $wpdb->comments WHERE comment_approved='{$type}'") ) {
-					$wpdb->query("OPTIMIZE TABLE $wpdb->comments");
-					$wpdb->query("OPTIMIZE TABLE $wpdb->commentmeta");
+			$res = $wpdb->query("DELETE FROM {$wpdb->comments} WHERE comment_approved='{$type}'");
 
-					$this->redirectToAction('index', array(
-						'wbcr_cmp_clear_comments' => '1'
-					));
-				} else {
-					$this->redirectToAction('index', array(
-						'wbcr_cmp_clear_comments_error' => '1',
-						'wbcr_cmp_code' => 'interal_error',
-					));
-				}
+			if( $res ) {
+				$wpdb->query("OPTIMIZE TABLE {$wpdb->comments}");
+				$wpdb->query("OPTIMIZE TABLE {$wpdb->commentmeta}");
 			}
+
+			return $res;
 		}
 
 		/**

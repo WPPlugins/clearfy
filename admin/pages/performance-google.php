@@ -10,13 +10,13 @@
 		exit;
 	}
 
-	class WCL_PerformanceGooglePage extends WCL_Page {
+	class WCL_PerformanceGooglePage extends Wbcr_FactoryClearfy206_PageBase {
 
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages407_AdminPage
+		 * @see FactoryPages410_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -37,6 +37,8 @@
 		 * @var int
 		 */
 		public $page_menu_position = 20;
+		
+		public $available_for_multisite = true;
 
 		/**
 		 * @param WCL_Plugin $plugin
@@ -52,8 +54,8 @@
 
 		public function afterFormSave()
 		{
-			$ga_cache = $this->getOption('ga_cache');
-			$ga_caos_remove_wp_cron = $this->getOption('ga_caos_remove_wp_cron');
+			$ga_cache = $this->getPopulateOption('ga_cache');
+			$ga_caos_remove_wp_cron = $this->getPopulateOption('ga_caos_remove_wp_cron');
 
 			if( $ga_cache ) {
 				if( !$ga_caos_remove_wp_cron ) {
@@ -76,7 +78,7 @@
 		 * @since 1.0.0
 		 * @return mixed[]
 		 */
-		public function getOptions()
+		public function getPageOptions()
 		{
 			$options = array();
 

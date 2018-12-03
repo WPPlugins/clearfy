@@ -19,22 +19,25 @@
 		return;
 	}
 
-	if( defined('FACTORY_PAGES_407_LOADED') ) {
+	if( defined('FACTORY_PAGES_410_LOADED') ) {
 		return;
 	}
-	define('FACTORY_PAGES_407_LOADED', true);
 
-	define('FACTORY_PAGES_407_DIR', dirname(__FILE__));
-	define('FACTORY_PAGES_407_URL', plugins_url(null, __FILE__));
+	define('FACTORY_PAGES_410_LOADED', true);
+
+	define('FACTORY_PAGES_410_VERSION', '4.1.0');
+
+	define('FACTORY_PAGES_410_DIR', dirname(__FILE__));
+	define('FACTORY_PAGES_410_URL', plugins_url(null, __FILE__));
 
 	if( !defined('FACTORY_FLAT_ADMIN') ) {
 		define('FACTORY_FLAT_ADMIN', true);
 	}
 
-	load_plugin_textdomain('wbcr_factory_pages_407', false, dirname(plugin_basename(__FILE__)) . '/langs');
+	load_plugin_textdomain('wbcr_factory_pages_410', false, dirname(plugin_basename(__FILE__)) . '/langs');
 
-	require(FACTORY_PAGES_407_DIR . '/pages.php');
-	require(FACTORY_PAGES_407_DIR . '/includes/page.class.php');
-	require(FACTORY_PAGES_407_DIR . '/includes/admin-page.class.php');
-	require(FACTORY_PAGES_407_DIR . '/templates/impressive-page.class.php');
+	require(FACTORY_PAGES_410_DIR . '/pages.php');
+	require(FACTORY_PAGES_410_DIR . '/includes/page.class.php');
+	require(FACTORY_PAGES_410_DIR . '/includes/admin-page.class.php');
+	require(FACTORY_PAGES_410_DIR . '/templates/impressive-page.class.php');
 

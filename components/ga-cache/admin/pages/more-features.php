@@ -11,6 +11,6 @@
 		exit;
 	}
 
-	class WGA_MoreFeaturesPage extends Wbcr_FactoryClearfy203_MoreFeaturesPage {
+	class WGA_MoreFeaturesPage extends Wbcr_FactoryClearfy206_MoreFeaturesPage {
 
 	}

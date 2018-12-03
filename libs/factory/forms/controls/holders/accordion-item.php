@@ -14,14 +14,14 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_FactoryForms407_AccordionItemHolder') ) {
+	if( !class_exists('Wbcr_FactoryForms410_AccordionItemHolder') ) {
 
 		/**
 		 * Tab Control Holder
 		 *
 		 * @since 1.0.0
 		 */
-		class Wbcr_FactoryForms407_AccordionItemHolder extends Wbcr_FactoryForms407_Holder {
+		class Wbcr_FactoryForms410_AccordionItemHolder extends Wbcr_FactoryForms410_Holder {
 
 			/**
 			 * A holder type.

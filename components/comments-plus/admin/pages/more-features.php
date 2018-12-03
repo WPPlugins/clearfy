@@ -11,6 +11,6 @@
 		exit;
 	}
 
-	class WbcrCmp_MoreFeaturesPage extends Wbcr_FactoryClearfy203_MoreFeaturesPage {
+	class WbcrCmp_MoreFeaturesPage extends Wbcr_FactoryClearfy206_MoreFeaturesPage {
 
 	}

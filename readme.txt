@@ -3,7 +3,7 @@ Contributors: webcraftic
 Donate link: https://clearfy.pro/pricing/?utm_source=wordpress.org&utm_campaign=wbcr_clearfy&utm_content=repo
 Tags: wp disable, disable comments, disable updates, disable emoji, disable embeds, remove querystrings, disable rest api, bicycles by falbar, remove rss feeds, remove meta generator, yoast seo remove comments, yoast seo, yoast seo breadcrumbs, disable embeds,remove embeds, remove rsd link, dns-prefetch, remove dns-prefetch, meta generator, rsd link, wlw manifest link, remove wlw manifest link, canonical link, remove canonical link, shortlink link, remove shortlink link, emoji, attachment pages, remove attachment pages, rss feeds, disable rss feeds, rest api, disable rest api, remove rest api, clearfy, archives date, post pagination, archives author, hide login errors, recent comments, tag, rpc, xml, xml rpc, xmlrpc, admin bar, remove querystrings, reduce HTTP requests, disable heartbeat, disable revision, heartbeat, revision, clean, optimize, remove rest-api, remove rest-api, remove jquery migrate, html minify, robots.txt editor, plugin updates, disable plugin updates, disable core updates, core updates, enable automatic updates, disable widgets, disable default widgets, remove html comments
 Requires at least: 4.2
-Tested up to: 4.9
+Tested up to: 5.0
 Requires PHP: 5.3
 Stable tag: trunk
 License: GPLv2
@@ -218,7 +218,7 @@ It looks like that there is already has a `robots.txt` file at the root folder o
 
 = Does Clearfy support a multisite (network)? =
 
-No, it does not. If you need this feature, suggest it on our [support forum](https://wordpress.org/support/plugin/clearfy).
+Plugin has support for multisite only in the premium version [learn more](https://clearfy.pro/pricing/).
 
 = Can I ask questions if I have? =
 
@@ -231,13 +231,46 @@ Of course! To do this, email us your wishes with address, which you will find in
 == Screenshots ==
 
 1. Control panel quick start
-2. WordPress Assets manager, dequeue scripts, dequeue styles
-3. Control panel - confirmation of your list of functions
-4. Control panel seo tab
-5. Control panel comments tab
-6. Features
+2. Image optimizer
+3. Plugin components
+4. Update manager
+5. Assets manager
+
 
 == Changelog ==
+= 1.4.6 =
+* Fixed: Bug when license activated [Call to undefined function mime_content_type].
+* Fixed: Disable comments component: [Uncaught Error: Class 'WCTR_Plugin' not found].
+* Fixed: Removed notifications that cannot be dismissed.
+* Fixed: Update manager component: [Notice: Trying to get property of non-object].
+* Fixed: Update manager component: [Warning: Invalid argument supplied].
+
+= 1.4.5 =
+* Fixed: Update manager component: [Undefined index: clearfy]
+
+= 1.4.4 =
+* Fixed: Added compatibility with ithemes sync
+* Fixed: Assets manager: A bug when the interface did not open on the frontend.
+* Fixed: Unlocked multisite support for individual sites. Network management mode, still remained only for premium.
+
+= 1.4.3 =
+* Fixed: Compatibility with W3 total cache
+* Fixed: Compatibility with External Media without Import
+* Fixed: Fatal error when activating plugin
+* Fixed: Removed tab on the page to get premium for free.
+
+= 1.4.2 =
+* Fixed: Errors in the plugin on user requests
+* New: The Updates Manager component has been completely redesigned, many additional functions have been added.
+* New: The Assets Manager component has been completely redesigned, many additional functions have been added.
+* New: Friendly interface
+* New: Step to php 5.3 and above
+* New: Import/export has been moved to the Clearfy Settings page.
+* Added: Multisite support for most components.
+* Added: Compatibility with external components
+* Added: Additional hooks and filters for white label.
+* Added: New components.
+
 = 1.3.184 =
 * Fixed: Critical error with WCL_Helper::minifyHtml()
 * Fixed: Disable rest api
@@ -245,10 +278,7 @@ Of course! To do this, email us your wishes with address, which you will find in
 * Fixed: Translations
 * Fixed: Bug when loading components with Clearfy business
 * Fixed: Added compatibility with Learndash
-* Fixed: Added nl_BE translation
-* Fixed: Added pt_BR translation
-* Fixed: Updated component translations
-* Fixed: Many small bugs fixed
+* Fixed:
 = 1.3.183 =
 * Fixed: Critical error when plugin activate
 * Fixed: Conflict due to the jsMin library

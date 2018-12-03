@@ -11,13 +11,13 @@
 		exit;
 	}
 	
-	class WCL_AdvancedPage extends WCL_Page {
+	class WCL_AdvancedPage extends Wbcr_FactoryClearfy206_PageBase {
 
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages407_AdminPage
+		 * @see FactoryPages410_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -27,6 +27,8 @@
 		public $page_menu_dashicon = 'dashicons-list-view';
 
 		public $page_menu_position = 1;
+		
+		public $available_for_multisite = true;
 
 		/**
 		 * @param WCL_Plugin $plugin
@@ -34,6 +36,7 @@
 		public function __construct(WCL_Plugin $plugin)
 		{
 			$this->menu_title = __('Advanced', 'clearfy');
+			$this->page_menu_short_description = __('Useful tweaks', 'clearfy');
 
 			parent::__construct($plugin);
 
@@ -61,7 +64,7 @@
 		{
 			parent::warningNotice();
 
-			if( !$this->plugin->getOption('revisions_disable') && $this->isPostRevisionConstant() ) {
+			if( !$this->plugin->getPopulateOption('revisions_disable') && $this->isPostRevisionConstant() ) {
 				$this->printWarningNotice(__('Warning! In the wp-config.php file, a constant WP_POST_REVISIONS is found, it determines the number of revisions. Delete it so you can change this value through the admin panel.', 'clearfy'));
 			}
 		}
@@ -72,26 +75,10 @@
 		 * @since 1.0.0
 		 * @return mixed[]
 		 */
-		public function getOptions()
+		public function getPageOptions()
 		{
 
 			$options = array();
-
-			$options[] = array(
-				'type' => 'html',
-				'html' => '<div class="wbcr-clearfy-group-header">' . '<strong>' . __('Clearfy options', 'clearfy') . '</strong>' . '<p>' . __('This group of settings allows you to configure the work of the Clearfy plugin.', 'clearfy') . '</p>' . '</div>'
-			);
-
-			$options[] = array(
-				'type' => 'checkbox',
-				'way' => 'buttons',
-				'name' => 'disable_clearfy_extra_menu',
-				'title' => __('Disable Clearfy extra menu', 'clearfy'),
-				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'grey'),
-				'hint' => __('This setting allows you to disable the additional menu of the Clearfy plugin, in the admin bar. This menu is required to work with the Minify and Combine and Assets Manager components.', 'clearfy'),
-				'default' => false
-			);
-
 
 			$options[] = array(
 				'type' => 'html',

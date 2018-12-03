@@ -14,14 +14,14 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_FactoryForms407_ControlGroupHolder') ) {
+	if( !class_exists('Wbcr_FactoryForms410_ControlGroupHolder') ) {
 
 		/**
 		 * Tab Control Holder
 		 *
 		 * @since 1.0.0
 		 */
-		class Wbcr_FactoryForms407_ControlGroupHolder extends Wbcr_FactoryForms407_ControlHolder {
+		class Wbcr_FactoryForms410_ControlGroupHolder extends Wbcr_FactoryForms410_ControlHolder {
 
 			/**
 			 * A holder type.
@@ -61,7 +61,7 @@
 								continue;
 							}
 
-							$builder = new Wbcr_FactoryForms407_HtmlAttributeBuilder();
+							$builder = new Wbcr_FactoryForms410_HtmlAttributeBuilder();
 
 							$builder->addCssClass('factory-control-group-nav-label');
 							$builder->addCssClass('factory-control-group-nav-label-' . $element->getOption('name'));

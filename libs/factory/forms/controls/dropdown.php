@@ -21,9 +21,9 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_FactoryForms407_DropdownControl') ) {
+	if( !class_exists('Wbcr_FactoryForms410_DropdownControl') ) {
 
-		class Wbcr_FactoryForms407_DropdownControl extends Wbcr_FactoryForms407_Control {
+		class Wbcr_FactoryForms410_DropdownControl extends Wbcr_FactoryForms410_Control {
 
 			public $type = 'dropdown';
 
@@ -127,7 +127,7 @@
 							'url': '<?php echo $data['url'] ?>',
 							'data': <?php echo json_encode( $data['data'] ) ?>,
 							'selected': '<?php echo $value ?>',
-							'emptyList': '<?php echo $this->getOption('empty', __('The list is empty.', 'wbcr_factory_forms_407') ) ?>'
+							'emptyList': '<?php echo $this->getOption('empty', __('The list is empty.', 'wbcr_factory_forms_410') ) ?>'
 						};
 					</script>
 					<?php
@@ -259,7 +259,7 @@
 				}
 
 				$isEmpty = $this->isAjax() || empty($items);
-				$emptyList = $this->getOption('empty', __('- empty -', 'wbcr_factory_forms_407'));
+				$emptyList = $this->getOption('empty', __('- empty -', 'wbcr_factory_forms_410'));
 
 				?>
 
@@ -334,7 +334,7 @@
 							: '';
 						$title = isset($item['title'])
 							? $item['title']
-							: __('- empty -', 'wbcr_factory_forms_407');
+							: __('- empty -', 'wbcr_factory_forms_410');
 
 						$data = isset($item['data'])
 							? $item['data']

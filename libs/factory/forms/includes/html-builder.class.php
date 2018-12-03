@@ -14,13 +14,13 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_FactoryForms407_HtmlAttributeBuilder') ) {
+	if( !class_exists('Wbcr_FactoryForms410_HtmlAttributeBuilder') ) {
 		/**
 		 * Html Attribute Builder
 		 *
 		 * @since 1.0.0
 		 */
-		class Wbcr_FactoryForms407_HtmlAttributeBuilder {
+		class Wbcr_FactoryForms410_HtmlAttributeBuilder {
 
 			/**
 			 * An array to store css classes.

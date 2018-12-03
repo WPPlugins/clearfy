@@ -11,13 +11,13 @@
 		exit;
 	}
 	
-	class WHTM_SettingsPage extends Wbcr_FactoryPages407_ImpressiveThemplate {
+	class WHTM_SettingsPage extends Wbcr_FactoryClearfy206_PageBase {
 		
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see Wbcr_FactoryPages407_AdminPage
+		 * @see Wbcr_FactoryPages410_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -25,11 +25,16 @@
 		public $id = "html_minify"; // Уникальный идентификатор страницы
 		public $page_menu_dashicon = 'dashicons-testimonial'; // Иконка для закладки страницы, дашикон
 		public $page_parent_page = "performance"; // Уникальный идентификатор родительской страницы
+		/**
+		 * Доступена для мультисайтов
+		 * @var bool
+		 */
+		public $available_for_multisite = true;
 
 		/**
-		 * @param Wbcr_Factory406_Plugin $plugin
+		 * @param Wbcr_Factory409_Plugin $plugin
 		 */
-		public function __construct(Wbcr_Factory406_Plugin $plugin)
+		public function __construct(Wbcr_Factory409_Plugin $plugin)
 		{
 			// Заголовок страницы
 			$this->menu_title = __('HTML Minify', 'html-minify');
@@ -60,59 +65,15 @@
 		}
 
 		/**
-		 * Requests assets (js and css) for the page.
-		 *
-		 * @see Wbcr_FactoryPages407_AdminPage
-		 *
-		 * @since 1.0.0
-		 * @return void
-		 */
-		public function assets($scripts, $styles)
-		{
-			parent::assets($scripts, $styles);
-
-			// Add Clearfy styles for HMWP pages
-			if( defined('WBCR_CLEARFY_PLUGIN_ACTIVE') ) {
-				$this->styles->add(WCL_PLUGIN_URL . '/admin/assets/css/general.css');
-			}
-		}
-
-		/**
 		 * Метод должен передать массив опций для создания формы с полями.
 		 * Созданием страницы и формы занимается фреймворк
 		 *
 		 * @since 1.0.0
 		 * @return mixed[]
 		 */
-		public function getOptions()
+		public function getPageOptions()
 		{
-			$options = array();
-
-			$options[] = array(
-				'type' => 'html',
-				'html' => '<div class="wbcr-factory-page-group-header"><strong>' . __('HTML Options', 'html-minify') . '</strong><p>' . __('Ever look at the HTML markup of your website and notice how sloppy and amateurish it looks? The Minify HTML options cleans up sloppy looking markup and minifies, which also speeds up download.', 'html-minify') . '</p></div>'
-			);
-
-			// Переключатель
-			$options[] = array(
-				'type' => 'checkbox',
-				'way' => 'buttons',
-				'name' => 'html_optimize',
-				'title' => __('Optimize HTML Code?', 'html-minify'),
-				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'grey'),
-				'default' => false,
-			);
-
-			// Переключатель
-			$options[] = array(
-				'type' => 'checkbox',
-				'way' => 'buttons',
-				'name' => 'html_keepcomments',
-				'title' => __('Keep HTML comments?', 'html-minify'),
-				'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'grey'),
-				'hint' => __('Enable this if you want HTML comments to remain in the page.', 'html-minify'),
-				'default' => false
-			);
+			$options = wbcr_htm_settings_form_options();
 
 			$formOptions = array();
 			

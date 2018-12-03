@@ -19,7 +19,7 @@
 					
 				}
 			} else {
-				class WGA_PluginFactory extends Wbcr_Factory406_Plugin {
+				class WGA_PluginFactory extends Wbcr_Factory409_Plugin {
 					
 				}
 			}
@@ -28,7 +28,7 @@
 		class WGA_Plugin extends WGA_PluginFactory {
 			
 			/**
-			 * @var Wbcr_Factory406_Plugin
+			 * @var Wbcr_Factory409_Plugin
 			 */
 			private static $app;
 			
@@ -36,6 +36,8 @@
 			 * @var bool
 			 */
 			private $as_addon;
+			
+			private $network_active;
 			
 			/**
 			 * @param string $plugin_path
@@ -46,12 +48,12 @@
 			{
 				$this->as_addon = isset($data['as_addon']);
 				
+				$this->network_active = (is_multisite() && array_key_exists(WGA_PLUGIN_BASE, (array)get_site_option('active_sitewide_plugins')));
+				
 				if( $this->as_addon ) {
-					$plugin_parent = isset($data['plugin_parent'])
-						? $data['plugin_parent']
-						: null;
+					$plugin_parent = isset($data['plugin_parent']) ? $data['plugin_parent'] : null;
 					
-					if( !($plugin_parent instanceof Wbcr_Factory406_Plugin) ) {
+					if( !($plugin_parent instanceof Wbcr_Factory409_Plugin) ) {
 						throw new Exception('An invalid instance of the class was passed.');
 					}
 					
@@ -64,7 +66,6 @@
 					parent::__construct($plugin_path, $data);
 				}
 
-				$this->setTextDomain();
 				$this->setModules();
 				
 				$this->globalScripts();
@@ -73,45 +74,44 @@
 					$this->initActivation();
 					$this->adminScripts();
 				}
+
+				add_action('plugins_loaded', array($this, 'pluginsLoaded'));
 			}
 			
 			/**
-			 * @return Wbcr_Factory406_Plugin
+			 * @return Wbcr_Factory409_Plugin
 			 */
 			public static function app()
 			{
 				return self::$app;
 			}
 
-			// todo: перенести этот медот в фреймворк
-			protected function setTextDomain()
+			public function pluginsLoaded()
 			{
-				// Localization plugin
-				//load_plugin_textdomain('simple-google-analytics', false, dirname(WCL_PLUGIN_BASE) . '/languages/');
-
-				$domain = 'simple-google-analytics';
-				$locale = apply_filters('plugin_locale', is_admin()
-					? get_user_locale()
-					: get_locale(), $domain);
-				$mofile = $domain . '-' . $locale . '.mo';
-
-				if( !load_textdomain($domain, WGA_PLUGIN_DIR . '/languages/' . $mofile) ) {
-					load_muplugin_textdomain($domain);
-				}
+				self::app()->setTextDomain('simple-google-analytics', WGA_PLUGIN_DIR);
 			}
 
 			protected function setModules()
 			{
 				if( !$this->as_addon ) {
 					self::app()->load(array(
-						array('libs/factory/bootstrap', 'factory_bootstrap_406', 'admin'),
-						array('libs/factory/forms', 'factory_forms_407', 'admin'),
-						array('libs/factory/pages', 'factory_pages_407', 'admin'),
-						array('libs/factory/notices', 'factory_notices_405', 'admin'),
-						array('libs/factory/clearfy', 'factory_clearfy_203', 'all')
+						array('libs/factory/bootstrap', 'factory_bootstrap_409', 'admin'),
+						array('libs/factory/forms', 'factory_forms_410', 'admin'),
+						array('libs/factory/pages', 'factory_pages_410', 'admin'),
+						array('libs/factory/notices', 'factory_notices_407', 'admin'),
+						array('libs/factory/clearfy', 'factory_clearfy_206', 'all')
 
 					));
 				}
+			}
+			
+			public function isNetworkActive()
+			{
+				if( $this->network_active ) {
+					return true;
+				}
+
+				return false;
 			}
 
 			protected function initActivation()
@@ -123,6 +123,10 @@
 			private function registerPages()
 			{
 				if( $this->as_addon ) {
+					return;
+				}
+				
+				if( $this->isNetworkActive() and !is_network_admin() ) {
 					return;
 				}
 				self::app()->registerPage('WGA_CachePage', WGA_PLUGIN_DIR . '/admin/pages/ga_cache.php');

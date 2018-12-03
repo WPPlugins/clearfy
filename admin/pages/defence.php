@@ -11,13 +11,13 @@
 		exit;
 	}
 	
-	class WCL_DefencePage extends WCL_Page {
-		
+	class WCL_DefencePage extends Wbcr_FactoryClearfy206_PageBase {
+
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages407_AdminPage
+		 * @see FactoryPages410_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -26,13 +26,16 @@
 		
 		public $page_menu_dashicon = 'dashicons-shield-alt';
 		
+		public $available_for_multisite = true;
+		
 		/**
 		 * @param WCL_Plugin $plugin
 		 */
 		public function __construct(WCL_Plugin $plugin)
 		{
 			$this->menu_title = __('Defence', 'clearfy');
-			
+			$this->page_menu_short_description = __('Protective hacks, privacy', 'clearfy');
+
 			parent::__construct($plugin);
 
 			$this->plugin = $plugin;
@@ -44,7 +47,7 @@
 		 * @since 1.0.0
 		 * @return mixed[]
 		 */
-		public function getOptions()
+		public function getPageOptions()
 		{
 			$options = array();
 			
@@ -82,6 +85,10 @@
 				'hint' => __('A pingback is basically an automated comment that gets created when another blog links to you. A self-pingback is created when you link to an article within your own blog. Pingbacks are essentially nothing more than spam and simply waste resources.', 'clearfy') . '<br><b>Clearfy: </b>' . __('Removes the server responses a reference to the xmlrpc file.', 'clearfy'),
 				'default' => false
 			);
+
+			//block_xml_rpc
+			//disable_xml_rpc_auth
+			//remove_xml_rpc_tag
 
 			$options[] = array(
 				'type' => 'html',
@@ -147,7 +154,7 @@
 				'name' => 'disable_remove_style_version_for_auth_users',
 				'title' => __('Disable remove versions for auth users', 'clearfy') . ' <span class="wbcr-clearfy-recomended-text">(' . __('Recommended', 'clearfy') . ')</span>',
 				'layout' => array('hint-type' => 'icon'),
-				'default' => true
+				'default' => false
 			);
 
 			$options[] = array(
@@ -167,7 +174,7 @@
 				//'cssClass' => 'postbox'
 			);
 
-			return wbcr_factory_406_apply_filters_deprecated('wbcr_clr_defence_form_options', array(
+			return wbcr_factory_409_apply_filters_deprecated('wbcr_clr_defence_form_options', array(
 				$form_options,
 				$this
 			), '1.3.1', 'wbcr_clearfy_defence_form_options');

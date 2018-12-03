@@ -10,13 +10,13 @@
 		exit;
 	}
 
-	class WCL_SeoPage extends WCL_Page {
+	class WCL_SeoPage extends Wbcr_FactoryClearfy206_PageBase {
 
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages407_AdminPage
+		 * @see FactoryPages410_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -26,6 +26,8 @@
 		public $page_menu_dashicon = 'dashicons-star-filled';
 
 		public $page_menu_position = 16;
+		
+		public $available_for_multisite = true;
 
 		/**
 		 * @param WCL_Plugin $plugin
@@ -33,6 +35,7 @@
 		public function __construct(WCL_Plugin $plugin)
 		{
 			$this->menu_title = __('SEO', 'clearfy');
+			$this->page_menu_short_description = __('Additional small fixes SEO', 'clearfy');
 
 			parent::__construct($plugin);
 
@@ -60,7 +63,7 @@
 		 * @since 1.0.0
 		 * @return mixed[]
 		 */
-		public function getOptions()
+		public function getPageOptions()
 		{
 			$options = array();
 

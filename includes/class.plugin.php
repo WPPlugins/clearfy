@@ -11,7 +11,7 @@
 		exit;
 	}
 
-	class WCL_Plugin extends Wbcr_Factory406_Plugin {
+	class WCL_Plugin extends Wbcr_Factory409_Plugin {
 
 		/**
 		 * @var WCL_Plugin
@@ -24,15 +24,48 @@
 
 			parent::__construct($plugin_path, $data);
 
-			$this->setTextDomain();
+			// Freemius
+			require_once(WCL_PLUGIN_DIR . '/includes/freemius/class.storage.php');
+
+			require_once(WCL_PLUGIN_DIR . '/includes/freemius/entities/class.wcl-fs-entity.php');
+			require_once(WCL_PLUGIN_DIR . '/includes/freemius/entities/class.wcl-fs-scope-entity.php');
+			require_once(WCL_PLUGIN_DIR . '/includes/freemius/entities/class.wcl-fs-user.php');
+			require_once(WCL_PLUGIN_DIR . '/includes/freemius/entities/class.wcl-fs-site.php');
+			require_once(WCL_PLUGIN_DIR . '/includes/freemius/entities/class.wcl-fs-plugin-license.php');
+
+			require_once(WCL_PLUGIN_DIR . '/includes/freemius/sdk/FreemiusWordPress.php');
+
+			//todo: перенести синхронизацию лицензии в глобальную область, остальные вызовы только для администратора
+			require_once(WCL_PLUGIN_DIR . '/includes/classes/class.licensing.php');
+			require_once(WCL_PLUGIN_DIR . '/includes/classes/class.package.php');
+
+			if( is_admin() ) {
+				require_once(WCL_PLUGIN_DIR . '/admin/includes/classes/class.option.php');
+				require_once(WCL_PLUGIN_DIR . '/admin/includes/classes/class.group.php');
+
+				require_once(WCL_PLUGIN_DIR . '/admin/activation.php');
+
+				if( defined('DOING_AJAX') && DOING_AJAX ) {
+					require(WCL_PLUGIN_DIR . '/admin/ajax/configurate.php');
+					require(WCL_PLUGIN_DIR . '/admin/ajax/import-settings.php');
+					require(WCL_PLUGIN_DIR . '/admin/ajax/install-addons.php');
+					require(WCL_PLUGIN_DIR . '/admin/ajax/update-package.php');
+					require(WCL_PLUGIN_DIR . '/admin/ajax/check-license.php');
+				}
+
+				require_once(WCL_PLUGIN_DIR . '/admin/includes/compatibility.php');
+				require_once(WCL_PLUGIN_DIR . '/admin/boot.php');
+			}
+
 			$this->setModules();
+
+			if( is_admin() ) {
+				$this->initActivation();
+			}
+
 			$this->setAddons();
 
 			$this->globalScripts();
-
-			if( is_admin() ) {
-				$this->adminScripts();
-			}
 
 			add_action('plugins_loaded', array($this, 'pluginsLoaded'));
 		}
@@ -42,38 +75,20 @@
 			return self::$app;
 		}
 
-		// todo: перенести этот медот в фреймворк
-		protected function setTextDomain()
-		{
-			// Localization plugin
-			//load_plugin_textdomain('clearfy', false, dirname(WCL_PLUGIN_BASE) . '/languages/');
-
-			$domain = 'clearfy';
-			$locale = apply_filters('plugin_locale', is_admin()
-				? get_user_locale()
-				: get_locale(), $domain);
-			$mofile = $domain . '-' . $locale . '.mo';
-
-			if( !load_textdomain($domain, WCL_PLUGIN_DIR . '/languages/' . $mofile) ) {
-				load_muplugin_textdomain($domain);
-			}
-		}
-
 		protected function initActivation()
 		{
 			include_once(WCL_PLUGIN_DIR . '/admin/activation.php');
 			$this->registerActivation('WCL_Activation');
 		}
-		
 
 		protected function setModules()
 		{
 			$this->load(array(
-				array('libs/factory/bootstrap', 'factory_bootstrap_406', 'admin'),
-				array('libs/factory/forms', 'factory_forms_407', 'admin'),
-				array('libs/factory/pages', 'factory_pages_407', 'admin'),
-				array('libs/factory/notices', 'factory_notices_405', 'admin'),
-				array('libs/factory/clearfy', 'factory_clearfy_203', 'all')
+				array('libs/factory/bootstrap', 'factory_bootstrap_409', 'admin'),
+				array('libs/factory/forms', 'factory_forms_410', 'admin'),
+				array('libs/factory/pages', 'factory_pages_410', 'admin'),
+				array('libs/factory/notices', 'factory_notices_407', 'admin'),
+				array('libs/factory/clearfy', 'factory_clearfy_206', 'all')
 			));
 		}
 
@@ -81,7 +96,7 @@
 		{
 			$addons = array();
 
-			if( $this->isActivateComponent('html_minify') && !defined('WGA_PLUGIN_ACTIVE') ) {
+			if( $this->isActivateComponent('html_minify') && !defined('WHTM_PLUGIN_ACTIVE') ) {
 				$addons['html_minify'] = array(
 					'WHTM_Plugin',
 					WCL_PLUGIN_DIR . '/components/html-minify/html-minify.php'
@@ -110,9 +125,9 @@
 				);
 			}
 
-			if( $this->isActivateComponent('updates_manager') && !defined('WUP_PLUGIN_ACTIVE') ) {
+			if( $this->isActivateComponent('updates_manager') && !defined('WUPM_PLUGIN_ACTIVE') ) {
 				$addons['updates_manager'] = array(
-					'WUP_Plugin',
+					'WUPM_Plugin',
 					WCL_PLUGIN_DIR . '/components/updates-manager/webcraftic-updates-manager.php'
 				);
 			}
@@ -124,8 +139,8 @@
 				);
 			}
 
-			if( $this->isActivateComponent('asset_manager') && !defined('WGZ_PLUGIN_ACTIVE') ) {
-				$addons['gonzales'] = array(
+			if( $this->isActivateComponent('assets_manager') && !defined('WGZ_PLUGIN_ACTIVE') ) {
+				$addons['assets_manager'] = array(
 					'WGZ_Plugin',
 					WCL_PLUGIN_DIR . '/components/assets-manager/gonzales.php'
 				);
@@ -145,44 +160,61 @@
 			require_once(WCL_PLUGIN_DIR . '/includes/classes/class.package.php');
 
 			if( !defined('WCL_PLUGIN_DEBUG') || !WCL_PLUGIN_DEBUG ) {
+
 				$package = WCL_Package::instance();
 				$package_addons = $package->getActivedAddons();
-				$addons = array_merge($addons, $package_addons);
+
+				if( !empty($package_addons) ) {
+					$incompatible_addons = array();
+
+					foreach($package_addons as $addon_slug => $addon) {
+						$base_dir = $addon[1];
+
+						if( !empty($base_dir) && file_exists($base_dir) ) {
+							$addon_info = get_file_data($base_dir, array(
+								'Name' => 'Plugin Name',
+								//'Version' => 'Version',
+								'FrameworkVersion' => 'Framework Version',
+							), 'plugin');
+
+							if( !isset($addon_info['FrameworkVersion']) || (rtrim(trim($addon_info['FrameworkVersion'])) != 'FACTORY_409_VERSION') ) {
+								$incompatible_addons[$addon_slug] = array(
+									'title' => $addon_info['Name']
+								);
+							} else {
+								$addons[$addon_slug] = $addon;
+							}
+						}
+					}
+					if( !empty($incompatible_addons) ) {
+						add_filter('wbcr_factory_notices_407_list', function ($notices, $plugin_name) use ($incompatible_addons) {
+							if( $plugin_name != WCL_Plugin::app()->getPluginName() ) {
+								return $notices;
+							}
+
+							$notice_text = '<p>' . __('Some components of Clearfy were suspended', 'clearfy') . ':</p><ul style="padding-left:30px; list-style: circle">';
+							foreach($incompatible_addons as $addon) {
+								$notice_text .= '<li>' . sprintf(__('Component %s is not compatible with the current version of the plugin Clearfy, you must update the component to the latest version.', 'clearfy'), $addon['title']) . '</li>';
+							}
+							$update_components_url = wp_nonce_url($this->getPluginPageUrl('components', array('action' => 'force-update-components')), 'force_update_componetns');
+							$notice_text .= '</ul><p><a href="' . $update_components_url . '" class="button">' . __('Click here to update the components', 'clearfy') . '</a></p>';
+
+							$notices[] = array(
+								'id' => 'clearfy_component_is_not_compatibility',
+								'type' => 'error',
+								'dismissible' => false,
+								'dismiss_expires' => 0,
+								'text' => $notice_text
+							);
+
+							return apply_filters('wbcr_clearfy_admin_notices', $notices);
+						}, 10, 2);
+					}
+				}
+				//$addons = array_merge($addons, $package_addons);
 			}
 
 			$this->loadAddons($addons);
-		}
-
-		private function adminScripts()
-		{
-			require_once(WCL_PLUGIN_DIR . '/admin/includes/classes/class.pages.php');
-			require_once(WCL_PLUGIN_DIR . '/admin/includes/classes/class.option.php');
-			require_once(WCL_PLUGIN_DIR . '/admin/includes/classes/class.group.php');
-
-			require_once(WCL_PLUGIN_DIR . '/admin/activation.php');
-
-			if( defined('DOING_AJAX') && DOING_AJAX && isset($_REQUEST['action']) ) {
-				if( $_REQUEST['action'] == 'wbcr_clearfy_configurate' ) {
-					require(WCL_PLUGIN_DIR . '/admin/ajax/configurate.php');
-				}
-
-				if( $_REQUEST['action'] == 'wbcr_clearfy_import_settings' ) {
-					require(WCL_PLUGIN_DIR . '/admin/ajax/import-settings.php');
-				}
-
-				//if( $_REQUEST['action'] == 'wbcr-clearfy-activate-external-addon' ) {
-				require(WCL_PLUGIN_DIR . '/admin/ajax/install-addons.php');
-				require(WCL_PLUGIN_DIR . '/admin/ajax/update-package.php');
-				//}
-			}
-
-			require_once(WCL_PLUGIN_DIR . '/admin/boot.php');
-			
-			require_once(WCL_PLUGIN_DIR . '/includes/classes/class.licensing.php');
-			require_once(WCL_PLUGIN_DIR . '/includes/classes/class.package.php');
-
-			$this->initActivation();
-			$this->registerPages();
 		}
 
 		private function registerPages()
@@ -191,7 +223,6 @@
 			$this->registerPage('WCL_AdvancedPage', WCL_PLUGIN_DIR . '/admin/pages/advanced.php');
 			$this->registerPage('WCL_PerformancePage', WCL_PLUGIN_DIR . '/admin/pages/performance.php');
 			$this->registerPage('WCL_PerformanceGooglePage', WCL_PLUGIN_DIR . '/admin/pages/performance-google.php');
-			//$this->registerPage('WCL_PerformanceHtmlMinifyPage', WCL_PLUGIN_DIR . '/admin/pages/performance-html-minify.php');
 			$this->registerPage('WCL_ComponentsPage', WCL_PLUGIN_DIR . '/admin/pages/components.php');
 			$this->registerPage('WCL_SeoPage', WCL_PLUGIN_DIR . '/admin/pages/seo.php');
 			$this->registerPage('WCL_DoublePagesPage', WCL_PLUGIN_DIR . '/admin/pages/seo-double-pages.php');
@@ -200,6 +231,16 @@
 
 			if( $this->isActivateComponent('widget_tools') ) {
 				$this->registerPage('WCL_WidgetsPage', WCL_PLUGIN_DIR . '/admin/pages/widgets.php');
+			}
+
+			$this->registerPage('WCL_ClearfySettingsPage', WCL_PLUGIN_DIR . '/admin/pages/clearfy-settings.php');
+
+			if( !defined('WIO_PLUGIN_ACTIVE') ) {
+				$this->registerPage('WCL_ImageOptimizationPage', WCL_PLUGIN_DIR . '/admin/pages/image-optimization.php');
+			}
+
+			if( !defined('WHLP_PLUGIN_ACTIVE') ) {
+				$this->registerPage('WCL_HideLoginPage', WCL_PLUGIN_DIR . '/admin/pages/hide-login-page.php');
 			}
 		}
 
@@ -222,9 +263,12 @@
 
 		public function pluginsLoaded()
 		{
-			/*if( is_admin() ) {
+			$this->setTextDomain('clearfy', WCL_PLUGIN_DIR);
+
+			// todo: проверить страницы, могут ли они быть вызываны позже
+			if( is_admin() ) {
 				$this->registerPages();
-			}*/
+			}
 
 			require_once(WCL_PLUGIN_DIR . '/includes/classes/class.configurate-advanced.php');
 			new WCL_ConfigAdvanced($this);
@@ -235,7 +279,9 @@
 		 */
 		public function currentUserCan()
 		{
-			return current_user_can('manage_options');
+			$permission = $this->isNetworkActive() ? 'manage_network' : 'manage_options';
+
+			return current_user_can($permission);
 		}
 
 		/**
@@ -249,7 +295,11 @@
 				throw new Exception('Attribute component_name must be is string');
 			}
 
-			$deactivate_components = $this->getOption('deactive_preinstall_components', array());
+			$deactivate_components = $this->getPopulateOption('deactive_preinstall_components', array());
+
+			if( !is_array($deactivate_components) ) {
+				$deactivate_components = array();
+			}
 
 			if( $deactivate_components && in_array($component_name, $deactivate_components) ) {
 				return false;
@@ -271,7 +321,7 @@
 
 			do_action('wbcr_clearfy_pre_deactivate_component', $component_name);
 
-			$deactivate_components = $this->getOption('deactive_preinstall_components', array());
+			$deactivate_components = $this->getPopulateOption('deactive_preinstall_components', array());
 
 			if( !empty($deactivate_components) && is_array($deactivate_components) ) {
 				$deactivate_components[] = $component_name;
@@ -280,7 +330,7 @@
 				$deactivate_components[] = $component_name;
 			}
 
-			$this->updateOption('deactive_preinstall_components', $deactivate_components);
+			$this->updatePopulateOption('deactive_preinstall_components', $deactivate_components);
 
 			do_action('wbcr_clearfy_deactivated_component', $component_name);
 
@@ -300,7 +350,7 @@
 
 			do_action('wbcr_clearfy_pre_activate_component', $component_name);
 
-			$deactivate_components = $this->getOption('deactive_preinstall_components', array());
+			$deactivate_components = $this->getPopulateOption('deactive_preinstall_components', array());
 
 			if( !empty($deactivate_components) && is_array($deactivate_components) ) {
 				$index = array_search($component_name, $deactivate_components);
@@ -308,9 +358,9 @@
 			}
 
 			if( empty($deactivate_components) ) {
-				$this->deleteOption('deactive_preinstall_components');
+				$this->deletePopulateOption('deactive_preinstall_components');
 			} else {
-				$this->updateOption('deactive_preinstall_components', $deactivate_components);
+				$this->updatePopulateOption('deactive_preinstall_components', $deactivate_components);
 			}
 
 			//do_action('wbcr/clearfy/activated_component', $component_name);
@@ -348,34 +398,12 @@
 		}
 
 		/**
-		 * Get a link to the official website of the developer
+		 * Возвращает класс для работы с лицензией
 		 *
-		 * @return string|null
+		 * @return WCL_Licensing
 		 */
-		public function getAuthorSiteUrl()
+		public function getLicense()
 		{
-			if( get_locale() == 'ru_RU' ) {
-				return $this->app()->getPluginInfoAttr('author_ru_site_url');
-			}
-
-			return $this->app()->getPluginInfoAttr('author_site_url');
-		}
-
-		/**
-		 * Get a link to the official website of the developer
-		 *
-		 * @param string $page - page address
-		 * @param string $utm_content - from which page or part of the plugin user moved to the site
-		 * @return string
-		 */
-		public function getAuthorSitePageUrl($page, $utm_content = null)
-		{
-			$build_url = $this->getAuthorSiteUrl() . '/' . $page . '/?utm_source=wordpress.org&utm_campaign=' . $this->getPluginName();
-
-			if( !empty($utm_content) ) {
-				$build_url .= '&utm_content=' . $utm_content;
-			}
-
-			return $build_url;
+			return WCL_Licensing::instance();
 		}
 	}

@@ -15,7 +15,7 @@
 	{
 		check_ajax_referer('wbcr_clearfy_ajax_quick_start_nonce', 'security');
 
-		if( !current_user_can('manage_options') ) {
+		if( !WCL_Plugin::app()->currentUserCan() ) {
 			wp_send_json(array('error' => __('You don\'t have enough capability to edit this information.', 'clearfy')));
 		}
 
@@ -27,8 +27,6 @@
 		}
 
 		if( $mode_name != 'reset' ) {
-
-			$update_options = array();
 			$group = WCL_Group::getInstance($mode_name);
 			$mode_options = $group->getOptions();
 
@@ -46,34 +44,20 @@
 					$set_value = $option_value;
 				}
 
-				$update_options[$option_name] = $set_value;
-
-				WCL_Plugin::app()->updateOptions($update_options);
+				WCL_Plugin::app()->updatePopulateOption($option_name, $set_value);
 			}
 		} else {
-			$delete_options = array();
 			$all_options = WCL_Option::getAllOptions();
 
 			if( !empty($all_options) ) {
 				foreach($all_options as $option) {
-					$delete_options[] = $option->getName();
+					WCL_Plugin::app()->deletePopulateOption($option->getName());
 				}
-
-				WCL_Plugin::app()->deleteOptions($delete_options);
 			}
 		}
 
 		if( !$flush_redirect ) {
-			// todo: создать отдельный файл для сброса кеша и перенести этот код туда
-			if( function_exists('w3tc_pgcache_flush') ) {
-				w3tc_pgcache_flush();
-			} elseif( function_exists('wp_cache_clear_cache') ) {
-				wp_cache_clear_cache();
-			} elseif( function_exists('rocket_clean_files') ) {
-				rocket_clean_files(esc_url($_SERVER['HTTP_REFERER']));
-			} else if( isset($GLOBALS['wp_fastest_cache']) && method_exists($GLOBALS['wp_fastest_cache'], 'deleteCache') ) {
-				$GLOBALS['wp_fastest_cache']->deleteCache();
-			}
+			WbcrFactoryClearfy206_Helpers::flushPageCache();
 		}
 
 		do_action('wbcr_clearfy_configurated_quick_mode', $mode_name);

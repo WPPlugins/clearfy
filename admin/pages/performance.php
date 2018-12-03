@@ -10,13 +10,13 @@
 		exit;
 	}
 
-	class WCL_PerformancePage extends WCL_Page {
+	class WCL_PerformancePage extends Wbcr_FactoryClearfy206_PageBase {
 
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages407_AdminPage
+		 * @see FactoryPages410_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -32,6 +32,8 @@
 		 * @var int
 		 */
 		public $page_menu_position = 20;
+		
+		public $available_for_multisite = true;
 
 		/**
 		 * @param WCL_Plugin $plugin
@@ -39,6 +41,7 @@
 		public function __construct(WCL_Plugin $plugin)
 		{
 			$this->menu_title = __('Performance', 'clearfy');
+			$this->page_menu_short_description = __('Optimization js, css, fonts', 'clearfy');
 
 			parent::__construct($plugin);
 
@@ -47,7 +50,7 @@
 
 		public function afterFormSave()
 		{
-			if( $this->getOption('disable_gravatars') ) {
+			if( $this->getPopulateOption('disable_gravatars') ) {
 				update_option('show_avatars', false);
 			} else {
 				update_option('show_avatars', true);
@@ -60,7 +63,7 @@
 		 * @since 1.0.0
 		 * @return mixed[]
 		 */
-		public function getOptions()
+		public function getPageOptions()
 		{
 			$options = array();
 

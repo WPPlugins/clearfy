@@ -15,14 +15,14 @@
 		if( !class_exists('WMAC_PluginFactory') ) {
 			// Этот плагин может быть аддоном плагина Clearfy, если он загружен, как аддон, то мы не подключаем фреймворк,
 			// а наследуем функции фреймворка от плагина Clearfy. Если плагин скомпилирован, как отдельный плагин, то он использует собственный фреймворк для работы.
-			// Константа LOADING_MINIFY_AND_COMBINE_AS_ADDON утсанавливается в классе libs/factory/core/includes/Wbcr_Factory406_Plugin
+			// Константа LOADING_MINIFY_AND_COMBINE_AS_ADDON утсанавливается в классе libs/factory/core/includes/Wbcr_Factory409_Plugin
 
 			if( defined('LOADING_MINIFY_AND_COMBINE_AS_ADDON') ) {
 				class WMAC_PluginFactory {
 					
 				}
 			} else {
-				class WMAC_PluginFactory extends Wbcr_Factory406_Plugin {
+				class WMAC_PluginFactory extends Wbcr_Factory409_Plugin {
 					
 				}
 			}
@@ -31,7 +31,7 @@
 		class WMAC_Plugin extends WMAC_PluginFactory {
 			
 			/**
-			 * @var Wbcr_Factory406_Plugin
+			 * @var Wbcr_Factory409_Plugin
 			 */
 			private static $app;
 			
@@ -50,11 +50,9 @@
 				$this->as_addon = isset($data['as_addon']);
 				
 				if( $this->as_addon ) {
-					$plugin_parent = isset($data['plugin_parent'])
-						? $data['plugin_parent']
-						: null;
+					$plugin_parent = isset($data['plugin_parent']) ? $data['plugin_parent'] : null;
 					
-					if( !($plugin_parent instanceof Wbcr_Factory406_Plugin) ) {
+					if( !($plugin_parent instanceof Wbcr_Factory409_Plugin) ) {
 						throw new Exception('An invalid instance of the class was passed.');
 					}
 
@@ -63,11 +61,12 @@
 				} else {
 					// Если плагин самостоятельный, то записываем в app сслыку на текущий класс
 					self::$app = $this;
+				}
 
+				if( !$this->as_addon ) {
 					parent::__construct($plugin_path, $data);
 				}
 
-				$this->setTextDomain();
 				$this->setModules();
 				$this->globalScripts();
 				
@@ -82,33 +81,43 @@
 			 * Статический метод для быстрого доступа к информации о плагине, а также часто использумых методах.
 			 *
 			 * Пример:
-			 * WMAC_Plugin::app()->getOption()
-			 * WMAC_Plugin::app()->updateOption()
-			 * WMAC_Plugin::app()->deleteOption()
+			 * WMAC_Plugin::app()->getPopulateOption()
+			 * WMAC_Plugin::app()->updatePopulateOption()
+			 * WMAC_Plugin::app()->deletePopulateOption()
 			 * WMAC_Plugin::app()->getPluginName()
 			 *
-			 * @return Wbcr_Factory406_Plugin
+			 * @return Wbcr_Factory409_Plugin
 			 */
 			public static function app()
 			{
 				return self::$app;
 			}
 
-			// todo: перенести этот медот в фреймворк
-			protected function setTextDomain()
+
+			/**
+			 * Выполнение действий после загрузки плагина
+			 * Подключаем все классы оптимизации и запускаем процесс
+			 */
+			public function pluginsLoaded()
 			{
-				// Localization plugin
-				//load_plugin_textdomain('minify-and-combine', false, dirname(WCL_PLUGIN_BASE) . '/languages/');
+				self::app()->setTextDomain('minify-and-combine', WMAC_PLUGIN_DIR);
 
-				$domain = 'minify-and-combine';
-				$locale = apply_filters('plugin_locale', is_admin()
-					? get_user_locale()
-					: get_locale(), $domain);
-				$mofile = $domain . '-' . $locale . '.mo';
+				require_once(WMAC_PLUGIN_DIR . '/includes/classes/class.mac-base.php');
+				require_once(WMAC_PLUGIN_DIR . '/includes/classes/class.mac-cache.php');
+				require_once(WMAC_PLUGIN_DIR . '/includes/classes/class.mac-cache-checker.php');
+				require_once(WMAC_PLUGIN_DIR . '/includes/classes/class.mac-scripts.php');
+				require_once(WMAC_PLUGIN_DIR . '/includes/classes/class.mac-css-min.php');
+				require_once(WMAC_PLUGIN_DIR . '/includes/classes/class.mac-styles.php');
+				require_once(WMAC_PLUGIN_DIR . '/includes/classes/class.mac-main.php');
+				require_once(WMAC_PLUGIN_DIR . '/includes/classes/class.mac-helper.php');
 
-				if( !load_textdomain($domain, WMAC_PLUGIN_DIR . '/languages/' . $mofile) ) {
-					load_muplugin_textdomain($domain);
-				}
+				require_once(WMAC_PLUGIN_DIR . '/includes/classes/ext/php/jsmin.php');
+				require_once(WMAC_PLUGIN_DIR . '/includes/classes/ext/php/yui-php-cssmin-bundled/Colors.php');
+				require_once(WMAC_PLUGIN_DIR . '/includes/classes/ext/php/yui-php-cssmin-bundled/Minifier.php');
+				require_once(WMAC_PLUGIN_DIR . '/includes/classes/ext/php/yui-php-cssmin-bundled/Utils.php');
+
+				$plugin = new WMAC_PluginMain();
+				$plugin->start();
 			}
 
 			/**
@@ -119,13 +128,13 @@
 				if( !$this->as_addon ) {
 					self::app()->load(array(
 						// Модуль отвечает за подключение скриптов и стилей для интерфейса
-						array('libs/factory/bootstrap', 'factory_bootstrap_406', 'admin'),
+						array('libs/factory/bootstrap', 'factory_bootstrap_409', 'admin'),
 						// Модуль отвечает за создание форм и полей
-						array('libs/factory/forms', 'factory_forms_407', 'admin'),
+						array('libs/factory/forms', 'factory_forms_410', 'admin'),
 						// Модуль отвечает за создание шаблонов страниц плагина
-						array('libs/factory/pages', 'factory_pages_407', 'admin'),
+						array('libs/factory/pages', 'factory_pages_410', 'admin'),
 						// Модуль в котором хранится общий функционал плагина Clearfy и его аддонов
-						array('libs/factory/clearfy', 'factory_clearfy_203', 'all')
+						array('libs/factory/clearfy', 'factory_clearfy_206', 'all')
 					));
 				}
 			}
@@ -162,30 +171,6 @@
 				//require(WMAC_PLUGIN_DIR . '/includes/classes/class.configurate-comments.php');
 				//new WMAC_ConfigComments(self::$app);
 				require_once(WMAC_PLUGIN_DIR . '/includes/boot.php');
-			}
-
-			/**
-			 * Выполнение действий после загрузки плагина
-			 * Подключаем все классы оптимизации и запускаем процесс
-			 */
-			public function pluginsLoaded()
-			{
-				require_once(WMAC_PLUGIN_DIR . '/includes/classes/class.mac-base.php');
-				require_once(WMAC_PLUGIN_DIR . '/includes/classes/class.mac-cache.php');
-				require_once(WMAC_PLUGIN_DIR . '/includes/classes/class.mac-cache-checker.php');
-				require_once(WMAC_PLUGIN_DIR . '/includes/classes/class.mac-scripts.php');
-				require_once(WMAC_PLUGIN_DIR . '/includes/classes/class.mac-css-min.php');
-				require_once(WMAC_PLUGIN_DIR . '/includes/classes/class.mac-styles.php');
-				require_once(WMAC_PLUGIN_DIR . '/includes/classes/class.mac-main.php');
-				require_once(WMAC_PLUGIN_DIR . '/includes/classes/class.mac-helper.php');
-
-				require_once(WMAC_PLUGIN_DIR . '/includes/classes/ext/php/jsmin.php');
-				require_once(WMAC_PLUGIN_DIR . '/includes/classes/ext/php/yui-php-cssmin-bundled/Colors.php');
-				require_once(WMAC_PLUGIN_DIR . '/includes/classes/ext/php/yui-php-cssmin-bundled/Minifier.php');
-				require_once(WMAC_PLUGIN_DIR . '/includes/classes/ext/php/yui-php-cssmin-bundled/Utils.php');
-
-				$plugin = new WMAC_PluginMain();
-				$plugin->start();
 			}
 		}
 	}

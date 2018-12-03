@@ -126,7 +126,7 @@
 
 	/**
 	 * @param $form
-	 * @param $page FactoryPages407_ImpressiveThemplate
+	 * @param $page FactoryPages410_ImpressiveThemplate
 	 * @return mixed
 	 */
 	function wbcr_ga_additionally_form_options($form, $page)

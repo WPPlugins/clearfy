@@ -14,60 +14,60 @@
 	if( !defined('ABSPATH') ) {
 		exit;
 	}
+	
+	define('WGA_PLUGIN_VERSION', '3.0.1');
+	
+	define('WGA_PLUGIN_DIR', dirname(__FILE__));
+	define('WGA_PLUGIN_BASE', plugin_basename(__FILE__));
+	define('WGA_PLUGIN_URL', plugins_url(null, __FILE__));
 
-	// If the plugin is already in use, as an add-on or has already been installed.
-	$conflict_error = defined('WGA_PLUGIN_ACTIVE') || (defined('WCL_PLUGIN_ACTIVE') && !defined('LOADING_GA_CACHE_AS_ADDON'));
-
-	// If the user is using an old version of Wordpress
-	$old_wp_version_error = version_compare(get_bloginfo('version'), '4.2.0') <= 0;
-
-	if( $conflict_error || $old_wp_version_error ) {
-		function wbcr_ga_admin_notice_error()
-		{
-			global $conflict_error, $old_wp_version_error;
-
-			if( $conflict_error ) {
-				?>
-				<div class="notice notice-error">
-					<p><?php _e('We found that you have the "Clearfy - disable unused features" plugin installed, this plugin already has Google Analytics cache functions, so you can deactivate plugin "Google Analytics Cache"!', 'simple-google-analytics'); ?></p>
-				</div>
-			<?php
-			}
-
-			if( $old_wp_version_error ) {
-				?>
-				<div class="notice notice-error">
-					<p><?php _e('You use the old version of Wordpress to use the <b>Webcraftic Local Google Analytics (Old name: Simple Google Analytics)</b> plugin, you must upgrade your Wordpress to the minimum version 4.2!', 'simple-google-analytics'); ?></p>
-				</div>
-			<?php
-			}
-		}
-
-		add_action('admin_notices', 'wbcr_ga_admin_notice_error');
-	} else {
-
-		define('WGA_PLUGIN_ACTIVE', true);
-		define('WGA_PLUGIN_DIR', dirname(__FILE__));
-		define('WGA_PLUGIN_BASE', plugin_basename(__FILE__));
-		define('WGA_PLUGIN_URL', plugins_url(null, __FILE__));
-
-		if( !defined('LOADING_GA_CACHE_AS_ADDON') ) {
-			require_once(WGA_PLUGIN_DIR . '/libs/factory/core/boot.php');
-		}
-
-		require_once(WGA_PLUGIN_DIR . '/includes/class.plugin.php');
-
-		if( !defined('LOADING_GA_CACHE_AS_ADDON') ) {
-
-			new WGA_Plugin(__FILE__, array(
-				'prefix' => 'wbcr_gac_',
-				'plugin_name' => 'wbcr_gac',
-				'plugin_title' => __('Webcraftic Local Google Analytics', 'simple-google-analytics'),
-				'plugin_version' => '3.0.1',
-				'required_php_version' => '5.2',
-				'required_wp_version' => '4.2',
-				'plugin_build' => 'free',
-				//'updates' => WGA_PLUGIN_DIR . '/updates/'
-			));
-		}
+	
+	
+	if( !defined('LOADING_GA_CACHE_AS_ADDON') ) {
+		require_once(WGA_PLUGIN_DIR . '/libs/factory/core/includes/check-compatibility.php');
+		require_once(WGA_PLUGIN_DIR . '/libs/factory/clearfy/includes/check-clearfy-compatibility.php');
 	}
+	
+	$plugin_info = array(
+		'prefix' => 'wbcr_gac_',
+		'plugin_name' => 'wbcr_gac',
+		'plugin_title' => __('Webcraftic Local Google Analytics', 'simple-google-analytics'),
+		'plugin_version' => WGA_PLUGIN_VERSION,
+		'plugin_build' => 'free',
+		//'updates' => WGA_PLUGIN_DIR . '/updates/'
+	);
+	
+	/**
+	 * Проверяет совместимость с Wordpress, php и другими плагинами.
+	 */
+	$compatibility = new Wbcr_FactoryClearfy_Compatibility(array_merge($plugin_info, array(
+		'plugin_already_activate' => defined('WGA_PLUGIN_ACTIVE'),
+		'plugin_as_component' => defined('LOADING_GA_CACHE_AS_ADDON'),
+		'plugin_dir' => WGA_PLUGIN_DIR,
+		'plugin_base' => WGA_PLUGIN_BASE,
+		'plugin_url' => WGA_PLUGIN_URL,
+		'required_php_version' => '5.3',
+		'required_wp_version' => '4.2.0',
+		'required_clearfy_check_component' => true
+	)));
+	
+	/**
+	 * Если плагин совместим, то он продолжит свою работу, иначе будет остановлен,
+	 * а пользователь получит предупреждение.
+	 */
+	if( !$compatibility->check() ) {
+		return;
+	}
+	
+	define('WGA_PLUGIN_ACTIVE', true);
+
+	if( !defined('LOADING_GA_CACHE_AS_ADDON') ) {
+		require_once(WGA_PLUGIN_DIR . '/libs/factory/core/boot.php');
+	}
+
+	require_once(WGA_PLUGIN_DIR . '/includes/class.plugin.php');
+
+	if( !defined('LOADING_GA_CACHE_AS_ADDON') ) {
+		new WGA_Plugin(__FILE__, $plugin_info);
+	}
+	

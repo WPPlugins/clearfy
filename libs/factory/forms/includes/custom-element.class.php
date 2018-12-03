@@ -14,13 +14,13 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_FactoryForms407_CustomElement') ) {
+	if( !class_exists('Wbcr_FactoryForms410_CustomElement') ) {
 		/**
 		 * The base class for all controls.
 		 *
 		 * @since 1.0.0
 		 */
-		abstract class Wbcr_FactoryForms407_CustomElement extends Wbcr_FactoryForms407_FormElement {
+		abstract class Wbcr_FactoryForms410_CustomElement extends Wbcr_FactoryForms410_FormElement {
 
 			/**
 			 * Is this element a custom form element?

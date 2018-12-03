@@ -12,6 +12,27 @@
 	}
 
 	/**
+	 * Когда в CLearfy пользователь выполняет быструю настройку "ONE CLICK SEO OPTIMIZATION",
+	 * мы включаем транслитерацию и преобразовываем слаги для уже существующих страниц, терминов
+	 *
+	 * @param string $mode_name - имя режима быстрой настройки
+	 */
+	add_action('wbcr_clearfy_configurated_quick_mode', function ($mode_name) {
+		if( $mode_name == 'seo_optimize' ) {
+			$use_transliterations = WCTR_Plugin::app()->getPopulateOption('use_transliteration');
+			$transliterate_existing_slugs = WCTR_Plugin::app()->getPopulateOption('transliterate_existing_slugs');
+
+			if( !$use_transliterations || $transliterate_existing_slugs ) {
+				return;
+			}
+
+			WCTR_Helper::convertExistingSlugs();
+
+			WCTR_Plugin::app()->updatePopulateOption('transliterate_existing_slugs', 1);
+		}
+	});
+
+	/**
 	 * @return array
 	 */
 	function wbcr_cyrlitera_install_conflict_plugins()
@@ -99,7 +120,7 @@
 		return $notices;
 	}
 
-	add_action('wbcr_factory_notices_405_list', 'wbcr_cyrlitera_admin_conflict_notices_error', 10, 2);
+	add_action('wbcr_factory_notices_407_list', 'wbcr_cyrlitera_admin_conflict_notices_error', 10, 2);
 
 	function wbcr_cyrlitera_group_options($options)
 	{
@@ -181,7 +202,6 @@
 		add_filter('plugin_row_meta', 'wbcr_cyrlitera_set_plugin_meta', 10, 2);
 	}
 
-
 	/**
 	 * Виджет отзывов
 	 *
@@ -198,7 +218,7 @@
 		return $page_url;
 	}
 
-	add_filter('wbcr_factory_pages_407_imppage_rating_widget_url', 'wbcr_cyrlitera_rating_widget_url', 10, 2);
+	add_filter('wbcr_factory_pages_410_imppage_rating_widget_url', 'wbcr_cyrlitera_rating_widget_url', 10, 2);
 
 
 
