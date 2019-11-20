@@ -4,26 +4,45 @@
  * @copyright (c) 13.11.2017, Webcraftic
  * @version 1.0
  */
-// [{"type":"group","conditions":[{"param":"location-some-page","operator":"equals","type":"select","value":"base_web"}]}]
-// [{"type":"group","conditions":[{"param":"location-some-page","operator":"equals","type":"select","value":"base_web"}]}]
 
 (function($) {
 	'use strict';
 
 	class AssetsManager {
 		constructor() {
-			var tabHash = window.location.hash.replace('#', '');
-
-			if( tabHash ) {
-				$('.js-wam-assets-type-tabs__button[data-type="' + tabHash + '"]').click();
+			if( undefined === typeof window.wam_localize_data || !wam_localize_data.ajaxurl ) {
+				throw new Error("Undefined wam_localize_data, please check the var in source!");
 			}
+
+			this.pluginVars = window.wam_localize_data;
 
 			this.initEvents();
 			this.updateStat();
+			this.setDefaultCategoryTab();
 		}
 
 		initEvents() {
 			var self = this;
+
+			$('.js-wam-require-handle-tag').click(function() {
+				let handle = $(this).data('tag-handle'),
+					assetElement = $('[data-asset-handle="' + handle + '"]'),
+					currentTabElement = $(this).closest('.wam-assets-type-tab-content'),
+					searchTabElement = assetElement.closest('.wam-assets-type-tab-content');
+
+				self.switchCategoryTab($('.wam-assets-type-tabs__button--' + searchTabElement.data('category')));
+
+				assetElement.get(0).scrollIntoView({
+					block: 'center'
+				});
+
+				assetElement.css('border', '1px solid red');
+				setTimeout(function() {
+					assetElement.css('border', '0');
+				}, 2000)
+
+				return false;
+			});
 
 			$('.js-wam-assets-type-tabs__button').click(function() {
 				self.switchCategoryTab($(this));
@@ -62,12 +81,46 @@
 			});
 
 			$('.js-wam-select-asset-load-mode').change(function() {
-				let selectElement = $(this);
+				let selectElement = $(this),
+					requires = selectElement.closest('tr').find('.js-wam-table__asset-requires');
 
 				if( 'enable' === selectElement.val() ) {
 					self.enableAsset(selectElement);
 					return false;
 				}
+
+				if( requires.length ) {
+					// show warning
+					var notice = WamPnotify.notice({
+						title: self.pluginVars.i18n.asset_canbe_required_title,
+						text: self.pluginVars.i18n.asset_canbe_required_text.replace('%s', requires.text()),
+						icon: 'fas fa-question-circle',
+						hide: false,
+						stack: {
+							'dir1': 'down',
+							'modal': true,
+							'firstpos1': 25
+						},
+						modules: {
+							Confirm: {
+								confirm: true
+							},
+							Buttons: {
+								closer: false,
+								sticker: false
+							},
+							History: {
+								history: false
+							},
+						}
+					});
+					notice.on('pnotify.confirm', function() {
+						self.disableAsset(selectElement);
+					});
+
+					return false;
+				}
+
 				self.disableAsset(selectElement);
 				return false;
 			});
@@ -81,6 +134,49 @@
 				self.openAssetSettings($(this));
 				return false;
 			});
+
+			$('.js-wam-reset-settings').click(function() {
+				self.setWarningForClearSettingsAction($(this));
+				return false;
+			});
+		}
+
+		setWarningForClearSettingsAction(button) {
+			var notice = WamPnotify.notice({
+				title: this.pluginVars.i18n.reset_settings_warning_title,
+				text: this.pluginVars.i18n.reset_settings_warning_text,
+				icon: 'fas fa-question-circle',
+				hide: false,
+				stack: {
+					'dir1': 'down',
+					'modal': true,
+					'firstpos1': 25
+				},
+				modules: {
+					Confirm: {
+						confirm: true
+					},
+					Buttons: {
+						closer: false,
+						sticker: false
+					},
+					History: {
+						history: false
+					},
+				}
+			});
+			notice.on('pnotify.confirm', function() {
+				window.location.href = button.attr('href');
+			});
+			/*notice.on('pnotify.cancel', function() {
+				alert('Oh ok. Chicken, I see.');
+			});*/
+		}
+
+		setDefaultCategoryTab() {
+			let tabHash = window.location.hash.replace('#', '');
+
+			tabHash && $('.js-wam-assets-type-tabs__button[data-type="' + tabHash + '"]').click();
 		}
 
 		switchCategoryTab(element) {
@@ -217,15 +313,12 @@ notice.on('pnotify.cancel', function() {
 
 				this.createConditionsEditor(editorContainerElement, function(e) {
 					function a() {
-						let params = ['location-some-page', 'location-taxonomy', 'location-post-type'],
-							loadMode = containerElement.find('.js-wam-select-plugin-load-mode').val();
+						let loadMode = containerElement.find('.js-wam-select-plugin-load-mode').val();
 
 						if( "disable_plugin" === loadMode ) {
-							for( let i = 0; i < params.length; i++ ) {
-								e.element.find('.wam-cleditor__param-select').find('option[value="' + params[i] + '"]').hide();
-							}
+							e.element.addClass('wam-cleditor__disable-plugin-mode');
 						} else {
-							e.element.find('.wam-cleditor__param-select').find('option').show();
+							e.element.removeClass('wam-cleditor__disable-plugin-mode');
 						}
 					}
 
@@ -361,10 +454,6 @@ notice.on('pnotify.cancel', function() {
 						};
 					}
 				});
-
-				if( undefined === typeof window.wam_localize_data || !wam_localize_data.ajaxurl ) {
-					throw new Error("Undefined wam_localize_data, please check the var in source!");
-				}
 			});
 
 			$('.wam-conditions-builder__settings', '#wam-assets-type-tab-content__theme,#wam-assets-type-tab-content__misc').each(function() {
@@ -388,34 +477,36 @@ notice.on('pnotify.cancel', function() {
 				'firstpos2': 25
 			};
 
-			PNotify.closeAll();
-			PNotify.alert({
+			WamPnotify.closeAll();
+			WamPnotify.alert({
 				title: 'Saving settings!',
 				text: 'Please wait, saving settings ...',
 				stack: stackBottomRight,
 				hide: false
 			});
 
-			$.ajax(wam_localize_data.ajaxurl, {
+			$.ajax(this.pluginVars.ajaxurl, {
 				type: 'post',
 				dataType: 'json',
 				data: {
 					action: 'wam-save-settings',
+					scope: this.pluginVars.scope,
 					settings: settings,
 					_wpnonce: $('#wam-save-button').data('nonce')
 				},
 				success: function(response) {
-					PNotify.closeAll();
+					WamPnotify.closeAll();
 
 					if( !response || !response.success ) {
 						if( response.data ) {
 							console.log(response.data.error_message_content);
-							PNotify.alert({
+							WamPnotify.alert({
 								title: response.data.error_message_title,
 								text: response.data.error_message_content,
 								stack: stackBottomRight,
 								type: 'error',
-								//hide: false
+								delay: 15000,
+								hide: true
 							});
 						} else {
 							console.log(response);
@@ -423,17 +514,18 @@ notice.on('pnotify.cancel', function() {
 						return;
 					}
 					if( response.data ) {
-						PNotify.alert({
+						WamPnotify.alert({
 							title: response.data.save_massage_title,
 							text: response.data.save_message_content,
 							stack: stackBottomRight,
 							type: 'success',
-							//hide: false
+							delay: 3000,
+							hide: true
 						});
 					}
 				},
 				error: function(xhr, ajaxOptions, thrownError) {
-					PNotify.alert({
+					WamPnotify.alert({
 						title: 'Unknown error',
 						text: thrownError,
 						stack: {
@@ -443,7 +535,8 @@ notice.on('pnotify.cancel', function() {
 							'firstpos2': 25
 						},
 						type: 'error',
-						//hide: false
+						delay: 15000,
+						hide: true
 					});
 				}
 			});
@@ -463,7 +556,7 @@ notice.on('pnotify.cancel', function() {
 								"param": "current-url",
 								"operator": "equals",
 								"type": "default",
-								"value": $(location).attr('pathname')
+								"value": this.getCurrentUrl()
 							}
 
 						]
@@ -472,6 +565,24 @@ notice.on('pnotify.cancel', function() {
 				],
 				callback: callback
 			});
+		}
+
+		/**
+		 * Get current url
+		 *
+		 * if it is the admin area url would be with query string
+		 *
+		 * @returns {jQuery|*|*}
+		 */
+		getCurrentUrl() {
+			let path = $(location).attr('pathname'),
+				queryString = $(location).attr('search');
+
+			if( "admin" === this.pluginVars.scope || "networkadmin" === this.pluginVars.scope ) {
+				return path + queryString.replace(/[?&]{1}wbcr_assets_manager=1/g, '');
+			}
+
+			return path;
 		}
 
 		destroyCoditionEditor(element) {
