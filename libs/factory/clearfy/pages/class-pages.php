@@ -190,7 +190,6 @@ class Wbcr_FactoryClearfy214_PageBase extends Wbcr_FactoryPages422_ImpressiveThe
 
 			$license_page_url = $this->getBaseUrl( 'license' );
 			$upgrade_url      = WbcrFactoryClearfy214_Helpers::getWebcrafticSitePageUrl( $this->plugin->getPluginName(), 'pricing', 'multisite_save_settings' );
-			$upgrade_price    = WbcrFactoryClearfy214_Helpers::getClearfyBusinessPrice();
 
 			$html = '<div class="wbcr-factory-clearfy-214-multisite-suggetion">';
 			$html .= '<div class="wbcr-factory-inner-contanier">';
@@ -200,7 +199,7 @@ class Wbcr_FactoryClearfy214_PageBase extends Wbcr_FactoryPages422_ImpressiveThe
 			$html .= '<p>' . __( 'You can activate the plugin on each website and use it with zero limitations. But you can’t save the plugin’s settings under the Super Administrator role!', 'wbcr_factory_clearfy_214' ) . '</p>';
 			$html .= '<p style="margin-top:20px">';
 			$html .= '<a href="' . $license_page_url . '" class="wbcr-factory-activate-premium" rel="noopener">' . __( 'Activate license ', 'wbcr_factory_clearfy_214' ) . '</a> ';
-			$html .= '<a href="' . $upgrade_url . '" class="wbcr-factory-purchase-premium" target="_blank" rel="noopener">' . sprintf( __( 'Upgrade to Clearfy Business for $%d', 'wbcr_factory_clearfy_214' ), $upgrade_price ) . '</a>';
+			$html .= '<a href="' . $upgrade_url . '" class="wbcr-factory-purchase-premium" target="_blank" rel="noopener">' . __( 'Upgrade to Clearfy Business', 'wbcr_factory_clearfy_214' ) . '</a>';
 			$html .= '</p>';
 			$html .= '</div>';
 			$html .= '</div>';

@@ -269,7 +269,7 @@ class Wbcr_FactoryClearfy214_LicensePage extends Wbcr_FactoryClearfy214_PageBase
                         <a href="<?php echo $this->plugin->get_support()->get_pricing_url( true, 'license_page' ); ?>"
                            class="purchase-premium" target="_blank" rel="noopener">
                             <span class="btn btn-gold btn-inner-wrap">
-                            <?php printf( __( 'Upgrade to Premium for $%s', 'wbcr_factory_clearfy_214' ), $this->premium->get_price() ) ?>
+                            <?php _e( 'Upgrade to Premium', 'wbcr_factory_clearfy_214' ) ?>
                             </span>
                         </a>
                         <p><?php printf( __( 'Your current license for %1$s:', 'wbcr_factory_clearfy_214' ), $this->plugin->getPluginTitle() ) ?></p>
