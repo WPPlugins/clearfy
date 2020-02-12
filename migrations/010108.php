@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class WCLUpdate010108 extends Wbcr_Factory422_Update {
+class WCLUpdate010108 extends Wbcr_Factory425_Update {
 
 	public function install() {
 		global $wpdb, $wbcr_clearfy_plugin;
