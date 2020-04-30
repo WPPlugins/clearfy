@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class WCL_ConfigSeo extends Wbcr_FactoryClearfy217_Configurate {
+class WCL_ConfigSeo extends Wbcr_FactoryClearfy219_Configurate {
 
 	/**
 	 * @param WCL_Plugin $plugin

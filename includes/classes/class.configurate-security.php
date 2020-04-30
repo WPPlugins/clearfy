@@ -11,7 +11,7 @@
 		exit;
 	}
 
-	class WCL_ConfigSecurity extends Wbcr_FactoryClearfy217_Configurate {
+	class WCL_ConfigSecurity extends Wbcr_FactoryClearfy219_Configurate {
 
 		/**
 		 * @param WCL_Plugin $plugin

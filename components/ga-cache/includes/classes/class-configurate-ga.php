@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class WGA_ConfigGACache extends Wbcr_FactoryClearfy217_Configurate {
+class WGA_ConfigGACache extends Wbcr_FactoryClearfy219_Configurate {
 
 
 	public function registerActionsAndFilters() {
