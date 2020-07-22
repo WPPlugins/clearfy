@@ -19,7 +19,7 @@ class WCL_ClearfySettingsPage extends WCL_Page {
 	 * Mainly used to navigate between pages.
 	 *
 	 * @since 1.0.0
-	 * @see   FactoryPages427_AdminPage
+	 * @see   FactoryPages428_AdminPage
 	 *
 	 * @var string
 	 */
@@ -58,7 +58,7 @@ class WCL_ClearfySettingsPage extends WCL_Page {
 	 *
 	 * @since 1.0.0
 	 * @return void
-	 * @see   FactoryPages427_AdminPage
+	 * @see   FactoryPages428_AdminPage
 	 *
 	 */
 	public function assets( $scripts, $styles ) {

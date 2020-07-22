@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class WCL_Update010300 extends Wbcr_Factory427_Update {
+class WCL_Update010300 extends Wbcr_Factory428_Update {
 
 	public function install() {
 		// Deactivate components for code minification, if alternative plugins are installed

@@ -21,9 +21,9 @@ class WGZ_Assets_Manager_Public {
 	public $collection = [];
 
 	/**
-	 * @param Wbcr_Factory427_Plugin $plugin
+	 * @param Wbcr_Factory428_Plugin $plugin
 	 */
-	public function __construct( Wbcr_Factory427_Plugin $plugin ) {
+	public function __construct( Wbcr_Factory428_Plugin $plugin ) {
 		$this->plugin = $plugin;
 
 		$this->register_hooks();

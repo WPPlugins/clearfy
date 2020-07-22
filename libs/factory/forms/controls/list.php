@@ -21,9 +21,9 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_FactoryForms425_ListControl') ) {
+	if( !class_exists('Wbcr_FactoryForms426_ListControl') ) {
 
-		class Wbcr_FactoryForms425_ListControl extends Wbcr_FactoryForms425_Control {
+		class Wbcr_FactoryForms426_ListControl extends Wbcr_FactoryForms426_Control {
 
 			public $type = 'list';
 
@@ -93,7 +93,7 @@
 							'url': '<?php echo $data['url'] ?>',
 							'data': <?php echo json_encode( $data['data'] ) ?>,
 							'selected': <?php echo json_encode( $value ) ?>,
-							'emptyList': '<?php echo $this->getOption('empty', __('The list is empty.', 'wbcr_factory_forms_425') ) ?>'
+							'emptyList': '<?php echo $this->getOption('empty', __('The list is empty.', 'wbcr_factory_forms_426') ) ?>'
 						};
 					</script>
 					<?php
@@ -136,7 +136,7 @@
 					: array();
 
 				$is_empty = $this->isAjax() || empty($items);
-				$emptyList = $this->getOption('empty', __('The list is empty.', 'wbcr_factory_forms_425'));
+				$emptyList = $this->getOption('empty', __('The list is empty.', 'wbcr_factory_forms_426'));
 
 				if( $is_empty ) {
 					$this->addCssClass('factory-empty');

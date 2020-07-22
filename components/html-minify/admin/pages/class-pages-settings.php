@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 1.0.0
  */
-class WHTM_SettingsPage extends Wbcr_FactoryClearfy219_PageBase {
+class WHTM_SettingsPage extends Wbcr_FactoryClearfy220_PageBase {
 
 	/**
 	 * {@inheritDoc}
@@ -52,9 +52,9 @@ class WHTM_SettingsPage extends Wbcr_FactoryClearfy219_PageBase {
 	 *
 	 * @author Alexander Kovalev <alex.kovalevv@gmail.com>
 	 *
-	 * @param \Wbcr_Factory427_Plugin $plugin
+	 * @param \Wbcr_Factory428_Plugin $plugin
 	 */
-	public function __construct( Wbcr_Factory427_Plugin $plugin ) {
+	public function __construct( Wbcr_Factory428_Plugin $plugin ) {
 		// Заголовок страницы
 		$this->menu_title = __( 'HTML Minify', 'html-minify' );
 

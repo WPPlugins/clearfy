@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 1.0.0
  */
-class WMAC_MinifyAndCombineSettingsPage extends Wbcr_FactoryClearfy219_PageBase {
+class WMAC_MinifyAndCombineSettingsPage extends Wbcr_FactoryClearfy220_PageBase {
 
 	/**
 	 * {@inheritDoc}
@@ -52,9 +52,9 @@ class WMAC_MinifyAndCombineSettingsPage extends Wbcr_FactoryClearfy219_PageBase 
 	 *
 	 * @author Alexander Kovalev <alex.kovalevv@gmail.com>
 	 *
-	 * @param \Wbcr_Factory427_Plugin $plugin
+	 * @param \Wbcr_Factory428_Plugin $plugin
 	 */
-	public function __construct( Wbcr_Factory427_Plugin $plugin ) {
+	public function __construct( Wbcr_Factory428_Plugin $plugin ) {
 		$this->menu_title = __( 'Minify (JS/CSS)', 'minify-and-combine' );
 
 		if ( ! defined( 'LOADING_MINIFY_AND_COMBINE_AS_ADDON' ) ) {

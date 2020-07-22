@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class WCTR_ConfigurateCyrlitera extends Wbcr_FactoryClearfy219_Configurate {
+class WCTR_ConfigurateCyrlitera extends Wbcr_FactoryClearfy220_Configurate {
 
 	public function registerActionsAndFilters() {
 
@@ -235,7 +235,7 @@ class WCTR_ConfigurateCyrlitera extends Wbcr_FactoryClearfy219_Configurate {
 	 * Перенаправление со старых url, которые были уже преобразованы
 	 */
 	public function redirectFromOldUrls() {
-		if ( ! WbcrFactoryClearfy219_Helpers::isPermalink() ) {
+		if ( ! WbcrFactoryClearfy220_Helpers::isPermalink() ) {
 			return;
 		}
 		$is404 = is_404();

@@ -5,7 +5,7 @@
  *
  * @author        Alex Kovalev <alex.kovalevv@gmail.com>, Github: https://github.com/alexkovalevv
  * @copyright (c) 09.09.2017, Webcraftic
- * @see           Factory427_Activator
+ * @see           Factory428_Activator
  * @version       1.0
  */
 
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class WGA_Activation extends Wbcr_Factory427_Activator {
+class WGA_Activation extends Wbcr_Factory428_Activator {
 
 	/**
 	 * Runs activation actions.

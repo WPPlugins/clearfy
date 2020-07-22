@@ -21,7 +21,7 @@ class WCL_ComponentsPage extends WCL_Page {
 	 * Mainly used to navigate between pages.
 	 *
 	 * @since 1.0.0
-	 * @see   FactoryPages427_AdminPage
+	 * @see   FactoryPages428_AdminPage
 	 *
 	 * @var string
 	 */
@@ -55,7 +55,7 @@ class WCL_ComponentsPage extends WCL_Page {
 	 *
 	 * @return void
 	 * @since 1.0.0
-	 * @see   FactoryPages427_AdminPage
+	 * @see   FactoryPages428_AdminPage
 	 *
 	 */
 	public function assets($scripts, $styles)
@@ -65,8 +65,8 @@ class WCL_ComponentsPage extends WCL_Page {
 		$this->styles->add(WCL_PLUGIN_URL . '/admin/assets/css/components.css');
 
 		/**
-		 * @param Wbcr_Factory427_StyleList $styles
-		 * @param Wbcr_Factory427_ScriptList $scripts
+		 * @param Wbcr_Factory428_StyleList $styles
+		 * @param Wbcr_Factory428_ScriptList $scripts
 		 * @since 1.4.0
 		 *
 		 */
@@ -77,10 +77,10 @@ class WCL_ComponentsPage extends WCL_Page {
 	 * We register notifications for some actions
 	 *
 	 * @param                        $notices
-	 * @param Wbcr_Factory427_Plugin $plugin
+	 * @param Wbcr_Factory428_Plugin $plugin
 	 *
 	 * @return array
-	 * @see libs\factory\pages\themplates\FactoryPages427_ImpressiveThemplate
+	 * @see libs\factory\pages\themplates\FactoryPages428_ImpressiveThemplate
 	 */
 	public function getActionNotices($notices)
 	{
@@ -176,6 +176,15 @@ class WCL_ComponentsPage extends WCL_Page {
 				'url' => 'https://clearfy.pro/',
 				'icon' => WCL_PLUGIN_URL . '/admin/assets/img/sfi-icon-256x256.png',
 				'description' => __('Automatically assign alt and title for images, flexibly customize the template.', 'clearfy')
+			],
+			[
+				'name' => 'async_js',
+				'title' => __('Async JS', 'clearfy'),
+				'type' => 'internal',
+				'build' => 'premium',
+				'url' => 'https://clearfy.pro/',
+				'icon' => WCL_PLUGIN_URL . '/admin/assets/img/async-js-icon-128x128.png',
+				'description' => __('Async Javascript lets you add async or defer attribute to scripts to exclude to help increase the performance of your WordPres…', 'clearfy')
 			],
 			[
 				'name' => 'robin_image_optimizer',

@@ -1,6 +1,6 @@
 <?php
 
-namespace WBCR\Factory_427\Entities;
+namespace WBCR\Factory_428\Entities;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

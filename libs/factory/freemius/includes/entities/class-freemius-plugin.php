@@ -1,6 +1,6 @@
 <?php
 
-namespace WBCR\Factory_Freemius_115\Entities;
+namespace WBCR\Factory_Freemius_116\Entities;
 
 use stdClass;
 

@@ -14,8 +14,8 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_FactoryForms425_Separator') ) {
-		class Wbcr_FactoryForms425_Separator extends Wbcr_FactoryForms425_CustomElement {
+	if( !class_exists('Wbcr_FactoryForms426_Separator') ) {
+		class Wbcr_FactoryForms426_Separator extends Wbcr_FactoryForms426_CustomElement {
 
 			public $type = 'separator';
 

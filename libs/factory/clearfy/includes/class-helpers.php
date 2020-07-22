@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @copyright (c) 2018, Webcraftic Ltd
  *
  */
-class WbcrFactoryClearfy219_Helpers {
+class WbcrFactoryClearfy220_Helpers {
 
 	/**
 	 * Recursive sanitation for an array

@@ -62,7 +62,7 @@
 			}
 
 			if( is_array($option_value) || is_object($option_value) ) {
-				$option_value = WbcrFactoryClearfy219_Helpers::recursiveSanitizeArray($option_value, 'wp_kses_post');
+				$option_value = WbcrFactoryClearfy220_Helpers::recursiveSanitizeArray($option_value, 'wp_kses_post');
 				$option_value = maybe_serialize($option_value);
 			} else {
 				$option_value = wp_kses_post($option_value);
@@ -140,7 +140,7 @@
 		//$send_data['update_notice'] = $package_plugin->getUpdateNotice();
 
 		// Сбрасываем кеш для кеширующих плагинов
-		WbcrFactoryClearfy219_Helpers::flushPageCache();
+		WbcrFactoryClearfy220_Helpers::flushPageCache();
 
 		do_action('wbcr_clearfy_imported_settings');
 

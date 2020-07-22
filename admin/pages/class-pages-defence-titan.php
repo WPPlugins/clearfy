@@ -19,11 +19,13 @@ class WCL_TitanSecurityPage extends WCL_Page {
 	 * Mainly used to navigate between pages.
 	 *
 	 * @since 1.0.0
-	 * @see   FactoryPages427_AdminPage
+	 * @see   FactoryPages428_AdminPage
 	 *
 	 * @var string
 	 */
 	public $id = "clearfy_titan";
+
+	public $page_parent_page = "defence";
 
 	/**
 	 * @var string
@@ -62,7 +64,7 @@ class WCL_TitanSecurityPage extends WCL_Page {
 	 */
 	public function __construct(WCL_Plugin $plugin)
 	{
-		$this->menu_title = __('Security', 'clearfy');
+		$this->menu_title = __('Malware Scanner, Firewall', 'clearfy');
 		$this->page_menu_short_description = __('Firewall and Anti-virus', 'clearfy');
 
 		parent::__construct($plugin);
@@ -81,7 +83,7 @@ class WCL_TitanSecurityPage extends WCL_Page {
 		?>
 		<script>
 			jQuery(document).ready(function($) {
-				$.wbcr_factory_clearfy_219.hooks.add('clearfy/components/updated', function(button, component_name) {
+				$.wbcr_factory_clearfy_220.hooks.add('clearfy/components/updated', function(button, component_name) {
 					if( component_name.plugin_action == 'install' ) {
 						button.removeClass('wbcr-factory-purchase-premium');
 						button.addClass('wbcr-factory-activate-premium');
@@ -94,7 +96,7 @@ class WCL_TitanSecurityPage extends WCL_Page {
 				});
 			});
 		</script>
-		<div class="wbcr-factory-clearfy-219-multisite-suggetion">
+		<div class="wbcr-factory-clearfy-220-multisite-suggetion">
 			<div class="wbcr-factory-inner-contanier">
 				<h3>
 					<a href="https://wordpress.org/plugins/anti-spam" target="_blank"><?php _e('Install Firewall and Malware scanner (Titan sucurity) component', 'clearfy') ?></a>

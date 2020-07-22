@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class WCL_ConfigAdvanced extends Wbcr_FactoryClearfy219_Configurate {
+class WCL_ConfigAdvanced extends Wbcr_FactoryClearfy220_Configurate {
 	
 	/**
 	 * @param WCL_Plugin $plugin

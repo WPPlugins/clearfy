@@ -8,7 +8,7 @@
  * Text Domain: disable-admin-notices
  * Domain Path: /languages/
  * Author URI: https://webcraftic.com
- * Framework Version: FACTORY_427_VERSION
+ * Framework Version: FACTORY_428_VERSION
  */
 
 /**
@@ -64,15 +64,15 @@ $wdan_plugin_info = array(
 
 	// FRAMEWORK MODULES
 	'load_factory_modules' => array(
-		array( 'libs/factory/bootstrap', 'factory_bootstrap_428', 'admin' ),
-		array( 'libs/factory/forms', 'factory_forms_425', 'admin' ),
-		array( 'libs/factory/pages', 'factory_pages_427', 'admin' ),
-		array( 'libs/factory/clearfy', 'factory_clearfy_219', 'all' ),
-		array( 'libs/factory/adverts', 'factory_adverts_107', 'admin')
+		array( 'libs/factory/bootstrap', 'factory_bootstrap_429', 'admin' ),
+		array( 'libs/factory/forms', 'factory_forms_426', 'admin' ),
+		array( 'libs/factory/pages', 'factory_pages_428', 'admin' ),
+		array( 'libs/factory/clearfy', 'factory_clearfy_220', 'all' ),
+		array( 'libs/factory/adverts', 'factory_adverts_108', 'admin')
 	)
 );
 
-$wdan_compatibility = new Wbcr_Factory427_Requirements( __FILE__, array_merge( $wdan_plugin_info, array(
+$wdan_compatibility = new Wbcr_Factory428_Requirements( __FILE__, array_merge( $wdan_plugin_info, array(
 	'plugin_already_activate'          => defined( 'WDN_PLUGIN_ACTIVE' ),
 	'required_php_version'             => '5.4',
 	'required_wp_version'              => '4.2.0',

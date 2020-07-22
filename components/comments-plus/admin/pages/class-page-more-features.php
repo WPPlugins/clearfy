@@ -19,6 +19,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @copyright (c) 2018 Webraftic Ltd
  */
-class WbcrCmp_MoreFeaturesPage extends Wbcr_FactoryClearfy219_MoreFeaturesPage {
+class WbcrCmp_MoreFeaturesPage extends Wbcr_FactoryClearfy220_MoreFeaturesPage {
 
 }

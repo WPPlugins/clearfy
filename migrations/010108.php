@@ -10,7 +10,7 @@ if( !defined('ABSPATH') ) {
 	exit;
 }
 
-class WCLUpdate010108 extends Wbcr_Factory427_Update {
+class WCLUpdate010108 extends Wbcr_Factory428_Update {
 
 	public function install()
 	{

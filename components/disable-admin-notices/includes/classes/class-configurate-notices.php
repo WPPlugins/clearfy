@@ -15,7 +15,7 @@ if( !defined('ABSPATH') ) {
 	exit;
 }
 
-class WDN_ConfigHideNotices extends Wbcr_FactoryClearfy219_Configurate {
+class WDN_ConfigHideNotices extends Wbcr_FactoryClearfy220_Configurate {
 
 	public function registerActionsAndFilters()
 	{

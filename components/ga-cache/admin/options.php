@@ -117,7 +117,7 @@ function wbcr_ga_get_plugin_options() {
 
 /**
  * @param $form
- * @param $page Wbcr_FactoryPages427_ImpressiveThemplate
+ * @param $page Wbcr_FactoryPages428_ImpressiveThemplate
  *
  * @return mixed
  */
