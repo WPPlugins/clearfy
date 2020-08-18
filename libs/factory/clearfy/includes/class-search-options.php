@@ -1,6 +1,6 @@
 <?php
 
-namespace WBCR\Factory_Clearfy_220;
+namespace WBCR\Factory_Clearfy_221;
 
 /**
  * Class Search options

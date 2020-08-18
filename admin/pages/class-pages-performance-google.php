@@ -16,7 +16,7 @@
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages428_AdminPage
+		 * @see FactoryPages429_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
