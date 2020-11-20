@@ -153,6 +153,8 @@ Thus, the Clearfy plugin, amazing with its functions, will be your indispensable
 
 > **Important notice!** Clearfy does not replace defense, promotion and acceleration plugins, it's only complements them.
 
+Learn more about the [Pro version](https://clearfy.pro/pricing/)
+
 This plugin should be on every WordPress website. Feel free to install this must-have plugin, share it with friends and colleagues to make their sites better and simplify their life!
 
 #### Thanks the authors of plugins ####
@@ -239,6 +241,19 @@ Of course! To do this, email us your wishes with address, which you will find in
 
 
 == Changelog ==
+= 1.7.4 (16.09.2020) =
+* Fixed: Cannot declare class Minify_HTML (Conflict with WP-Optimize).
+
+= 1.7.3 (7.09.2020) =
+* Fixed: Critical error in the Gutenberg editor
+
+= 1.7.2 (4.09.2020) =
+* Fixed: Error with white screen
+
+= 1.7.1 (4.09.2020) =
+* Added: Setup wizard.
+* Fixed: Minor bugs.
+
 = 1.7.0 =
 * Added: Compatibility with Wordpress 5.5
 

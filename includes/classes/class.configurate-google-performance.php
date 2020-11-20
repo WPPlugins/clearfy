@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class WCL_ConfigGooglePerformance extends Wbcr_FactoryClearfy224_Configurate {
+class WCL_ConfigGooglePerformance extends Wbcr_FactoryClearfy227_Configurate {
 
 	/**
 	 * @param WCL_Plugin $plugin

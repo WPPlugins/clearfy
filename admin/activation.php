@@ -4,7 +4,7 @@
  *
  * @author        Webcraftic <wordpress.webraftic@gmail.com>
  * @copyright (c) 09.09.2017, Webcraftic
- * @see           Factory432_Activator
+ * @see           Factory436_Activator
  * @version       1.0
  */
 
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class WCL_Activation extends Wbcr_Factory432_Activator {
+class WCL_Activation extends Wbcr_Factory436_Activator {
 
 	/**
 	 * Runs activation actions.
@@ -59,6 +59,8 @@ class WCL_Activation extends Wbcr_Factory432_Activator {
 		if ( ! in_array( get_locale(), [ 'ru_RU', 'bel', 'kk', 'uk', 'bg', 'bg_BG', 'ka_GE' ] ) ) {
 			WCL_Plugin::app()->deactivateComponent( 'cyrlitera' );
 		}
+
+		update_option( $this->plugin->getOptionName( 'setup_wizard' ), 1 );
 
 		/**
 		 * @since 1.4.1

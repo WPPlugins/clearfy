@@ -2,7 +2,7 @@
 /**
  * Ajax plugin configuration
  *
- * @author        Webcraftic <wordpress.webraftic@gmail.com>
+ * @author        Alex Kovalev <alex.kovalevv@gmail.com>
  * @copyright (c) 2017 Webraftic Ltd
  * @version       1.0
  */
@@ -15,40 +15,40 @@ if( !defined('ABSPATH') ) {
 /**
  * This action allows you to process Ajax requests to activate external components Clearfy
  */
-function wbcr_clearfy_update_component()
+function wfactory_436_install_components($plugin_instance)
 {
 	check_ajax_referer('updates');
 
-	$slug = WCL_Plugin::app()->request->post('plugin', null, true);
-	$action = WCL_Plugin::app()->request->post('plugin_action', null, true);
-	$storage = WCL_Plugin::app()->request->post('storage', null, true);
+	$slug = $plugin_instance->request->post('plugin', null, true);
+	$action = $plugin_instance->request->post('plugin_action', null, true);
+	$storage = $plugin_instance->request->post('storage', null, true);
 
-	if( !WCL_Plugin::app()->currentUserCan() ) {
-		wp_die(__('You don\'t have enough capability to edit this information.', 'clearfy'), __('Something went wrong.'), 403);
+	if( !current_user_can('update_plugins') ) {
+		wp_die(__('You don\'t have enough capability to edit this information.', 'wbcr_factory_436'), __('Something went wrong.'), 403);
 	}
 
 	if( empty($slug) || empty($action) ) {
-		wp_send_json_error(['error_message' => __('Required attributes are not passed or empty.', 'clearfy')]);
+		wp_send_json_error(['error_message' => __('Required attributes are not passed or empty.', 'wbcr_factory_436')]);
 	}
 	$success = false;
 	$send_data = [];
 
 	if( $storage == 'internal' ) {
 		if( $action == 'activate' ) {
-			if( WCL_Plugin::app()->activateComponent($slug) ) {
+			if( $plugin_instance->activateComponent($slug) ) {
 				$success = true;
 			}
 		} else if( $action == 'deactivate' ) {
 
-			if( WCL_Plugin::app()->deactivateComponent($slug) ) {
+			if( $plugin_instance->deactivateComponent($slug) ) {
 				$success = true;
 			}
 		} else {
-			wp_send_json_error(['error_message' => __('You are trying to perform an invalid action.', 'clearfy')]);
+			wp_send_json_error(['error_message' => __('You are trying to perform an invalid action.', 'wbcr_factory_436')]);
 		}
 	} else if( $storage == 'wordpress' || $storage == 'creativemotion' ) {
 		if( !empty($slug) ) {
-			$network_wide = WCL_Plugin::app()->isNetworkActive();
+			$network_wide = $plugin_instance->isNetworkActive();
 
 			if( $action == 'activate' ) {
 				$result = activate_plugin($slug, '', $network_wide);
@@ -67,8 +67,8 @@ function wbcr_clearfy_update_component()
 	if( $action == 'install' || $action == 'deactivate' ) {
 		try {
 			// Delete button
-			$delete_button = WCL_Plugin::app()->getDeleteComponentsButton($storage, $slug);
-			$send_data['delete_button'] = $delete_button->getButton();
+			$delete_button = $plugin_instance->get_delete_component_button($storage, $slug);
+			$send_data['delete_button'] = $delete_button->get_button();
 		} catch( Exception $e ) {
 			wp_send_json_error(['error_message' => $e->getMessage()]);
 		}
@@ -78,48 +78,51 @@ function wbcr_clearfy_update_component()
 	// всплывающее уведомление.
 	// todo: сделать более красивое решение с передачей текстовых сообщений
 	/*if ( $action == 'deactivate' ) {
-		$is_need_rewrite_rules = WCL_Plugin::app()->getPopulateOption( 'need_rewrite_rules' );
+		$is_need_rewrite_rules = $plugin_instance->getPopulateOption( 'need_rewrite_rules' );
 		if ( $is_need_rewrite_rules ) {
-			$send_data['need_rewrite_rules'] = sprintf( '<span class="wbcr-clr-need-rewrite-rules-message">' . __( 'When you deactivate some components, permanent links may work incorrectly. If this happens, please, <a href="%s">update the permalinks</a>, so you could complete the deactivation.', 'clearfy' ), admin_url( 'options-permalink.php' ) . '</span>' );
+			$send_data['need_rewrite_rules'] = sprintf( '<span class="wbcr-clr-need-rewrite-rules-message">' . __( 'When you deactivate some components, permanent links may work incorrectly. If this happens, please, <a href="%s">update the permalinks</a>, so you could complete the deactivation.', 'wbcr_factory_436' ), admin_url( 'options-permalink.php' ) . '</span>' );
 		}
 	}*/
 
 	if( $success ) {
-		do_action('wbcr_clearfy_update_component', $slug, $action, $storage);
+		// todo: для совместимости с плагином Clearfy
+		if( "wbcr_clearfy" === $plugin_instance->getPluginName() ) {
+			do_action('wbcr_clearfy_update_component', $slug, $action, $storage);
+		}
+		do_action("wfactory/updated_{$plugin_instance->getPluginName()}_component", $slug, $action, $storage);
 
 		wp_send_json_success($send_data);
 	}
 
-	wp_send_json_error(['error_message' => __('An unknown error occurred during the activation of the component.', 'clearfy')]);
+	wp_send_json_error(['error_message' => __('An unknown error occurred during the activation of the component.', 'wbcr_factory_436')]);
 }
-
-add_action('wp_ajax_wbcr-clearfy-update-component', 'wbcr_clearfy_update_component');
 
 /**
  * Ajax event that calls the wbcr/clearfy/activated_component action,
  * to get the component to work. Usually this is a call to the installation functions,
  * but in some cases, overwriting permanent references or compatibility checks.
  */
-function wbcr_clearfy_prepare_component()
+function wfactory_436_prepare_component($plugin_instance)
 {
 	check_ajax_referer('updates');
 
-	$component_name = WCL_Plugin::app()->request->post('plugin', null, true);
+	$component_name = $plugin_instance->request->post('plugin', null, true);
 
-	if( !WCL_Plugin::app()->currentUserCan() ) {
-		wp_send_json_error(['error_message' => __('You don\'t have enough capability to edit this information.', 'clearfy')], 403);
+	if( !current_user_can('update_plugins') ) {
+		wp_send_json_error(['error_message' => __('You don\'t have enough capability to edit this information.', 'wbcr_factory_436')], 403);
 	}
 
 	if( empty($component_name) ) {
-		wp_send_json_error(['error_message' => __('Required attribute [component_name] is empty.', 'clearfy')]);
+		wp_send_json_error(['error_message' => __('Required attribute [component_name] is empty.', 'wbcr_factory_436')]);
 	}
-
-	do_action('wbcr/clearfy/activated_component', $component_name);
+	// todo: для совместимости с плагином Clearfy
+	if( "wbcr_clearfy" === $plugin_instance->getPluginName() ) {
+		do_action('wbcr/clearfy/activated_component', $component_name);
+	}
+	do_action("wfactory/activated_{$plugin_instance->getPluginName()}_component", $component_name);
 
 	wp_send_json_success();
 }
-
-add_action('wp_ajax_wbcr-clearfy-prepare-component', 'wbcr_clearfy_prepare_component');
 
 /**
  * Ajax handler for installing a plugin.
@@ -130,7 +133,7 @@ add_action('wp_ajax_wbcr-clearfy-prepare-component', 'wbcr_clearfy_prepare_compo
  *
  * @global WP_Filesystem_Base $wp_filesystem WordPress filesystem subclass.
  */
-function wbcr_clearfy_prepare_install_plugin()
+function wfactory_436_creativemotion_install_plugin($plugin_instance)
 {
 	check_ajax_referer('updates');
 
@@ -223,5 +226,3 @@ function wbcr_clearfy_prepare_install_plugin()
 
 	wp_send_json_success($status);
 }
-
-add_action('wp_ajax_creativemotion-install-plugin', 'wbcr_clearfy_prepare_install_plugin');

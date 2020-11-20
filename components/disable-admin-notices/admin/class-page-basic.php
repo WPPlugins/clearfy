@@ -19,7 +19,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class WDN_Page extends Wbcr_FactoryClearfy224_PageBase {
+class WDN_Page extends Wbcr_FactoryClearfy227_PageBase {
 
+	/**
+	 * Requests assets (js and css) for the page.
+	 *
+	 * @param Wbcr_Factory436_ScriptList $scripts
+	 * @param Wbcr_Factory436_StyleList $styles
+	 *
+	 * @return void
+	 * @see Wbcr_FactoryPages435_AdminPage
+	 *
+	 */
+	public function assets( $scripts, $styles ) {
+		$this->styles->add( WDN_PLUGIN_URL . '/admin/assets/css/page.css' );
 
+		parent::assets( $scripts, $styles );
+	}
+
+	public function getPluginTitle() {
+		return "<span class='wdan-plugin-header-logo'>&nbsp;</span>" . __( 'Webcraftic Disable Admin Notices', 'disable-admin-notices' );
+	}
 }

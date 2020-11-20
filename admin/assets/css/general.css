@@ -33,10 +33,10 @@
     //float: right;
   }*/
 }
-#WBCR .wbcr-factory-pages-432-impressive-page-template .wbcr-factory-page-header {
+#WBCR .wbcr-factory-pages-435-impressive-page-template .wbcr-factory-page-header {
   height: 80px !important;
 }
-#WBCR .wbcr-factory-pages-432-impressive-page-template .wbcr-factory-page-header .wbcr-factory-header-logo span {
+#WBCR .wbcr-factory-pages-435-impressive-page-template .wbcr-factory-page-header .wbcr-factory-header-logo span {
   display: inline-block !important;
 }
 #WBCR .row {
@@ -324,6 +324,12 @@
   width: 130px;
   background-color: #fdd599;
   color: #a57b3c;
+}
+#WBCR #wbcr-clearfy-quick-mode-board .wbcr-clearfy-switch .wbcr-clearfy-switch-confirmation .wbcr-clearfy-button-activate-wizard {
+  width: 100px;
+  background-color: #8bc34a;
+  color: #ffffff;
+  margin-top: 10px;
 }
 #WBCR #wbcr-clearfy-quick-mode-board .wbcr-clearfy-switch.wbcr-clearfy-switch-mode-reset .wbcr-clearfy-switch-confirmation .wbcr-clearfy-button-activate-mode:hover {
   background-color: #fddba8;
