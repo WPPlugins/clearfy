@@ -1,17 +1,20 @@
-﻿=== Clearfy – WordPress optimization plugin and disable ultimate tweaker ===
-Contributors: Creativemotion, webcraftic, alexkovalevv
-Donate link: https://clearfy.pro/pricing/?utm_source=wordpress.org&utm_campaign=wbcr_clearfy&utm_content=repo
-Tags: optimize, performance, pagespeed, critical css, minify css, minify js, minify, remove querystrings, disable rest api, bicycles by falbar, remove rss feeds, remove meta generator, yoast seo remove comments, yoast seo, yoast seo breadcrumbs, disable embeds,remove embeds, remove rsd link, dns-prefetch, remove dns-prefetch, meta generator, rsd link, wlw manifest link, remove wlw manifest link, canonical link, remove canonical link, shortlink link, remove shortlink link, emoji, attachment pages, remove attachment pages, rss feeds, disable rss feeds, rest api, disable rest api, remove rest api, clearfy, archives date, post pagination, archives author, hide login errors, recent comments, tag, rpc, xml, xml rpc, xmlrpc, admin bar, remove querystrings, reduce HTTP requests, disable heartbeat, disable revision, heartbeat, revision, clean, optimize, remove rest-api, remove rest-api, remove jquery migrate, html minify, robots.txt editor, plugin updates, disable plugin updates, disable core updates, core updates, enable automatic updates, disable widgets, disable default widgets, remove html comments
-Requires at least: 4.7
-Tested up to: 5.5
-Requires PHP: 5.6
-Stable tag: trunk
+=== Clearfy Cache – WordPress optimization plugin, Minify HTML, CSS & JS, Defer ===
+Contributors: themeisle
+Tags: cache, minify, optimize, performance, pagespeed, minify css, minify js, remove querystrings, disable rest api, bicycles by falbar, remove rss feeds, remove meta generator, yoast seo remove comments, yoast seo, yoast seo breadcrumbs, disable embeds,remove embeds, remove rsd link, dns-prefetch, remove dns-prefetch, meta generator, rsd link, wlw manifest link, remove wlw manifest link, canonical link, remove canonical link, shortlink link, remove shortlink link, emoji, attachment pages, remove attachment pages, rss feeds, disable rss feeds, rest api, disable rest api, remove rest api, clearfy, archives date, post pagination, archives author, hide login errors, recent comments, tag, rpc, xml, xml rpc, xmlrpc, admin bar, remove querystrings, reduce HTTP requests, disable heartbeat, disable revision, heartbeat, revision, clean, optimize, remove rest-api, remove rest-api, remove jquery migrate, html minify, robots.txt editor, plugin updates, disable plugin updates, disable core updates, core updates, enable automatic updates, disable widgets, disable default widgets, remove html comments
+Requires at least: 6.0
+Tested up to: 6.9
+Requires PHP: 7.4
+Stable tag: 2.4.3
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Optimize and tweak WordPress by disable unused features. Improve performance, SEO and security using Clearfy — super easy, fast and zero code.
 
 == Description ==
+
+**Clearfy Cache is no longer under active development. We recommend using [Super Page Cache](https://wordpress.org/plugins/wp-cloudflare-page-cache/) as it provides a more powerful and modern caching solution for WordPress.**
+
+In October 2025, Clearfy Cache was acquired by Super Page Cache. We’re retiring Clearfy Cache in favor of Super Page Cache to ensure users have access to the best performance optimization features, improved compatibility, and a superior user experience.
 
 Thousands of users already optimized their WordPress sites with **Clearfy plugin**. It’s multipurpose and free tool with tons of settings. Combine it with other plugins and you’ll get better optimized and secure WordPress website.
 
@@ -43,9 +46,27 @@ In addition, we observed important features:
 Do you want the same or better? **Download Clearfy for free** and see for yourself! Configuring the plugin takes only 5-10 minutes. Just think how long it would be take you to find and configure all optimization scripts, plugins, if you had not the all in one solution Clearfy.
 
 ### More than 50 Clearfy plugin features for WordPress optimization ###
+
+#### PAGE CACHING ####
+
+Clearfy Cache is a simple, yet powerful WordPress caching plugin that is easy to use, needs minimal configuration, and best of all helps improve site performance for a faster load time. It creates static HTML files of frontend pages and stores them on the server’s disk. This allows the static HTML files to be delivered instead of generating pages on the fly, avoiding resource intensive backend processes from the WordPress core, plugins, and database.
+
+HOW DOES THE CACHING WORK? Clearfy Cache captures page contents and saves it as a static HTML file on the server’s disk. The static HTML file created can be one of several possible cache versions depending on the plugin settings and HTTP request. Accepted static HTML files are then delivered without any database queries or on the fly compression, allowing for a quicker page load.
+
+* **Enable Cache
+* **Browser Caching (PRO)
+* **Mobile Cache (PRO)
+* **Widget Cache (PRO)
+
+#### PERFORMANCE OPTIMIZATION ####
+* **Minify HTML** — compresses the code, speeds up the website loading.
+* **Minify CSS** — you can decrease the size of css files
+* **Minify JS** — you can decrease the size of css files
+* **Critical CSS** — Add CSS files or CSS code to the critical section so that it connects at the very beginning of the page.
+* **Defer JS & CSS
+
 #### Code cleanup ####
 * **Disable RSS Feeds** — disables RSS if you using WordPress for website only, not for blog.
-* **Disable Rest API** — disables Rest API and removes Rest API links. Use this if you don’t need to manage WordPress with third party solutions.
 * **Disable Emojis** — emojis generates extra code and slow down the site, even if you did not put any smiley.
 * **Remove jQuery Migrate** — if you use several popular plugins that are regularly updates, then you can safely delete jQuery Migrate.
 * **Disable Embeds** — if you do not insert videos into the posts or pages, turn embeds off.
@@ -55,9 +76,6 @@ Do you want the same or better? **Download Clearfy for free** and see for yourse
 * **Remove Shortlink** — if you use permalinks, you do not need the shortlinks.
 * **Remove Previous/Next Post Link in HEAD** — delete previous and next post links if you do not use the blog.
 * **Remove .recentcomments Styles** — remove if you want to change the "Related posts" widget styles.
-* **Minify Html** — compresses the code, speeds up the website loading.
-* **Critical CSS** — Add CSS files or CSS code to the critical section so that it connects at the very beginning of the page.
-* **WordPress Sanitization** — removes invalid and malicious characters from the URLs and file names.
 
 #### WordPress SEO optimization ####
 * **Automatically insert the alt attribute** — sets the alt attribute for all images in posts and pages, if alt is absent.
@@ -153,8 +171,6 @@ Thus, the Clearfy plugin, amazing with its functions, will be your indispensable
 
 > **Important notice!** Clearfy does not replace defense, promotion and acceleration plugins, it's only complements them.
 
-Learn more about the [Pro version](https://clearfy.pro/pricing/)
-
 This plugin should be on every WordPress website. Feel free to install this must-have plugin, share it with friends and colleagues to make their sites better and simplify their life!
 
 #### Thanks the authors of plugins ####
@@ -213,7 +229,7 @@ Absolutely not. On the contrary, we recommend you to install one of them with Cl
 
 = Do I need acceleration and caching plugins like WP Super Cache, WP Fastest Cache, W3 Total Cache, Autoptimize, WP Rocket? =
 
-Of course you do. Clearfy helps you with better site caching, but it's not a caching plugin.
+Of course you do. Clearfy helps you with better site caching. If you have [Clearfy premium](https://clearfy.pro/pricing/) installed, you will not need additional installation of caching plugins. The page caching function is included in the premium Clearfy package.
 
 = I turned on the option to create robots.txt, but nothing happens. =
 
@@ -239,8 +255,173 @@ Of course! To do this, email us your wishes with address, which you will find in
 4. Update manager
 5. Assets manager
 
-
 == Changelog ==
+
+#####   Version 2.4.3 (2026-07-23)
+
+- Enhanced security 
+
+Thanks to Revanth Hari Narayana Matte & Omar Elshopky​​ for responsibly reporting the issues.
+
+
+
+
+#####   Version 2.4.2 (2026-04-23)
+
+- Enhanced security
+
+
+
+
+#####   Version 2.4.1 (2025-12-16)
+
+- Enhanced security
+
+
+
+
+####   Version 2.4.0 (2025-10-20)
+
+- Clearfy was acquired by [Super Page Cache](https://wordpress.org/plugins/wp-cloudflare-page-cache/)
+- We’re retiring Clearfy in favor in favor of the more powerful Super Page Cache plugin, so ensure users have access to the best performance optimization features, improved compatibility, and a superior user experience.
+
+
+
+= 2.3.3 (08.04.2025) =
+* Fixed: Bugs in the setup wizard
+* Fixed: Security issue
+
+= 2.3.1 (09.12.2024) =
+* Fixed: Security issue
+
+= 2.3.1 (09.12.2024) =
+* Fixed: _load_textdomain_just_in_time warning in debug mode
+
+= 2.3.0 (05.12.2024) =
+* Fixed: Minor bugs
+
+= 2.2.9 (05.12.2024) =
+* Fixed: Compatibility with premium plugin
+
+= 2.2.7 (05.12.2024) =
+* Added: Compatibility with Wordpress 6.7
+
+= 2.2.5 (29.09.2024) =
+* Fixed: Security issues fixed
+
+= 2.2.4 (24.07.2024) =
+* Fixed: Security issues fixed
+
+= 2.2.2 (17.07.2024) =
+* Added: Compatibility with Wordpress 6.6
+* Fixed: Minor bugs
+
+= 2.2.0 (25.03.2024) =
+* Added: Compatibility with php 8.3
+* Added: Compatibility with Wordpress 6.5
+
+= 2.2.0 (21.11.2023) =
+* Added: Compatibility with php 8.2
+* Added: Compatibility with Wordpress 6.4
+
+= 2.1.9 (26.05.2023) =
+* Added: Compatibility with php 8.1
+* Fixed: Minor bugs.
+
+= 2.1.5 (22.03.2023) =
+* Fixed: Freemius framework conflict
+* Added: Compatibility with Wordpress 6.2
+
+= 2.1.4 (30.01.2023) =
+* Fixed: Minor bugs.
+
+= 2.1.3 (25.12.2022) =
+* Added new caching features.
+
+= 2.1.2 (16.11.2022) =
+* The caching module is unlocked and now all caching functions are available for free.
+
+= 2.0.6 (29.10.2022) =
+* Fixed: Minor bugs.
+
+= 2.0.5 (02.06.2022) =
+* Fixed: Security issue
+
+= 2.0.4 (27.05.2022) =
+* Added: Compatibility with Wordpress 6.0
+
+= 2.0.2 (24.03.2022) =
+* Removed code causing rest api blocking for unauthenticated users.
+
+= 2.0.1 (24.03.2022) =
+* Added: Compatibility with Wordpress 5.9
+
+= 2.0.0 (24.11.2021) =
+* Added: Page caching. It creates static HTML files of frontend pages and stores them on the server’s disk. This allows the static HTML files to be delivered instead of generating pages on the fly, avoiding resource intensive backend processes from the WordPress core, plugins, and database.
+* Improved: Compatibility with premium plugin
+
+= 1.9.6 (15.09.2021) =
+* Fixed: Minor bugs.
+* Improved: Compatibility with Wordpress 5.8
+
+= 1.9.4 (01.07.2021) =
+* Fixed: Bug https://wordpress.org/support/topic/php-fatal-error-261/
+* Fixed: Bug https://forum.webcraftic.com/threads/php-notice-undefined-index-path-in.792/
+* Added compatibility with premium plugin 1.3.6
+
+= 1.9.3 (31.05.2021) =
+* Fixed: Bug https://wordpress.org/support/topic/pagespeed-api-quote-exceeded/
+* Fixed: Bug https://wordpress.org/support/topic/random-fatal-error/
+* Fixed: Bug https://wordpress.org/support/topic/php-fatal-error-254/
+* Fixed: Minor bugs.
+
+= 1.9.1 (12.05.2021) =
+* Fixed: Bug with connecting old google analytics. Removed unnecessary Facebook pixel and Google analytics connections.
+* [Minify and combine] Now script and style optimization is disabled by default for administrators and authorized users. If you want to enable optimization, you can do so by checking the "Also optimize JS/CSS for logged in editors/administrators?"
+
+= 1.9.0 (08.05.2021) =
+In this update, the plugin interface has been simplified, some options have received more automation. In this update, the plugin interface has been simplified, some options have received more automation. Fixed some bugs in the plugin.
+
+= 1.8.9 (06.04.2021) =
+* Fixed: Clearfy was blocking htaccess file overwriting in some cases, now the problem is fixed.
+
+= 1.8.8 (05.04.2021) =
+* Added: Compatibility with the new version of the premium plugin
+* [Minify and Combine] When you aggregate css files into one, the site design can be destroyed, now this bug has been fixed.
+* Improved: Compatibility the option "Remove html comments" with Gutenberg
+* [Assets Manager] Added new "Query string" conditional logic. Now you can disable scripts if the query string contains certain variables.
+
+= 1.8.7 (17.03.2021) =
+* The plugin now requires php 7 and wordpress 5.2 to work properly.
+
+= 1.8.6 (03.03.2021) =
+* Improved: Compatibility with Wordpress 5.7
+
+= 1.8.5 (08.02.2021) =
+* Fixed: Minor bugs.
+
+= 1.8.4 (08.02.2021) =
+* Fixed: Minor bugs in the plugin interface.
+* Improved: compatibility with php 8.
+* Improved: compatibility with premium plugin.
+* Improved: [Disable admin notices] compatibility with Google SiteKit plugin.
+
+= 1.8.3 (25.01.2021) =
+* Added: wp rocket compatibility
+* Fixed: minor bugs
+
+= 1.8.2 (22.12.2020) =
+* Updated: subscription form will disappear from this moment if you have already subscribed.
+* Fixed: [Assets manager component] duplicate templates and scripts error when rendering html views of Assets manager.
+
+= 1.8.1 (15.12.2020) =
+* Added: Subscribe form
+* Fixed: Minor bugs.
+
+= 1.8.0 (20.10.2020) =
+* Сompatible with premium plugin 1.1.6. Added page caching feature to premium plugin.
+* Fixed: Minor bugs.
+
 = 1.7.4 (16.09.2020) =
 * Fixed: Cannot declare class Minify_HTML (Conflict with WP-Optimize).
 

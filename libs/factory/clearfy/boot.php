@@ -14,22 +14,22 @@ if( !defined('ABSPATH') ) {
 	exit;
 }
 
-if( defined('FACTORY_CLEARFY_227_LOADED') ) {
+if( defined('FACTORY_CLEARFY_246_LOADED') ) {
 	return;
 }
 
-define('FACTORY_CLEARFY_227_LOADED', true);
+define('FACTORY_CLEARFY_246_LOADED', true);
 
-define('FACTORY_CLEARFY_227', '2.2.7');
+define('FACTORY_CLEARFY_246', '2.4.6');
 
-define('FACTORY_CLEARFY_227_DIR', dirname(__FILE__));
-define('FACTORY_CLEARFY_227_URL', plugins_url(null, __FILE__));
+define('FACTORY_CLEARFY_246_DIR', dirname(__FILE__));
+define('FACTORY_CLEARFY_246_URL', plugins_url(null, __FILE__));
 
-load_plugin_textdomain('wbcr_factory_clearfy_227', false, dirname(plugin_basename(__FILE__)) . '/langs');
+load_plugin_textdomain('wbcr_factory_clearfy_246', false, dirname(plugin_basename(__FILE__)) . '/langs');
 
-require(FACTORY_CLEARFY_227_DIR . '/includes/ajax-handlers.php');
-require(FACTORY_CLEARFY_227_DIR . '/includes/class-helpers.php');
-require(FACTORY_CLEARFY_227_DIR . '/includes/class-configurate.php');
+require(FACTORY_CLEARFY_246_DIR . '/includes/ajax-handlers.php');
+require(FACTORY_CLEARFY_246_DIR . '/includes/class-helpers.php');
+require(FACTORY_CLEARFY_246_DIR . '/includes/class-configurate.php');
 
 // module provides function only for the admin area
 if( is_admin() ) {
@@ -37,14 +37,14 @@ if( is_admin() ) {
 	 * Подключаем скрипты для установки компонентов Clearfy
 	 * на все страницы админпанели.
 	 */
-	add_action('admin_enqueue_scripts', function () {
-		wp_enqueue_script('wbcr-factory-clearfy-227-global', FACTORY_CLEARFY_227_URL . '/assets/js/clearfy-globals.js', [
+	add_action('admin_enqueue_scripts', function ($hook) {
+		wp_enqueue_script('wbcr-factory-clearfy-246-global', FACTORY_CLEARFY_246_URL . '/assets/js/clearfy-globals.js', [
 			'jquery',
-			'wfactory-436-core-general'
-		], FACTORY_CLEARFY_227);
+			'wfactory-480-core-general'
+		], FACTORY_CLEARFY_246);
 
-		require_once FACTORY_CLEARFY_227_DIR . '/includes/class-search-options.php';
-		$all_options = \WBCR\Factory_Clearfy_227\Search_Options::get_all_options();
+		require_once FACTORY_CLEARFY_246_DIR . '/includes/class-search-options.php';
+		$all_options = \WBCR\Factory_Clearfy_246\Search_Options::get_all_options();
 
 		if( empty($all_options) ) {
 			return;
@@ -54,9 +54,9 @@ if( is_admin() ) {
 		$formated_options = [];
 
 		foreach($all_options as $option) {
-			if( !$allow_print_data && isset($_GET['page']) && $option['page_id'] === $_GET['page'] ) {
-				$allow_print_data = true;
-			}
+			//if( !$allow_print_data && isset($_GET['page']) && $option['page_id'] === $_GET['page'] ) {
+			//$allow_print_data = true;
+			//}
 
 			$formated_options[] = [
 				'value' => $option['title'],
@@ -68,22 +68,22 @@ if( is_admin() ) {
 			];
 		}
 
-		if( !$allow_print_data ) {
-			return;
-		}
+		//if( !$allow_print_data ) {
+		//return;
+		//}
 
-		wp_localize_script('wbcr-factory-clearfy-227-global', 'wfactory_clearfy_search_options', $formated_options);
+		wp_localize_script('wbcr-factory-clearfy-246-global', 'wfactory_clearfy_search_options', $formated_options);
 	});
 
-	if( defined('FACTORY_PAGES_435_LOADED') ) {
-		require(FACTORY_CLEARFY_227_DIR . '/pages/class-pages.php');
-		require(FACTORY_CLEARFY_227_DIR . '/pages/class-page-more-features.php');
-		require(FACTORY_CLEARFY_227_DIR . '/pages/class-page-license.php');
-		require(FACTORY_CLEARFY_227_DIR . '/pages/class-pages-components.php');
+	if( defined('FACTORY_PAGES_480_LOADED') ) {
+		require(FACTORY_CLEARFY_246_DIR . '/pages/class-pages.php');
+		require(FACTORY_CLEARFY_246_DIR . '/pages/class-page-more-features.php');
+		require(FACTORY_CLEARFY_246_DIR . '/pages/class-page-license.php');
+		require(FACTORY_CLEARFY_246_DIR . '/pages/class-pages-components.php');
 
-		require(FACTORY_CLEARFY_227_DIR . '/pages/setup-parts/class-step.php');
-		require(FACTORY_CLEARFY_227_DIR . '/pages/setup-parts/class-step-form.php');
-		require(FACTORY_CLEARFY_227_DIR . '/pages/setup-parts/class-step-custom.php');
-		require(FACTORY_CLEARFY_227_DIR . '/pages/class-page-setup.php');
+		require(FACTORY_CLEARFY_246_DIR . '/pages/setup-parts/class-step.php');
+		require(FACTORY_CLEARFY_246_DIR . '/pages/setup-parts/class-step-form.php');
+		require(FACTORY_CLEARFY_246_DIR . '/pages/setup-parts/class-step-custom.php');
+		require(FACTORY_CLEARFY_246_DIR . '/pages/class-page-setup.php');
 	}
 }

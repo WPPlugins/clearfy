@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @copyright (c) 2018 Webraftic Ltd
  */
-class WUPM_PluginsPage extends Wbcr_FactoryClearfy227_PageBase {
+class WUPM_PluginsPage extends WBCR\Factory_Templates_134\Pages\PageBase {
 
 	/**
 	 *{@inheritDoc}
@@ -83,9 +83,9 @@ class WUPM_PluginsPage extends Wbcr_FactoryClearfy227_PageBase {
 	 *
 	 * @author Alexander Kovalev <alex.kovalevv@gmail.com>
 	 *
-	 * @param \Wbcr_Factory436_Plugin $plugin
+	 * @param \Wbcr_Factory480_Plugin $plugin
 	 */
-	public function __construct( Wbcr_Factory436_Plugin $plugin ) {
+	public function __construct( Wbcr_Factory480_Plugin $plugin ) {
 		$this->menu_title = __( 'Plugins', 'webcraftic-updates-manager' );
 
 		parent::__construct( $plugin );
@@ -121,13 +121,19 @@ class WUPM_PluginsPage extends Wbcr_FactoryClearfy227_PageBase {
 	 *
 	 * @author Alexander Kovalev <alex.kovalevv@gmail.com>
 	 *
-	 * @param \Wbcr_Factory436_ScriptList $scripts
-	 * @param \Wbcr_Factory436_StyleList  $styles
+	 * @param \Wbcr_Factory480_ScriptList $scripts
+	 * @param \Wbcr_Factory480_StyleList  $styles
 	 */
 	public function assets( $scripts, $styles ) {
 		parent::assets( $scripts, $styles );
 		$this->styles->add( WUPM_PLUGIN_URL . '/admin/assets/css/general.css' );
 		$this->scripts->add( WUPM_PLUGIN_URL . '/admin/assets/js/ajax-components.js' );
+		$this->scripts->localize(
+			'wbcr_upm_ajax',
+			array(
+				'nonce' => wp_create_nonce( 'wbcr_upm_change_flag')
+			)
+		);
 
 		// Add Clearfy styles for HMWP pages
 		if ( defined( 'WCL_PLUGIN_ACTIVE' ) ) {

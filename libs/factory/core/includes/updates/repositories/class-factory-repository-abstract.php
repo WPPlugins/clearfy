@@ -1,11 +1,11 @@
 <?php
 
-namespace WBCR\Factory_436\Updates;
+namespace WBCR\Factory_480\Updates;
 
 // Exit if accessed directly
-use Wbcr_Factory436_Plugin;
+use Wbcr_Factory480_Plugin;
 
-if ( ! defined( 'ABSPATH' ) ) {
+if( !defined('ABSPATH') ) {
 	exit;
 }
 
@@ -23,17 +23,17 @@ abstract class Repository {
 	protected $initialized = false;
 
 	/**
-	 * @var Wbcr_Factory436_Plugin
+	 * @var Wbcr_Factory480_Plugin
 	 */
 	protected $plugin;
 
 	/**
 	 * Repository constructor.
 	 *
-	 * @param Wbcr_Factory436_Plugin $plugin
-	 * @param bool                   $is_premium
+	 * @param Wbcr_Factory480_Plugin $plugin
+	 * @param array $settings
 	 */
-	abstract public function __construct( Wbcr_Factory436_Plugin $plugin );
+	abstract public function __construct(Wbcr_Factory480_Plugin $plugin, array $settings = []);
 
 	/**
 	 * @return void

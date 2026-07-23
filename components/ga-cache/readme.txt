@@ -2,9 +2,9 @@
 Tags: analytics,google analytics,google analytics dashboard,google analytics plugin,google analytics widget,gtag
 Contributors: webcraftic, alexkovalevv, JeromeMeyer62, creativemotion
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=VDX7JNTQPNPFW
-Requires at least: 4.2
-Tested up to: 5.2
-Requires PHP: 5.4
+Requires at least: 5.6
+Tested up to: 6.7
+Requires PHP: 7.4
 Stable tag: trunk
 License: GPLv2
 
@@ -75,6 +75,41 @@ We invite you to check out a few other related free plugins that our team has al
 1. Control panel
 
 == Changelog ==
+= 3.2.9 (05.12.2024) =
+* Added: Compatibility with Wordpress 6.7
+* Fixed: Security issue
+
+= 3.2.8 (21.03.2024) =
+* Added: Compatibility with Wordpress 6.5
+* Added: Compatibility with php 8.3
+
+== Changelog ==
+= 3.2.7 (21.11.2023) =
+* Added: Compatibility with Wordpress 6.4
+* Added: Compatibility with php 8.2
+
+= 3.2.6 (22.03.2023) =
+* Fixed: Freemius framework conflict
+* Added: Compatibility with Wordpress 6.2
+
+= 3.2.5 (30.05.2022) =
+* Added: Compatibility with Wordpress 6.0
+
+= 3.2.4 (24.03.2022) =
+* Added: Compatibility with Disable admin notices plugin
+
+= 3.2.3 (23.03.2022) =
+* Added: Compatibility with Wordpress 5.9
+* Fixed: Minor bugs
+
+= 3.2.2 (20.10.2021) =
+* Added: Compatibility with Wordpress 5.8
+* Fixed: Minor bugs
+
+= 3.1.3 =
+* Added: Subscribe form
+* Fixed: Minor bugs
+
 = 3.1.2 =
 * Fixed: A bug with creating a local copy of the Google analytics library.
 

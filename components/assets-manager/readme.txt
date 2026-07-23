@@ -2,9 +2,9 @@
 Tags: dequeue script, dequeue style, pagespeed, speed, unload style, gonzales, assets clean, assets, assets cleanup, page speed optimizer, perfmatters, disable script, disable style, disable jquery, disable jquery-migrate, disable fonts
 Contributors: webcraftic, creativemotion, alexkovalevv
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=VDX7JNTQPNPFW
-Requires at least: 4.8
-Tested up to: 5.3
-Requires PHP: 5.4
+Requires at least: 5.6
+Tested up to: 6.7
+Requires PHP: 7.2
 Stable tag: trunk
 License: GPLv2
 
@@ -59,6 +59,43 @@ We invite you to check out a few other related free plugins that our team has al
 2. Assets manager
 
 == Changelog ==
+= 2.1.9 (05.12.2024) =
+* Added: Compatibility with Wordpress 6.7
+
+= 2.1.8 (21.03.2024) =
+* Added: Compatibility with Wordpress 6.5
+* Added: Compatibility with php 8.3
+
+= 2.1.7 (21.11.2023) =
+* Added: Compatibility with Wordpress 6.4
+* Added: Compatibility with php 8.2
+
+= 2.1.6 (22.03.2023) =
+* Fixed: Freemius framework conflict
+* Added: Compatibility with Wordpress 6.2
+
+= 2.1.4 (27.05.2022) =
+* Compatibility with Wordpress 6.0
+
+= 2.1.3 (21.03.2022) =
+* Fixed: Compatibility with Disable admin notices plugin
+
+= 2.1.2 (21.03.2022) =
+* Compatibility with Wordpress 5.2 - 5.9.x
+* Fixed: Minor bug
+
+= 2.1.0 (21.12.2020) =
+* Added: Compatibility with Wordpress 5.8
+* Fixed: Minor bugs
+
+= 2.0.7 (21.12.2020) =
+* Disabled search by options for a single plugin.
+* Fixed: duplicate templates and scripts error when rendering html views of Assets manager.
+
+= 2.0.6 (15.12.2020) =
+* Added: Subscribe form
+* Fixed: Minor bug
+
 = 2.0.5 (12.02.2020) =
 * Fixed: Minor bug
 

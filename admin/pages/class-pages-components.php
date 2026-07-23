@@ -13,7 +13,7 @@ if( !defined('ABSPATH') ) {
 	exit;
 }
 
-class WCL_ComponentsPage extends \WBCR\FactoryClearfy227\Pages\Components {
+class WCL_ComponentsPage extends \WBCR\Factory_Templates_134\Pages\Components {
 
 	public function get_components()
 	{
@@ -22,12 +22,23 @@ class WCL_ComponentsPage extends \WBCR\FactoryClearfy227\Pages\Components {
 		$components = [];
 		$components = array_merge($components, [
 			[
+				'name' => 'clearfy_cache',
+				'title' => __('Cache', 'clearfy'),
+				'type' => 'internal',
+				'build' => 'free',
+				'disable_button' => is_plugin_active('wp-rocket/wp-rocket.php'),
+				'disable_button_reason' => __('You cannot activate the component while the wp rocket plugin is active!', 'clearfy'),
+				'url' => 'https://clearfy.pro/cache/',
+				'icon' => WCL_PLUGIN_URL . '/admin/assets/img/cache-icon-128x128.png',
+				'description' => __('A very fast caching engine for WordPress that produces static html files.', 'clearfy')
+			],
+			[
 				'name' => 'hide_my_wp',
 				'title' => __('Hide my wp', 'clearfy'),
 				'type' => 'internal',
 				'build' => 'premium',
 				'url' => 'http://clearfy.pro/hide-my-wp/',
-				'icon' => '//s3-us-west-2.amazonaws.com/freemius/plugins/2318/icons/db36219969de82e3d07042cc03eb53b0.png',
+				'icon' => $default_image,
 				'description' => __('You can protect your WP by preventing the hacker from knowing which CMS, plugins, themes you use. It disables identification of your CMS.', 'clearfy')
 			],
 			[

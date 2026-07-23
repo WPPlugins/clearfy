@@ -14,9 +14,9 @@ if( !defined('ABSPATH') ) {
 	exit;
 }
 
-if( !class_exists('Wbcr_FactoryPages435_AdminPage') ) {
+if( !class_exists('Wbcr_FactoryPages480_AdminPage') ) {
 
-	class Wbcr_FactoryPages435_AdminPage extends Wbcr_FactoryPages435_Page {
+	class Wbcr_FactoryPages480_AdminPage extends Wbcr_FactoryPages480_Page {
 
 		/**
 		 * Visible page title.
@@ -209,7 +209,7 @@ if( !class_exists('Wbcr_FactoryPages435_AdminPage') ) {
 		 */
 		public $add_link_to_plugin_actions = false;
 
-		public function __construct(Wbcr_Factory436_Plugin $plugin)
+		public function __construct(Wbcr_Factory480_Plugin $plugin)
 		{
 			parent::__construct($plugin);
 			$this->configure();
@@ -325,17 +325,32 @@ if( !class_exists('Wbcr_FactoryPages435_AdminPage') ) {
 		{
 			$result_id = $this->getResultId();
 
-			$this->hidden = apply_filters('wbcr_factory_436_page_is_hidden_' . $result_id, $this->hidden);
+			$this->hidden = apply_filters('wbcr_factory_480_page_is_hidden_' . $result_id, $this->hidden);
 
 			if( $this->hidden ) {
 				return;
 			}
 
-			$this->internal = apply_filters('wbcr_factory_436_page_is_internal_' . $result_id, $this->internal);
+			$this->internal = apply_filters('wbcr_factory_480_page_is_internal_' . $result_id, $this->internal);
 
 			if( $this->internal ) {
 				$this->menu_target = null;
 				$this->menu_post_type = null;
+			}
+
+			// if this page for a custom menu page
+			if( $this->menu_post_type ) {
+				$this->menu_target = 'edit.php?post_type=' . $this->menu_post_type;
+
+				if( empty($this->capabilitiy) ) {
+					$post_type_object  = get_post_type_object( $this->menu_post_type );
+					$this->capabilitiy = $post_type_object ? $post_type_object->cap->edit_posts : 'manage_options';
+				}
+			}
+
+			// sets default capabilities
+			if( empty($this->capabilitiy) ) {
+				$this->capabilitiy = 'manage_options';
 			}
 
 			// makes redirect to the page
@@ -349,7 +364,7 @@ if( !class_exists('Wbcr_FactoryPages435_AdminPage') ) {
 					$action = $this->request->get('fy_action', 'index', true);
 					$is_ajax = $this->request->get('fy_ajax', false);
 
-					if( $is_ajax ) {
+					if( $is_ajax && current_user_can( $this->capabilitiy ) ) {
 						$this->executeByName($action);
 						exit;
 					} else {
@@ -370,7 +385,7 @@ if( !class_exists('Wbcr_FactoryPages435_AdminPage') ) {
 				$this->assets($this->scripts, $this->styles);
 
 				if( !$this->scripts->isEmpty('bootstrap') || !$this->styles->isEmpty('bootstrap') ) {
-					add_action('wbcr_factory_436_bootstrap_enqueue_scripts_' . $this->plugin->getPluginName(), [
+					add_action('wbcr_factory_480_bootstrap_enqueue_scripts_' . $this->plugin->getPluginName(), [
 						$this,
 						'actionAdminBootstrapScripts'
 					]);
@@ -380,20 +395,6 @@ if( !class_exists('Wbcr_FactoryPages435_AdminPage') ) {
 				if( !$this->scripts->isEmpty() || !$this->styles->isEmpty() ) {
 					add_action('admin_enqueue_scripts', [$this, 'actionAdminScripts']);
 				}
-			}
-
-			// if this page for a custom menu page
-			if( $this->menu_post_type ) {
-				$this->menu_target = 'edit.php?post_type=' . $this->menu_post_type;
-
-				if( empty($this->capabilitiy) ) {
-					$this->capabilitiy = 'edit_' . $this->menu_post_type;
-				}
-			}
-
-			// sets default capabilities
-			if( empty($this->capabilitiy) ) {
-				$this->capabilitiy = 'manage_options';
 			}
 
 			// submenu

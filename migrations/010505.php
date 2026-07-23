@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class WCLUpdate010505 extends Wbcr_Factory436_Update {
+class WCLUpdate010505 extends Wbcr_Factory480_Update {
 
 	public function install() {
 		$this->update_premium();
@@ -40,7 +40,7 @@ class WCLUpdate010505 extends Wbcr_Factory436_Update {
 		 */
 		$this->clean_hide_my_wp_data();
 
-		WbcrFactoryClearfy227_Helpers::flushPageCache();
+		WBCR\Factory_Templates_134\Helpers::flushPageCache();
 	}
 
 	/**

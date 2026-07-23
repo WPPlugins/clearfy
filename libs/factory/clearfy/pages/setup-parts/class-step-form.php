@@ -1,6 +1,6 @@
 <?php
 
-namespace WBCR\FactoryClearfy227\Pages;
+namespace WBCR\FactoryClearfy246\Pages;
 
 /**
  * Step
@@ -10,7 +10,7 @@ namespace WBCR\FactoryClearfy227\Pages;
  */
 class Step_Form extends Step {
 
-	public function __construct(\WBCR\FactoryClearfy227\Pages\Setup $page)
+	public function __construct(\WBCR\FactoryClearfy246\Pages\Setup $page)
 	{
 		parent::__construct($page);
 	}
@@ -33,12 +33,12 @@ class Step_Form extends Step {
 	protected function instance_form($options)
 	{
 
-		$form = new \Wbcr_FactoryForms433_Form([
+		$form = new \Wbcr_FactoryForms480_Form([
 			'scope' => rtrim($this->plugin->getPrefix(), '_'),
 			'name' => $this->page->getResultId() . "-options-" . $this->get_id()
 		], $this->plugin);
 
-		$form->setProvider(new \Wbcr_FactoryForms433_OptionsValueProvider($this->plugin));
+		$form->setProvider(new \Wbcr_FactoryForms480_OptionsValueProvider($this->plugin));
 
 		$form_options = [];
 
@@ -83,27 +83,29 @@ class Step_Form extends Step {
 		return $form;
 	}
 
-	protected function render_form(\Wbcr_FactoryForms433_Form $form)
+	protected function render_form(\Wbcr_FactoryForms480_Form $form)
 	{
 		?>
-		<form method="post" id="w-factory-clearfy-227__setup-form-<?php echo $this->get_id() ?>" class="w-factory-clearfy-227__setup-form form-horizontal">
+		<form method="post" id="w-factory-clearfy-246__setup-form-<?php echo $this->get_id() ?>" class="w-factory-clearfy-246__setup-form form-horizontal">
 			<?php $form->html(); ?>
-			<div class="w-factory-clearfy-227__form-buttons">
-				<!--<input type="submit" name="skip_button_<?php /*echo $this->get_id() */ ?>" class="button-primary button button-large w-factory-clearfy-227__skip-button" value="<?php /*_e('Skip', 'wbcr_factory_clearfy_227') */ ?>">-->
-				<input type="submit" name="continue_button_<?php echo $this->get_id() ?>" class="button-primary button button-large w-factory-clearfy-227__continue-button" value="<?php _e('Continue', 'wbcr_factory_clearfy_227') ?>">
+			<div class="w-factory-clearfy-246__form-buttons">
+				<!--<input type="submit" name="skip_button_<?php /*echo $this->get_id() */ ?>" class="button-primary button button-large w-factory-clearfy-246__skip-button" value="<?php /*_e('Skip', 'wbcr_factory_clearfy_246') */ ?>">-->
+				<input type="submit" name="continue_button_<?php echo $this->get_id() ?>" class="button-primary button button-large w-factory-clearfy-246__continue-button" value="<?php _e('Continue', 'wbcr_factory_clearfy_246') ?>">
 			</div>
 		</form>
 		<?php
 	}
 
-	protected function set_form_handler(\Wbcr_FactoryForms433_Form $form)
+	protected function set_form_handler(\Wbcr_FactoryForms480_Form $form)
 	{
 		if( isset($_POST['continue_button_' . $this->get_id()]) ) {
 			$form->save();
+			do_action('wbcr/factory/clearfy/setup_wizard/saved_options');
 			$this->continue_step();
 		}
 
 		if( isset($_POST['skip_button_' . $this->get_id()]) ) {
+
 			$this->skip_step();
 		}
 	}
@@ -121,8 +123,8 @@ class Step_Form extends Step {
 		$form = $this->instance_form($this->get_form_options());
 		?>
 		<div id="WBCR" class="wrap">
-			<div class="wbcr-factory-pages-435-impressive-page-template factory-bootstrap-436 factory-fontawesome-000">
-				<div class="w-factory-clearfy-227-setup__inner-wrap">
+			<div class="wbcr-factory-pages-480-impressive-page-template factory-bootstrap-482 factory-fontawesome-000">
+				<div class="w-factory-clearfy-246-setup__inner-wrap">
 					<h3><?php echo $this->get_title(); ?></h3>
 					<p style="text-align: left;"><?php echo $this->get_form_description(); ?></p>
 				</div>

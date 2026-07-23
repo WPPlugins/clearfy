@@ -48,14 +48,6 @@ add_action('wp_ajax_wclearfy-fetch-google-pagespeed-audit', function () {
 		//Fetch data from Google PageSpeed API
 		$response = wp_remote_get($google_page_speed_call, array('timeout' => 30));
 		$response_code = wp_remote_retrieve_response_code($response);
-		$google_ps = json_decode($response['body'], true);
-
-		if( isset($google_ps['error']) ) {
-			wp_send_json_error([
-				'error' => $google_ps['error']['message'],
-				'code' => $google_ps['error']['code']
-			]);
-		}
 
 		$response_error = null;
 		if( is_wp_error($response) ) {
@@ -71,6 +63,15 @@ add_action('wp_ajax_wclearfy-fetch-google-pagespeed-audit', function () {
 			]);
 		}
 
+		$google_ps = json_decode($response['body'], true);
+
+		if( isset($google_ps['error']) ) {
+			wp_send_json_error([
+				'error' => $google_ps['error']['message'],
+				'code' => $google_ps['error']['code']
+			]);
+		}
+
 		$results[$strategy_text] = [
 			'performance_score' => ($google_ps['lighthouseResult']['categories']['performance']['score'] * 100),
 			'first_contentful_paint' => $google_ps['lighthouseResult']['audits']['first-contentful-paint']['displayValue'],
@@ -80,6 +81,45 @@ add_action('wp_ajax_wclearfy-fetch-google-pagespeed-audit', function () {
 
 		set_transient(WCL_Plugin::app()->getPrefix() . 'fetch_google_page_speed_audits', $results, 201);
 	}
+	wp_send_json_success($results);
+});
+
+add_action('wp_ajax_wclearfy-google-pagespeed-audit-results', function () {
+	$get_before_audit_results = WCL_Plugin::app()->getPopulateOption('google_page_speed_audit_before');
+	$get_after_audit_results = WCL_Plugin::app()->getPopulateOption('google_page_speed_audit_after');
+
+	$results = [
+		'before' => !empty($get_before_audit_results) ? $get_before_audit_results : [
+			'fake' => 1,
+			'desktop' => [
+				'performance_score' => 0,
+				'first_contentful_paint' => '??',
+				'speed_index' => '??',
+				'interactive' => '??'
+			],
+			'mobile' => [
+				'performance_score' => 0,
+				'first_contentful_paint' => '??',
+				'speed_index' => '??',
+				'interactive' => '??'
+			],
+		],
+		'after' => !empty($get_after_audit_results) ? $get_after_audit_results : [
+			'fake' => 1,
+			'desktop' => [
+				'performance_score' => 0,
+				'first_contentful_paint' => '??',
+				'speed_index' => '??',
+				'interactive' => '??'
+			],
+			'mobile' => [
+				'performance_score' => 0,
+				'first_contentful_paint' => '??',
+				'speed_index' => '??',
+				'interactive' => '??'
+			]
+		]
+	];
 	wp_send_json_success($results);
 });
 

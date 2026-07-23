@@ -12,7 +12,21 @@ if( !defined('ABSPATH') ) {
 	exit;
 }
 
-class WCL_Helper {
+class WCL_Helper extends WBCR\Factory_Templates_134\Helpers {
+
+	public static function array_merge_insert(array $arr, array $inserted, $position = 'bottom', $key = null)
+	{
+		return self::arrayMergeInsert($arr, $inserted, $position, $key);
+	}
+
+	/**
+	 * Flushes as many page cache plugin's caches as possible.
+	 */
+	public static function flush_cache()
+	{
+		// Flush cache for all cache plugins
+		self::flushPageCache();
+	}
 
 	/**
 	 * Should show a page about the plugin or not.
@@ -60,7 +74,7 @@ class WCL_Helper {
 		$rest_url = wp_parse_url(site_url($prefix));
 		$current_url = wp_parse_url(add_query_arg([]));
 
-		return strpos($current_url['path'], $rest_url['path'], 0) === 0;
+		return (!empty($current_url['path']) && !empty($rest_url['path'])) && strpos($current_url['path'], $rest_url['path'], 0) === 0;
 	}
 
 	/**
@@ -284,39 +298,96 @@ class WCL_Helper {
 	 * Componate content for robot.txt
 	 * @return string
 	 */
-	public static function getRightRobotTxt()
+    public static function getRightRobotTxt()
+    {
+        $cache_output = WCL_Plugin::app()->getPopulateOption('robots_txt_text_cache');
+        if ($cache_output !== false && $cache_output) {
+            return $cache_output;
+        }
+
+        $site_url = get_home_url();
+        $dir_host = preg_replace("(^https?://)", "", $site_url);
+
+        if (is_ssl()) {
+            $dir_host = 'https://' . $dir_host;
+        }
+
+        $file_path = WCL_PLUGIN_DIR . '/templates/robots.txt';
+
+        if (file_exists($file_path) && is_readable($file_path)) {
+            $file = fopen($file_path, 'r');
+            $robot_default_content = fread($file, filesize($file_path));
+            fclose($file);
+        } else {
+            $robot_default_content = '';
+        }
+
+        $output = $robot_default_content;
+        $output .= 'Host: ' . $dir_host . PHP_EOL;
+
+        $headers = @get_headers($site_url . '/sitemap.xml', 1);
+        if ($headers && is_array($headers)) {
+            if (isset($headers[0]) && strpos($headers[0], '200 OK') !== false) {
+                $output .= 'Sitemap: ' . $site_url . '/sitemap.xml' . PHP_EOL;
+            } else if (isset($headers['Location']) && !empty($headers['Location'])) {
+                $output .= 'Sitemap: ' . $headers['Location'] . PHP_EOL;
+            }
+        }
+
+        WCL_Plugin::app()->updatePopulateOption('robots_txt_text_cache', $output);
+
+        return $output;
+    }
+
+	public static function fetch_google_page_speed_audit()
 	{
-		$cache_output = WCL_Plugin::app()->getPopulateOption('robots_txt_text_cache');
-
-		if( $cache_output ) {
-			return $cache_output;
-		}
-
 		$site_url = get_home_url();
-		$dir_host = preg_replace("(^https?://)", "", $site_url);
 
-		if( is_ssl() ) {
-			$dir_host = 'https://' . $dir_host;
+		// Check if plugin is installed in localhost
+		if( substr($_SERVER['REMOTE_ADDR'], 0, 4) == '127.' || $_SERVER['REMOTE_ADDR'] == '::1' ) {
+			$site_url = 'https://cm-wp.com/';
 		}
 
-		$file_path = WCL_PLUGIN_DIR . '/templates/robots.txt';
-		$file = fopen($file_path, 'r');
-		$robot_default_content = fread($file, filesize($file_path));
-		fclose($file);
+		$results = [];
+		$strategy_arr = array(1 => 'desktop', 2 => 'mobile');
 
-		$output = $robot_default_content;
-		$output .= 'Host: ' . $dir_host . PHP_EOL;
+		foreach($strategy_arr as $strategy_id => $strategy_text) {
+			$google_page_speed_call = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=" . $site_url . "&key=AIzaSyD85-8Tmp_Ixc43AgqyeLpNZNlGP150LbA&strategy=" . $strategy_text;
 
-		$headers = @get_headers($site_url . '/sitemap.xml', 1);
+			//Fetch data from Google PageSpeed API
+			$response = wp_remote_get($google_page_speed_call, array('timeout' => 30));
+			$response_code = wp_remote_retrieve_response_code($response);
+			$response_error = null;
+			if( is_wp_error($response) ) {
+				$response_error = $response->get_error_message();
+			} elseif( 200 !== $response_code ) {
+				$response_error = new WP_Error('api-error', /* translators: %d: Numeric HTTP status code, e.g. 400, 403, 500, 504, etc. */ sprintf(__('Invalid API response code (%d).'), $response_code));
+			}
 
-		if( strpos($headers[0], '200 OK') !== false ) {
-			$output .= 'Sitemap: ' . $site_url . '/sitemap.xml' . PHP_EOL;
-		} else if( isset($headers['Location']) && !empty($headers['Location']) ) {
-			$output .= 'Sitemap: ' . $headers['Location'] . PHP_EOL;
+			$google_ps = json_decode(wp_remote_retrieve_body($response), true);
+
+			if( isset($google_ps['error']) ) {
+				wp_send_json_error([
+					'error' => $google_ps['error']['message'],
+					'code' => $google_ps['error']['code']
+				]);
+			}
+
+			if( is_wp_error($response_error) ) {
+				wp_send_json_error([
+					'error' => $response_error->get_error_message(),
+					'code' => $response_error->get_error_code()
+				]);
+			}
+
+			$results[$strategy_text] = [
+				'performance_score' => ($google_ps['lighthouseResult']['categories']['performance']['score'] * 100),
+				'first_contentful_paint' => $google_ps['lighthouseResult']['audits']['first-contentful-paint']['displayValue'],
+				'speed_index' => $google_ps['lighthouseResult']['audits']['speed-index']['displayValue'],
+				'interactive' => $google_ps['lighthouseResult']['audits']['interactive']['displayValue']
+			];
 		}
 
-		WCL_Plugin::app()->updatePopulateOption('robots_txt_text_cache', $output);
-
-		return $output;
+		return $results;
 	}
 }

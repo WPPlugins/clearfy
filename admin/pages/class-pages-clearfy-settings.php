@@ -19,7 +19,7 @@ class WCL_ClearfySettingsPage extends WCL_Page {
 	 * Mainly used to navigate between pages.
 	 *
 	 * @since 1.0.0
-	 * @see   FactoryPages435_AdminPage
+	 * @see   FactoryPages480_AdminPage
 	 *
 	 * @var string
 	 */
@@ -51,32 +51,6 @@ class WCL_ClearfySettingsPage extends WCL_Page {
 		parent::__construct($plugin);
 
 		$this->plugin = $plugin;
-	}
-
-
-	/**
-	 * Requests assets (js and css) for the page.
-	 *
-	 * @return void
-	 * @since 1.0.0
-	 * @see   FactoryPages435_AdminPage
-	 *
-	 */
-	public function assets($scripts, $styles)
-	{
-		parent::assets($scripts, $styles);
-
-		$this->scripts->add(WCL_PLUGIN_URL . '/admin/assets/js/general.js');
-
-		$params = [
-			'import_options_nonce' => wp_create_nonce('wbcr_clearfy_import_options'),
-			'i18n' => [
-				'success_update_settings' => __('Settings successfully updated!', 'clearfy'),
-				'unknown_error' => __('During the setup, an unknown error occurred, please try again or contact the plugin support.', 'clearfy'),
-			]
-		];
-
-		$this->scripts->localize('wbcr_clearfy_ajax', $params);
 	}
 
 	/**
@@ -170,7 +144,7 @@ class WCL_ClearfySettingsPage extends WCL_Page {
 				<li>
 					<p><?php _e('Generate a debug report which will contains inforamtion about your configuratin and installed plugins', 'clearfy') ?></p>
 					<p>
-						<a href="<?= $this->getActionUrl('gererate_report'); ?>" class="button"><?php _e('Generate Debug Report', 'clearfy') ?></a>
+						<a href="<?php echo wp_nonce_url($this->getActionUrl('gererate_report'), 'gererate_report'); ?>" class="button"><?php _e('Generate Debug Report', 'clearfy') ?></a>
 					</p>
 				</li>
 				<li>
@@ -228,6 +202,11 @@ class WCL_ClearfySettingsPage extends WCL_Page {
 	 */
 	public function gererateReportAction()
 	{
+		if( !(isset( $_GET[ '_wpnonce' ] ) && wp_verify_nonce( $_GET[ '_wpnonce' ], 'gererate_report' ))
+            || !WCL_Plugin::app()->currentUserCan() ) {
+            wp_die(__('You do not have sufficient permissions to perform this action!', 'clearfy'));
+		}
+
 		require_once(WCL_PLUGIN_DIR . '/includes/classes/class.zip-archive.php');
 
 		$reposts_dir = WCL_PLUGIN_DIR . '/reports';

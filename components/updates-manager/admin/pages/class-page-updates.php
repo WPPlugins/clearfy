@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @author        Alex Kovalev <alex.kovalevv@gmail.com>, Github: https://github.com/alexkovalevv
  * @copyright (c) 2018 Webraftic Ltd
  */
-class WUPM_UpdatesPage extends Wbcr_FactoryClearfy227_PageBase {
+class WUPM_UpdatesPage extends WBCR\Factory_Templates_134\Pages\PageBase {
 
 	/**
 	 * {@inheritDoc}
@@ -51,9 +51,9 @@ class WUPM_UpdatesPage extends Wbcr_FactoryClearfy227_PageBase {
 	 *
 	 * @author Alexander Kovalev <alex.kovalevv@gmail.com>
 	 *
-	 * @param \Wbcr_Factory436_Plugin $plugin
+	 * @param \Wbcr_Factory480_Plugin $plugin
 	 */
-	public function __construct( Wbcr_Factory436_Plugin $plugin ) {
+	public function __construct( Wbcr_Factory480_Plugin $plugin ) {
 		$this->menu_title                  = __( 'Updates manager', 'webcraftic-updates-manager' );
 		$this->page_menu_short_description = __( 'Manage all site updates', 'webcraftic-updates-manager' );
 
@@ -61,6 +61,7 @@ class WUPM_UpdatesPage extends Wbcr_FactoryClearfy227_PageBase {
 			$this->internal                   = false;
 			$this->menu_target                = 'options-general.php';
 			$this->add_link_to_plugin_actions = true;
+			$this->show_search_options_form = false;
 		}
 
 		parent::__construct( $plugin );
@@ -85,8 +86,8 @@ class WUPM_UpdatesPage extends Wbcr_FactoryClearfy227_PageBase {
 	 *
 	 * @author Alexander Kovalev <alex.kovalevv@gmail.com>     *
 	 *
-	 * @param \Wbcr_Factory436_ScriptList $scripts
-	 * @param \Wbcr_Factory436_StyleList  $styles
+	 * @param \Wbcr_Factory480_ScriptList $scripts
+	 * @param \Wbcr_Factory480_StyleList  $styles
 	 */
 	public function assets( $scripts, $styles ) {
 		parent::assets( $scripts, $styles );

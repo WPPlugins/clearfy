@@ -12,7 +12,7 @@ if( !defined('ABSPATH') ) {
 	exit;
 }
 
-class WCL_ConfigPerformance extends Wbcr_FactoryClearfy227_Configurate {
+class WCL_ConfigPerformance extends WBCR\Factory_Templates_134\Configurate {
 
 	/**
 	 * @param WCL_Plugin $plugin
@@ -32,10 +32,6 @@ class WCL_ConfigPerformance extends Wbcr_FactoryClearfy227_Configurate {
 
 		if( $this->getPopulateOption('disable_embeds') ) {
 			add_action('init', [$this, 'disableEmbeds']);
-		}
-
-		if( $this->getPopulateOption('disable_json_rest_api') ) {
-			$this->removeRestApi();
 		}
 
 		if( ($this->getPopulateOption('revision_limit') || $this->getPopulateOption('revisions_disable')) ) {
@@ -65,23 +61,6 @@ class WCL_ConfigPerformance extends Wbcr_FactoryClearfy227_Configurate {
 
 			if( $this->getPopulateOption('remove_recent_comments_style') ) {
 				add_action('widgets_init', [$this, 'removeRecentCommentsStyle']);
-			}
-
-			/**
-			 * Priority set to 9999. Higher numbers correspond with later execution.
-			 * Hook into the style loader and remove the version information.
-			 */
-
-			if( $this->getPopulateOption('remove_style_version') ) {
-				add_filter('style_loader_src', [$this, 'hideWordpressVersionInScript'], 9999, 2);
-			}
-
-			/**
-			 * Hook into the script loader and remove the version information.
-			 */
-
-			if( $this->getPopulateOption('remove_js_version') ) {
-				add_filter('script_loader_src', [$this, 'hideWordpressVersionInScript'], 9999, 2);
 			}
 
 			$this->remove_tags_from_head();
@@ -242,31 +221,6 @@ class WCL_ConfigPerformance extends Wbcr_FactoryClearfy227_Configurate {
 		return $num;
 	}
 
-
-	/**
-	 * Remove wp version from any enqueued scripts
-	 *
-	 * @param string $target_url
-	 *
-	 * @return string
-	 */
-	public function hideWordpressVersionInScript($src, $handle)
-	{
-		if( is_user_logged_in() ) {
-			return $src;
-		}
-
-		$filename_arr = explode('?', basename($src));
-		$exclude_file_list = $this->getPopulateOption('remove_version_exclude', '');
-		$exclude_files_arr = array_map('trim', explode(PHP_EOL, $exclude_file_list));
-
-		if( strpos($src, 'ver=') && !in_array(str_replace('?' . $filename_arr[1], '', $src), $exclude_files_arr, true) ) {
-			$src = remove_query_arg('ver', $src);
-		}
-
-		return $src;
-	}
-
 	/**
 	 * Disable dashicons for all but the auth user
 	 */
@@ -313,7 +267,7 @@ class WCL_ConfigPerformance extends Wbcr_FactoryClearfy227_Configurate {
 	/**
 	 * Remove emoji CDN hostname from DNS prefetching hints.
 	 *
-	 * @param array $urls URLs to print for resource hints.
+	 * @param array  $urls          URLs to print for resource hints.
 	 * @param string $relation_type The relation type the URLs are printed for.
 	 *
 	 * @return array Difference betwen the two arrays.
@@ -334,53 +288,6 @@ class WCL_ConfigPerformance extends Wbcr_FactoryClearfy227_Configurate {
 
 		return $urls;
 	}
-
-	/**
-	 * Disables the WP REST API for visitors not logged into WordPress.
-	 */
-	public function removeRestApi()
-	{
-		/*
-			Disable REST API link in HTTP headers
-			Link: <https://example.com/wp-json/>; rel="https://api.w.org/"
-		*/
-		remove_action('template_redirect', 'rest_output_link_header', 11);
-
-		/*
-			Disable REST API links in HTML <head>
-			<link rel='https://api.w.org/' href='https://example.com/wp-json/' />
-		*/
-		remove_action('wp_head', 'rest_output_link_wp_head', 10);
-		remove_action('xmlrpc_rsd_apis', 'rest_output_rsd');
-
-		/*
-			Disable REST API
-		*/
-		if( version_compare(get_bloginfo('version'), '4.7', '>=') ) {
-			add_filter('rest_authentication_errors', [$this, 'disableWpRestApi']);
-		} else {
-			// REST API 1.x
-			add_filter('json_enabled', '__return_false');
-			add_filter('json_jsonp_enabled', '__return_false');
-
-			// REST API 2.x
-			add_filter('rest_enabled', '__return_false');
-			add_filter('rest_jsonp_enabled', '__return_false');
-		}
-	}
-
-	public function disableWpRestApi($access)
-	{
-		if( !is_user_logged_in() ) {
-
-			$message = apply_filters('disable_wp_rest_api_error', __('REST API restricted to authenticated users.', 'clearfy'));
-
-			return new WP_Error('rest_login_required', $message, ['status' => rest_authorization_required_code()]);
-		}
-
-		return $access;
-	}
-
 
 	// todo: не работает должным образом, проверить
 	public function removeRecentCommentsStyle()

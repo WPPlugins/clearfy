@@ -1,6 +1,6 @@
 <?php
 
-namespace WBCR\Factory_436\Components;
+namespace WBCR\Factory_480\Components;
 
 /**
  * This file groups the settings for quick setup
@@ -17,12 +17,13 @@ if( !defined('ABSPATH') ) {
 
 class Install_Button {
 
+	public $plugin;
 	protected $type;
 	protected $plugin_slug;
 
 	protected $classes = [
 		'button',
-		'wfactory-436-process-button'
+		'wfactory-480-process-button'
 	];
 	protected $data = [];
 	protected $base_path;
@@ -37,7 +38,7 @@ class Install_Button {
 	 * @throws \Exception
 	 * @since  4.3.3
 	 */
-	public function __construct(\Wbcr_Factory436_Plugin $plugin, $type, $plugin_slug)
+	public function __construct(\Wbcr_Factory480_Plugin $plugin, $type, $plugin_slug)
 	{
 		if( empty($type) || !is_string($plugin_slug) ) {
 			throw new \Exception('Empty type or plugin_slug attribute.');
@@ -67,7 +68,7 @@ class Install_Button {
 
 		// Set default data
 		$this->add_data('storage', $this->type);
-		$this->add_data('i18n', \WbcrFactoryClearfy227_Helpers::getEscapeJson($this->get_i18n()));
+		$this->add_data('i18n', \WBCR\Factory_Templates_134\Helpers::getEscapeJson($this->get_i18n()));
 		$this->add_data('wpnonce', wp_create_nonce('updates'));
 	}
 
@@ -77,6 +78,7 @@ class Install_Button {
 
 	/**
 	 * todo: для совместимости со старыми плагинами
+	 *
 	 * @return string
 	 * @throws \Exception
 	 * @since  4.3.3
@@ -88,6 +90,7 @@ class Install_Button {
 
 	/**
 	 * todo: для совместимости со старыми плагинами
+	 *
 	 * @return string
 	 * @since  4.3.3
 	 */
@@ -99,13 +102,14 @@ class Install_Button {
 	/**
 	 * Print an install a link
 	 * todo: для совместимости со старыми плагинами
+	 *
 	 * @throws \Exception
 	 * @since  4.3.3
 	 * @author Alexander Kovalev <alex.kovalevv@gmail.com>
 	 */
 	public function renderLink()
 	{
-		echo $this->get_link();
+		echo esc_html($this->get_link());
 	}
 
 	/**
@@ -123,6 +127,7 @@ class Install_Button {
 
 	/**
 	 * todo: для совместимости со старыми плагинами
+	 *
 	 * @param $class
 	 *
 	 * @throws \Exception
@@ -135,6 +140,7 @@ class Install_Button {
 
 	/**
 	 * todo: для совместимости со старыми плагинами
+	 *
 	 * @param $class
 	 *
 	 * @return bool
@@ -420,13 +426,13 @@ class Install_Button {
 	protected function get_i18n()
 	{
 		return [
-			'activate' => __('Activate', 'wbcr_factory_436'),
-			'install' => __('Install', 'wbcr_factory_436'),
-			'deactivate' => __('Deactivate', 'wbcr_factory_436'),
-			'delete' => __('Delete', 'wbcr_factory_436'),
-			'loading' => __('Please wait...', 'wbcr_factory_436'),
-			'preparation' => __('Preparation...', 'wbcr_factory_436'),
-			'read' => __('Read more', 'wbcr_factory_436')
+			'activate' => __('Activate', 'wbcr_factory_480'),
+			'install' => __('Install', 'wbcr_factory_480'),
+			'deactivate' => __('Deactivate', 'wbcr_factory_480'),
+			'delete' => __('Delete', 'wbcr_factory_480'),
+			'loading' => __('Please wait...', 'wbcr_factory_480'),
+			'preparation' => __('Preparation...', 'wbcr_factory_480'),
+			'read' => __('Read more', 'wbcr_factory_480')
 		];
 	}
 

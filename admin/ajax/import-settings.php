@@ -58,11 +58,11 @@
 			$raw_option_value = $option_value;
 
 			if( is_serialized($option_value) ) {
-				$option_value = unserialize($option_value);
+				$option_value = unserialize($option_value, array( 'allowed_classes' => false ) );
 			}
 
 			if( is_array($option_value) || is_object($option_value) ) {
-				$option_value = WbcrFactoryClearfy227_Helpers::recursiveSanitizeArray($option_value, 'wp_kses_post');
+				$option_value = WBCR\Factory_Templates_134\Helpers::recursiveSanitizeArray($option_value, 'wp_kses_post');
 				$option_value = maybe_serialize($option_value);
 			} else {
 				$option_value = wp_kses_post($option_value);
@@ -140,7 +140,7 @@
 		//$send_data['update_notice'] = $package_plugin->getUpdateNotice();
 
 		// Сбрасываем кеш для кеширующих плагинов
-		WbcrFactoryClearfy227_Helpers::flushPageCache();
+		WBCR\Factory_Templates_134\Helpers::flushPageCache();
 
 		do_action('wbcr_clearfy_imported_settings');
 
